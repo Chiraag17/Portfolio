@@ -67,9 +67,10 @@ function CanvasInner() {
           position: [0, 0, 40],
           fov: 35,
           near: 0.1,
-          far: 200,
+          far: 250,
         }}
         dpr={quality.dpr}
+        shadows={quality.shadows}
         gl={{
           antialias: true,
           alpha: false,

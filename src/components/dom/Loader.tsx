@@ -10,8 +10,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 /**
  * Full-screen loading overlay shown while the 3D scene initializes.
  * Fades out once the scene is ready.
- * 
- * Design: minimal, dark, with subtle typography.
+ *
+ * Design: minimal, dark, observatory-themed.
  */
 export function Loader() {
   const sceneReady = useStore((s) => s.sceneReady);
@@ -26,14 +26,24 @@ export function Loader() {
           exit={{ opacity: 0 }}
           transition={{ duration: 1.2, ease: 'easeInOut' }}
         >
-          {/* Loading text */}
+          {/* Observatory label */}
           <motion.p
-            className="text-[11px] font-light tracking-[0.3em] uppercase text-[#f5f0eb]/40"
+            className="text-[9px] font-mono tracking-[0.5em] uppercase text-[#f5f0eb]/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1 }}
+          >
+            Observatory
+          </motion.p>
+
+          {/* Status text */}
+          <motion.p
+            className="mt-3 text-[11px] font-light tracking-[0.3em] uppercase text-[#f5f0eb]/40"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            Entering the Observatory
+            Initializing
           </motion.p>
 
           {/* Progress bar */}
@@ -44,6 +54,16 @@ export function Loader() {
               transition={{ duration: 0.3 }}
             />
           </div>
+
+          {/* Percentage */}
+          <motion.p
+            className="mt-3 font-mono text-[10px] tracking-widest text-[#f5f0eb]/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            {Math.round(loadingProgress * 100)}
+          </motion.p>
         </motion.div>
       )}
     </AnimatePresence>
