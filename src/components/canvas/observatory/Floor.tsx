@@ -1,5 +1,5 @@
 // ============================================================================
-// Floor — Large architectural ground plane
+// Floor — Monumental architectural ground plane
 // ============================================================================
 
 'use client';
@@ -8,18 +8,16 @@ import { useMemo } from 'react';
 import { PALETTE, MATERIALS } from '@/lib/three/materials';
 
 /**
- * Monumental ground plane with concentric architectural rings.
- * Creates depth and grounding for the observatory structure.
+ * Monumental ground plane with concentric architectural rings and fine spatial grid.
  */
 export function Floor() {
-  // Concentric circle radii expanding outward from the central observatory
-  const concentricRings = useMemo(() => [8, 16, 26, 40, 58, 80], []);
+  const concentricRings = useMemo(() => [8, 16, 28, 44, 64, 88], []);
 
   return (
     <group position={[0, -0.5, -35]}>
       {/* ─── Main Ground Plane ─── */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[220, 220]} />
+        <planeGeometry args={[260, 260]} />
         <primitive object={MATERIALS.floor} attach="material" />
       </mesh>
 
@@ -28,35 +26,31 @@ export function Floor() {
         <mesh
           key={radius}
           rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, 0.01, 35]} // Centered around origin [0, -0.49, 0]
+          position={[0, 0.015, 35]} // Centered around world origin [0, 0, 0]
         >
-          <ringGeometry args={[radius - 0.06, radius + 0.06, 64]} />
+          <ringGeometry args={[radius - 0.08, radius + 0.08, 96]} />
           <meshBasicMaterial
             color={PALETTE.warmWhite}
             transparent
-            opacity={0.07}
+            opacity={0.18}
             depthWrite={false}
           />
         </mesh>
       ))}
 
-      {/* ─── Subtle Spatial Grid ─── */}
+      {/* ─── Subtle Spatial Ground Grid ─── */}
       <FloorGrid />
     </group>
   );
 }
 
-/**
- * Subtle grid lines on the floor for spatial reference.
- * Very faint — almost invisible until the camera is close.
- */
 function FloorGrid() {
   return (
     <gridHelper
-      args={[220, 88, PALETTE.slate, PALETTE.graphite]}
-      position={[0, 0.005, 0]}
+      args={[260, 104, PALETTE.lightSlate, PALETTE.slate]}
+      position={[0, 0.008, 0]}
       material-transparent
-      material-opacity={0.04}
+      material-opacity={0.08}
     />
   );
 }

@@ -14,16 +14,8 @@ import {
 import { BlendFunction } from 'postprocessing';
 
 /**
- * Post-processing effects that enhance the cinematic feel.
- *
- * Tier gating:
- * - Vignette: always on (negligible cost)
- * - Noise/grain: always on (negligible cost)
- * - Bloom: high + medium tier only (luminanceThreshold keeps it selective)
- * - DOF: reserved for future phases (high tier only)
- *
- * Uses @react-three/postprocessing which provides optimized
- * multi-pass rendering via the postprocessing library.
+ * Post-processing effects that enhance the cinematic atmosphere
+ * without crushing midtones or visibility.
  */
 export function PostEffects() {
   const quality = useQuality();
@@ -37,17 +29,17 @@ export function PostEffects() {
     <EffectComposer multisampling={0}>
       {hasVignette && (
         <Vignette
-          offset={0.3}
-          darkness={0.75}
+          offset={0.4}
+          darkness={0.45}
           blendFunction={BlendFunction.NORMAL}
         />
       )}
 
       {hasBloom && (
         <Bloom
-          luminanceThreshold={0.8}
-          luminanceSmoothing={0.3}
-          intensity={0.4}
+          luminanceThreshold={0.65}
+          luminanceSmoothing={0.4}
+          intensity={0.6}
           mipmapBlur
         />
       )}
@@ -56,7 +48,7 @@ export function PostEffects() {
         <Noise
           premultiply
           blendFunction={BlendFunction.ADD}
-          opacity={0.025}
+          opacity={0.02}
         />
       )}
     </EffectComposer>

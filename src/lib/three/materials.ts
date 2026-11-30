@@ -4,21 +4,24 @@
 
 import * as THREE from 'three';
 
-// ─── Palette ───
+// ─── Refined Architectural Palette ───
+// Carefully tuned for high-contrast architectural visibility in Three.js physical lighting
 export const PALETTE = {
-  background: '#0a0a0a',
-  charcoal: '#1a1a1a',
-  graphite: '#2a2a2a',
-  slate: '#3a3a3a',
-  darkSteel: '#252525',
+  background: '#08080a',
+  charcoal: '#222328',
+  graphite: '#32343c',
+  slate: '#444752',
+  lightSlate: '#606472',
+  darkSteel: '#2a2c34',
   warmWhite: '#f5f0eb',
   accent: '#ffd6a5',
-  coolFill: '#b0c4de',
+  accentBright: '#ffe4c4',
+  coolFill: '#8898aa',
 } as const;
 
 /**
  * Architectural matte material — the default surface of the Observatory.
- * Charcoal/graphite tones, low metalness, high roughness.
+ * Slate/graphite tones with clear visibility and clean specular response.
  */
 export function createArchitecturalMaterial(params?: {
   color?: string;
@@ -27,13 +30,13 @@ export function createArchitecturalMaterial(params?: {
 }): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: params?.color ?? PALETTE.charcoal,
-    roughness: params?.roughness ?? 0.88,
-    metalness: params?.metalness ?? 0.08,
+    roughness: params?.roughness ?? 0.75,
+    metalness: params?.metalness ?? 0.15,
   });
 }
 
 /**
- * Metallic accent material — for structural highlights and edges.
+ * Metallic accent material — for structural highlights, rings, and edges.
  */
 export function createMetallicMaterial(params?: {
   color?: string;
@@ -42,14 +45,13 @@ export function createMetallicMaterial(params?: {
 }): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: params?.color ?? PALETTE.darkSteel,
-    roughness: params?.roughness ?? 0.35,
-    metalness: params?.metalness ?? 0.65,
+    roughness: params?.roughness ?? 0.28,
+    metalness: params?.metalness ?? 0.75,
   });
 }
 
 /**
- * Emissive accent material — low-intensity warm glow for visual accents.
- * Used sparingly to draw the eye.
+ * Emissive accent material — warm tungsten glow.
  */
 export function createEmissiveMaterial(
   color?: string,
@@ -59,44 +61,44 @@ export function createEmissiveMaterial(
   return new THREE.MeshStandardMaterial({
     color: c,
     emissive: c,
-    emissiveIntensity: intensity ?? 0.4,
-    roughness: 0.5,
-    metalness: 0.2,
+    emissiveIntensity: intensity ?? 0.6,
+    roughness: 0.3,
+    metalness: 0.3,
   });
 }
 
-// ─── Pre-built shared materials (avoid re-creating per instance) ───
+// ─── Pre-built shared materials ───
 
 export const MATERIALS = {
   floor: createArchitecturalMaterial({
-    color: '#141414',
-    roughness: 0.92,
-    metalness: 0.05,
+    color: '#1a1b20',
+    roughness: 0.85,
+    metalness: 0.1,
   }),
   pillar: createArchitecturalMaterial({
-    color: PALETTE.graphite,
-    roughness: 0.82,
-    metalness: 0.12,
+    color: '#343740',
+    roughness: 0.7,
+    metalness: 0.2,
   }),
   structure: createArchitecturalMaterial({
-    color: '#1e1e1e',
-    roughness: 0.78,
-    metalness: 0.15,
+    color: '#282a32',
+    roughness: 0.65,
+    metalness: 0.25,
   }),
   structureInner: createMetallicMaterial({
-    color: '#2d2d2d',
-    roughness: 0.4,
-    metalness: 0.55,
+    color: '#424654',
+    roughness: 0.3,
+    metalness: 0.7,
   }),
-  accentRing: createEmissiveMaterial(PALETTE.accent, 0.3),
+  accentRing: createEmissiveMaterial(PALETTE.accent, 0.7),
   darkMatte: createArchitecturalMaterial({
-    color: '#151515',
-    roughness: 0.95,
-    metalness: 0.03,
+    color: '#18191e',
+    roughness: 0.9,
+    metalness: 0.05,
   }),
   lightMatte: createArchitecturalMaterial({
     color: PALETTE.slate,
-    roughness: 0.85,
-    metalness: 0.1,
+    roughness: 0.6,
+    metalness: 0.2,
   }),
 } as const;

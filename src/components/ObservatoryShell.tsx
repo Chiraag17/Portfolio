@@ -15,15 +15,14 @@ import { SECTIONS } from '@/data/sections';
 
 /**
  * Client shell that orchestrates:
- * - Device detection
- * - Reduced motion detection
+ * - Device tier detection
+ * - Reduced motion preference
  * - Scroll timeline bridge
- * - 3D Canvas (fixed background)
- * - DOM overlays (navigation, progress, loader)
- * - Scroll sections (provide height for scrolling)
+ * - Fixed 3D Canvas
+ * - Editorial DOM overlays
+ * - Scroll sections
  */
 export function ObservatoryShell() {
-  // Initialize core systems
   useDeviceTier();
   useReducedMotion();
   useScrollTimeline('.scroll-container');
@@ -40,22 +39,21 @@ export function ObservatoryShell() {
       <Navigation />
       <ProgressIndicator />
 
-      {/* Scroll sections — these create the page height for scrolling */}
+      {/* Scroll sections */}
       <div className="scroll-container">
         {SECTIONS.map((section) => (
           <section
             key={section.id}
             id={section.id}
-            className="relative h-[300vh]" // Each section = 3 viewport heights of scroll
+            className="relative h-[250vh]"
             aria-label={section.label}
           >
-            <div className="section-content sticky top-0 flex h-screen items-center justify-center">
-              {/* Section label — temporary, will be replaced with real content */}
-              <div className="text-center">
-                <span className="block font-mono text-[10px] tracking-[0.3em] text-[#f5f0eb]/30">
+            <div className="section-content sticky top-0 flex h-screen items-end justify-center pb-20 pointer-events-none">
+              <div className="text-center select-none">
+                <span className="block font-mono text-[10px] tracking-[0.35em] text-[#ffd6a5]/60 uppercase">
                   {section.index}
                 </span>
-                <h2 className="mt-2 text-4xl font-extralight tracking-[0.15em] text-[#f5f0eb]/60">
+                <h2 className="mt-2 text-2xl font-light tracking-[0.25em] text-[#f5f0eb]/70 uppercase">
                   {section.label}
                 </h2>
               </div>
