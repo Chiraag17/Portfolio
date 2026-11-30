@@ -1,27 +1,30 @@
 // ============================================================================
-// Material System — Reusable material factory for the Observatory
+// Material System — Architectural Observatory Palette & Factory
 // ============================================================================
 
 import * as THREE from 'three';
 
-// ─── Refined Architectural Palette ───
-// Carefully tuned for high-contrast architectural visibility in Three.js physical lighting
+// ─── Architectural Palette ───
+// Inspired by monolithic concrete, dark structural steel, gunmetal, and champagne trim.
+// Strictly non-sci-fi: no neon, no radioactive colors, no chrome-everywhere.
 export const PALETTE = {
-  background: '#08080a',
-  charcoal: '#222328',
-  graphite: '#32343c',
-  slate: '#444752',
-  lightSlate: '#606472',
-  darkSteel: '#2a2c34',
-  warmWhite: '#f5f0eb',
-  accent: '#ffd6a5',
-  accentBright: '#ffe4c4',
-  coolFill: '#8898aa',
+  background: '#07080a',      // Deep interior facility ambient
+  charcoal: '#18191e',        // Dense architectural concrete
+  graphite: '#252730',        // Structural graphite members
+  slate: '#363944',           // Mid-tone architectural panels
+  lightSlate: '#4e5262',      // Highlight edges / lintels
+  darkSteel: '#1e2026',       // Heavy industrial framing / pylons
+  gunmetal: '#30343f',        // Machined instrument barrels
+  bronzeTrim: '#443f38',      // Muted dark bronze mechanical joints
+  warmWhite: '#eae5de',       // Editorial signage & calibration gauge marks
+  accent: '#d8c4a6',          // Subdued warm champagne / ivory instrument accent
+  accentMuted: '#9e8c74',     // Matte bronze-gold accent for mechanical joints
+  coolFill: '#505663',        // Soft environmental ambient fill
 } as const;
 
 /**
- * Architectural matte material — the default surface of the Observatory.
- * Slate/graphite tones with clear visibility and clean specular response.
+ * Architectural matte material — the foundational surface of the Observatory.
+ * High roughness, subtle metalness, natural light diffusion.
  */
 export function createArchitecturalMaterial(params?: {
   color?: string;
@@ -30,13 +33,14 @@ export function createArchitecturalMaterial(params?: {
 }): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: params?.color ?? PALETTE.charcoal,
-    roughness: params?.roughness ?? 0.75,
-    metalness: params?.metalness ?? 0.15,
+    roughness: params?.roughness ?? 0.82,
+    metalness: params?.metalness ?? 0.12,
   });
 }
 
 /**
- * Metallic accent material — for structural highlights, rings, and edges.
+ * Precision machined metal — for structural pylons, collars, and mechanical assemblies.
+ * Controlled semi-matte specular response without looking like mirror chrome.
  */
 export function createMetallicMaterial(params?: {
   color?: string;
@@ -45,60 +49,90 @@ export function createMetallicMaterial(params?: {
 }): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
     color: params?.color ?? PALETTE.darkSteel,
-    roughness: params?.roughness ?? 0.28,
-    metalness: params?.metalness ?? 0.75,
+    roughness: params?.roughness ?? 0.45,
+    metalness: params?.metalness ?? 0.65,
   });
 }
 
 /**
- * Emissive accent material — warm tungsten glow.
+ * Restrained instrument trim material — muted champagne metal.
+ * NOT neon; uses low emissive intensity solely for micro-contrast under shadows.
  */
-export function createEmissiveMaterial(
-  color?: string,
-  intensity?: number,
-): THREE.MeshStandardMaterial {
-  const c = color ?? PALETTE.accent;
+export function createAccentMaterial(params?: {
+  intensity?: number;
+}): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({
-    color: c,
-    emissive: c,
-    emissiveIntensity: intensity ?? 0.6,
-    roughness: 0.3,
-    metalness: 0.3,
+    color: PALETTE.accent,
+    emissive: PALETTE.accent,
+    emissiveIntensity: params?.intensity ?? 0.12, // Subdued, non-neon
+    roughness: 0.38,
+    metalness: 0.72,
   });
 }
 
 // ─── Pre-built shared materials ───
 
 export const MATERIALS = {
+  // Massive architectural floor slabs
   floor: createArchitecturalMaterial({
-    color: '#1a1b20',
+    color: '#141519',
+    roughness: 0.72,
+    metalness: 0.18,
+  }),
+  // Architectural slab seams & calibration lines
+  floorSeam: new THREE.MeshBasicMaterial({
+    color: PALETTE.slate,
+    transparent: true,
+    opacity: 0.25,
+  }),
+  // Calibration concentric arcs
+  floorGauge: new THREE.MeshBasicMaterial({
+    color: PALETTE.warmWhite,
+    transparent: true,
+    opacity: 0.12,
+  }),
+  // Flanking monumental columns & porticos
+  pillar: createArchitecturalMaterial({
+    color: '#282a33',
     roughness: 0.85,
     metalness: 0.1,
   }),
-  pillar: createArchitecturalMaterial({
-    color: '#343740',
-    roughness: 0.7,
-    metalness: 0.2,
-  }),
+  // Primary structural instrument framing
   structure: createArchitecturalMaterial({
-    color: '#282a32',
-    roughness: 0.65,
-    metalness: 0.25,
+    color: '#20222a',
+    roughness: 0.68,
+    metalness: 0.32,
   }),
+  // Precision machined inner aperture barrels & rings
   structureInner: createMetallicMaterial({
-    color: '#424654',
-    roughness: 0.3,
-    metalness: 0.7,
+    color: '#343844',
+    roughness: 0.38,
+    metalness: 0.68,
   }),
-  accentRing: createEmissiveMaterial(PALETTE.accent, 0.7),
-  darkMatte: createArchitecturalMaterial({
-    color: '#18191e',
+  // Gunmetal mechanical collars & brackets
+  machinedSteel: createMetallicMaterial({
+    color: '#242730',
+    roughness: 0.48,
+    metalness: 0.58,
+  }),
+  // Subtle warm champagne instrument collar (low emissive, no neon)
+  instrumentTrim: createAccentMaterial({ intensity: 0.15 }),
+  // Matte dark plinth / podium stone
+  plinthMatte: createArchitecturalMaterial({
+    color: '#131418',
+    roughness: 0.92,
+    metalness: 0.06,
+  }),
+  // Perimeter facility concrete walls
+  facilityWall: createArchitecturalMaterial({
+    color: '#16171c',
     roughness: 0.9,
-    metalness: 0.05,
+    metalness: 0.08,
   }),
-  lightMatte: createArchitecturalMaterial({
-    color: PALETTE.slate,
-    roughness: 0.6,
-    metalness: 0.2,
+  // Structural overhead truss steel
+  trussSteel: createArchitecturalMaterial({
+    color: '#1f2128',
+    roughness: 0.75,
+    metalness: 0.4,
   }),
 } as const;

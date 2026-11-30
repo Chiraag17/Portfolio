@@ -1,5 +1,5 @@
 // ============================================================================
-// ObservatoryLighting — Cinematic three-point lighting + zone accents
+// ObservatoryLighting — Architectural Cinematography Lighting
 // ============================================================================
 
 'use client';
@@ -11,13 +11,14 @@ import { ZONES } from '@/data/zones';
 import { PALETTE } from '@/lib/three/materials';
 
 /**
- * Cinematic lighting setup for the Observatory.
+ * Architectural cinematography lighting:
+ * - Key Light: Soft directional light casting realistic architectural shadows
+ * - Fill Light: Low-level cool ambient fill maintaining clean silhouette contrast
+ * - Rim Light: Grazing back light separating columns and pylons from the rear wall
+ * - Instrument Internal Wash: Focused warm ivory illumination inside the aperture barrel
+ * - Waypoint Practical Lights: Understated floor-recessed illumination along the runway
  *
- * Key Light:   Crisp warm directional — main architectural illumination and soft shadows
- * Fill Light:  Balanced ambient fill — ensures geometric readability without pure blacks
- * Rim Light:   High-angle cool rim light — highlights column and structure silhouettes
- * Central Glow: Warm focal point at the central lens/aperture structure
- * Zone Accents: Warm pool lights illuminating each landmark zone
+ * Strict restraint: No glowing neon or floating radioactive point sources.
  */
 export function ObservatoryLighting() {
   const quality = useQuality();
@@ -25,67 +26,68 @@ export function ObservatoryLighting() {
 
   return (
     <>
-      {/* ─── Key Light: Warm Architectural Directional ─── */}
+      {/* ─── 1. Key Light: Soft Directional Architectural Illumination ─── */}
       <directionalLight
         ref={keyLightRef}
-        position={[25, 30, 20]}
-        intensity={2.2}
-        color="#fff4e8"
+        position={[22, 28, 16]}
+        intensity={1.7}
+        color="#fff5ea"
         castShadow={quality.shadows}
         shadow-mapSize-width={quality.shadowMapSize}
         shadow-mapSize-height={quality.shadowMapSize}
-        shadow-camera-left={-45}
-        shadow-camera-right={45}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-10}
+        shadow-camera-left={-35}
+        shadow-camera-right={35}
+        shadow-camera-top={25}
+        shadow-camera-bottom={-8}
         shadow-camera-near={1}
-        shadow-camera-far={90}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.03}
+        shadow-camera-far={85}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.025}
       />
 
-      {/* ─── Fill Light: Ambient architectural fill ─── */}
-      <ambientLight intensity={0.5} color={PALETTE.coolFill} />
+      {/* ─── 2. Ambient Fill: Deep Environmental Facility Ambient ─── */}
+      <ambientLight intensity={0.35} color={PALETTE.coolFill} />
 
-      {/* ─── Rim / Silhouette Light: Cool back light ─── */}
+      {/* ─── 3. Rim / Silhouette Grazing Light ─── */}
       <directionalLight
-        position={[-20, 25, -50]}
-        intensity={1.2}
-        color="#a0b8d0"
+        position={[-18, 22, -45]}
+        intensity={0.7}
+        color="#8294a8"
       />
 
-      {/* ─── High Sky Downlight ─── */}
+      {/* ─── 4. High Sky Diffuse Wash ─── */}
       <directionalLight
-        position={[0, 40, 0]}
-        intensity={0.6}
-        color="#e0e8f0"
+        position={[0, 35, -15]}
+        intensity={0.35}
+        color="#a0aab8"
       />
 
-      {/* ─── Central Structure Core Light ─── */}
+      {/* ─── 5. Instrument Barrel Internal Illumination ─── */}
+      {/* Soft warm champagne light recessed inside the aperture collimator */}
       <pointLight
-        position={[0, 3.5, -2]}
-        intensity={3.5}
+        position={[0, 4.5, -2.5]}
+        intensity={1.1}
         color={PALETTE.accent}
-        distance={35}
-        decay={1.6}
+        distance={18}
+        decay={1.8}
       />
 
-      {/* ─── Zone Accent Lights ─── */}
+      {/* ─── 6. Zone Architectural Accent Illumination ─── */}
       {ZONES.map((zone) => (
         <pointLight
           key={zone.id}
-          position={[zone.position[0], 5, zone.position[2]]}
-          intensity={2.0}
+          position={[zone.position[0], 3.5, zone.position[2]]}
+          intensity={0.65}
           color={PALETTE.accent}
-          distance={30}
-          decay={1.7}
+          distance={16}
+          decay={1.9}
         />
       ))}
 
-      {/* ─── Architectural Corridor Waypoint Lights ─── */}
-      <pointLight position={[0, 4, -15]} intensity={1.2} color="#ffd6a5" distance={22} decay={1.8} />
-      <pointLight position={[0, 4, -35]} intensity={1.2} color="#ffd6a5" distance={22} decay={1.8} />
-      <pointLight position={[0, 4, -55]} intensity={1.2} color="#ffd6a5" distance={22} decay={1.8} />
+      {/* ─── 7. Recessed Floor Waypoint Washes ─── */}
+      <pointLight position={[0, 1.2, -18]} intensity={0.4} color="#dfcfb8" distance={14} decay={2.0} />
+      <pointLight position={[0, 1.2, -42]} intensity={0.4} color="#dfcfb8" distance={14} decay={2.0} />
+      <pointLight position={[0, 1.2, -66]} intensity={0.4} color="#dfcfb8" distance={14} decay={2.0} />
     </>
   );
 }

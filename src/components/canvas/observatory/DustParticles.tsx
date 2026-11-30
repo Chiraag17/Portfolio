@@ -1,5 +1,5 @@
 // ============================================================================
-// DustParticles — Sparse atmospheric particles
+// DustParticles — Sparse Indoor Environmental Dust Motes
 // ============================================================================
 
 'use client';
@@ -11,10 +11,10 @@ import { useQuality } from '@/systems/performance/QualityProvider';
 import { useStore } from '@/store/useStore';
 
 /**
- * Generates deterministic particle positions and velocities.
- * Uses a pure linear congruential generator to avoid Math.random purity issues.
+ * Generates deterministic dust mote positions and velocities.
+ * Emulates gentle indoor thermal currents in a vast hall, NOT outer space stars.
  */
-function generateParticleData(count: number) {
+function generateDustData(count: number) {
   let seed = 42;
   const nextRandom = () => {
     seed = (seed * 16807) % 2147483647;
@@ -23,31 +23,27 @@ function generateParticleData(count: number) {
 
   const pos = new Float32Array(count * 3);
   const vel = new Float32Array(count * 3);
-  const spread = 80;
-  const depthRange = 120;
+  const spreadX = 45;
+  const depthRange = 90;
 
   for (let i = 0; i < count; i++) {
     const i3 = i * 3;
-    // Distribute in a large volume around the camera path
-    pos[i3] = (nextRandom() - 0.5) * spread;
-    pos[i3 + 1] = nextRandom() * 12 - 1; // Floor to slightly above structures
-    pos[i3 + 2] = -nextRandom() * depthRange + 20; // From behind camera to far away
+    // Distributed within the interior hall volume
+    pos[i3] = (nextRandom() - 0.5) * spreadX;
+    pos[i3 + 1] = nextRandom() * 11 + 0.2; // 0.2m above floor to lower truss height
+    pos[i3 + 2] = -nextRandom() * depthRange + 15; // From behind camera into the corridor
 
-    // Very slow drift velocities
-    vel[i3] = (nextRandom() - 0.5) * 0.003;
-    vel[i3 + 1] = (nextRandom() - 0.3) * 0.002; // Slight upward bias
-    vel[i3 + 2] = (nextRandom() - 0.5) * 0.002;
+    // Microscopic indoor air current drift (exceedingly subtle)
+    vel[i3] = (nextRandom() - 0.5) * 0.0012;
+    vel[i3 + 1] = (nextRandom() - 0.45) * 0.0008; // Very slight buoyancy
+    vel[i3 + 2] = (nextRandom() - 0.5) * 0.001;
   }
   return { positions: pos, velocities: vel };
 }
 
 /**
- * Subtle atmospheric dust particles that float through the Observatory.
- *
- * - Uses THREE.Points with BufferGeometry for minimal draw calls
- * - Particle count scales with device quality tier
- * - Disabled or static under prefers-reduced-motion
- * - Slow, organic drift — NOT snow, rain, or sparkles
+ * Sparse, subtle dust motes floating gently in the architectural space.
+ * Reduced density by ~70% to eliminate any space/starfield appearance.
  */
 export function DustParticles() {
   const pointsRef = useRef<THREE.Points>(null);
@@ -55,7 +51,7 @@ export function DustParticles() {
   const count = quality.particleCount;
 
   const { positions, velocities } = useMemo(
-    () => generateParticleData(count),
+    () => generateDustData(count),
     [count]
   );
 
@@ -74,12 +70,12 @@ export function DustParticles() {
       arr[i3 + 1] += velocities[i3 + 1];
       arr[i3 + 2] += velocities[i3 + 2];
 
-      // Wrap particles that drift too far
-      if (arr[i3 + 1] > 12) arr[i3 + 1] = -1;
-      if (arr[i3 + 1] < -1) arr[i3 + 1] = 12;
-      if (Math.abs(arr[i3]) > 40) arr[i3] *= -0.5;
-      if (arr[i3 + 2] > 25 || arr[i3 + 2] < -100) {
-        arr[i3 + 2] = -(arr[i3 + 2] % 100);
+      // Soft boundary recycling within the facility volume
+      if (arr[i3 + 1] > 12) arr[i3 + 1] = 0.5;
+      if (arr[i3 + 1] < 0.2) arr[i3 + 1] = 11.5;
+      if (Math.abs(arr[i3]) > 25) arr[i3] *= -0.8;
+      if (arr[i3 + 2] > 20 || arr[i3 + 2] < -80) {
+        arr[i3 + 2] = -(Math.abs(arr[i3 + 2]) % 75);
       }
     }
 
@@ -96,10 +92,10 @@ export function DustParticles() {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.04}
-        color="#f5f0eb"
+        size={0.018} // Microscopic dust particle size
+        color="#d2c9bd" // Warm architectural grey-ivory (NOT bright star point)
         transparent
-        opacity={0.35}
+        opacity={0.18} // Barely perceptible dust in air
         sizeAttenuation
         depthWrite={false}
       />

@@ -120,7 +120,7 @@ export function ArchFrames() {
             {/* Subtle accent trim along underside of lintel */}
             <mesh position={[0, f.height - 0.5 - f.thickness * 0.6, 0]}>
               <boxGeometry args={[f.span - 1, 0.04, f.thickness]} />
-              <primitive object={MATERIALS.accentRing} attach="material" />
+              <primitive object={MATERIALS.instrumentTrim} attach="material" />
             </mesh>
           </group>
         );

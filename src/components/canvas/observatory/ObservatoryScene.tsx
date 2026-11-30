@@ -8,6 +8,7 @@ import { Floor } from './Floor';
 import { Pillars, ArchFrames } from './Pillars';
 import { CentralStructure } from './CentralStructure';
 import { ZoneMarkers } from './ZoneMarkers';
+import { ObservatoryFacility } from './ObservatoryFacility';
 import { DustParticles } from './DustParticles';
 import { ObservatoryLighting } from './ObservatoryLighting';
 
@@ -16,18 +17,20 @@ import { ObservatoryLighting } from './ObservatoryLighting';
  *
  * Hierarchy:
  * ObservatoryScene
- *   ├── ObservatoryLighting (cinematic three-point + zone accents)
- *   ├── Floor (monumental ground plane + concentric rings + grid)
- *   ├── Pillars (instanced columns)
- *   ├── ArchFrames (rectangular gateway frames)
- *   ├── CentralStructure (aperture/lens at origin)
- *   ├── ZoneMarkers (BUILD, THINK, SECURE, EXPLORE)
- *   └── DustParticles (atmospheric haze)
+ *   ├── ObservatoryLighting (architectural directional + soft fill + rim)
+ *   ├── ObservatoryFacility (distant boundary walls & overhead roof trusses)
+ *   ├── Floor (monumental graphite slabs + calibration markings + transit rails)
+ *   ├── Pillars (instanced column colonnade)
+ *   ├── ArchFrames (open portal gateway frames)
+ *   ├── CentralStructure (collimator barrel instrument & stepped dais)
+ *   ├── ZoneMarkers (BUILD, THINK, SECURE, EXPLORE architectural pavilions)
+ *   └── DustParticles (sparse indoor environmental dust motes)
  */
 export function ObservatoryScene() {
   return (
     <group>
       <ObservatoryLighting />
+      <ObservatoryFacility />
       <Floor />
       <Pillars />
       <ArchFrames />

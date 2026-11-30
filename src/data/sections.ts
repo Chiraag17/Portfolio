@@ -1,5 +1,5 @@
 // ============================================================================
-// Section Data — The Observatory
+// Section Data — The Observatory Exhibition Index
 // ============================================================================
 
 import type { Section } from '@/types/scene';
@@ -14,38 +14,38 @@ export const SECTIONS: Section[] = [
   },
   {
     id: 'observatory',
-    label: 'WORK',
+    label: 'OBSERVATORY',
     index: '02',
     scrollRange: [0.18, 0.35],
     cameraKeyframeId: 'observatory-enter',
   },
   {
-    id: 'projects',
-    label: 'SYSTEMS',
+    id: 'build',
+    label: 'BUILD',
     index: '03',
-    scrollRange: [0.35, 0.68],
+    scrollRange: [0.35, 0.50],
     cameraKeyframeId: 'projects-build',
   },
   {
-    id: 'experience',
-    label: 'EXPERIENCE',
+    id: 'think',
+    label: 'THINK',
     index: '04',
-    scrollRange: [0.68, 0.78],
-    cameraKeyframeId: 'experience-enter',
+    scrollRange: [0.50, 0.65],
+    cameraKeyframeId: 'projects-think',
   },
   {
-    id: 'about',
-    label: 'ABOUT',
+    id: 'secure',
+    label: 'SECURE',
     index: '05',
-    scrollRange: [0.78, 0.88],
-    cameraKeyframeId: 'about-enter',
+    scrollRange: [0.65, 0.80],
+    cameraKeyframeId: 'projects-secure',
   },
   {
-    id: 'contact',
-    label: 'CONTACT',
+    id: 'explore',
+    label: 'EXPLORE',
     index: '06',
-    scrollRange: [0.88, 1.0],
-    cameraKeyframeId: 'contact-enter',
+    scrollRange: [0.80, 1.0],
+    cameraKeyframeId: 'about-enter',
   },
 ];
 
@@ -58,6 +58,5 @@ export function getSectionAtProgress(progress: number): Section {
       return section;
     }
   }
-  // Fallback to last section
   return SECTIONS[SECTIONS.length - 1];
 }

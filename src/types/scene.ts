@@ -57,7 +57,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: true,
     shadowMapSize: 1024,
     postProcessing: ['bloom', 'vignette', 'dof', 'noise'],
-    particleCount: 2000,
+    particleCount: 500, // Reduced by 75% — subtle indoor dust motes, not outer space stars
     geometryDetail: 1.0,
     pointerParallax: true,
   },
@@ -66,7 +66,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: true,
     shadowMapSize: 512,
     postProcessing: ['bloom', 'vignette', 'noise'],
-    particleCount: 800,
+    particleCount: 220, // Reduced by 72%
     geometryDetail: 0.6,
     pointerParallax: true,
   },
@@ -75,7 +75,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: false,
     shadowMapSize: 0,
     postProcessing: ['vignette'],
-    particleCount: 200,
+    particleCount: 60, // Reduced by 70%
     geometryDetail: 0.3,
     pointerParallax: false,
   },

@@ -19,8 +19,8 @@ import { SECTIONS } from '@/data/sections';
  * - Reduced motion preference
  * - Scroll timeline bridge
  * - Fixed 3D Canvas
- * - Editorial DOM overlays
- * - Scroll sections
+ * - Editorial exhibition DOM overlays
+ * - Scroll section volume
  */
 export function ObservatoryShell() {
   useDeviceTier();
@@ -48,12 +48,12 @@ export function ObservatoryShell() {
             className="relative h-[250vh]"
             aria-label={section.label}
           >
-            <div className="section-content sticky top-0 flex h-screen items-end justify-center pb-20 pointer-events-none">
+            <div className="section-content sticky top-0 flex h-screen items-end justify-center pb-16 pointer-events-none">
               <div className="text-center select-none">
-                <span className="block font-mono text-[10px] tracking-[0.35em] text-[#ffd6a5]/60 uppercase">
+                <span className="block font-mono text-[9px] tracking-[0.3em] text-[#d8c4a6]/60 uppercase">
                   {section.index}
                 </span>
-                <h2 className="mt-2 text-2xl font-light tracking-[0.25em] text-[#f5f0eb]/70 uppercase">
+                <h2 className="mt-1 text-xl font-light tracking-[0.25em] text-[#ece7e1]/75 uppercase">
                   {section.label}
                 </h2>
               </div>

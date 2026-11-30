@@ -1,5 +1,5 @@
 // ============================================================================
-// PostEffects — Tier-gated post-processing effects
+// PostEffects — Restrained Architectural Cinematography Pipeline
 // ============================================================================
 
 'use client';
@@ -14,8 +14,10 @@ import {
 import { BlendFunction } from 'postprocessing';
 
 /**
- * Post-processing effects that enhance the cinematic atmosphere
- * without crushing midtones or visibility.
+ * Restrained post-processing pipeline:
+ * - Selective micro-bloom: high luminance threshold, zero neon halo
+ * - Architectural vignette: subtle edge focus without crushing corner geometry
+ * - Fine 35mm photographic grain: adds organic physical texture
  */
 export function PostEffects() {
   const quality = useQuality();
@@ -29,17 +31,17 @@ export function PostEffects() {
     <EffectComposer multisampling={0}>
       {hasVignette && (
         <Vignette
-          offset={0.4}
-          darkness={0.45}
+          offset={0.45}
+          darkness={0.38}
           blendFunction={BlendFunction.NORMAL}
         />
       )}
 
       {hasBloom && (
         <Bloom
-          luminanceThreshold={0.65}
-          luminanceSmoothing={0.4}
-          intensity={0.6}
+          luminanceThreshold={0.88} // Only genuine specular glints
+          luminanceSmoothing={0.3}
+          intensity={0.18}          // Very low, strictly non-neon
           mipmapBlur
         />
       )}
@@ -48,7 +50,7 @@ export function PostEffects() {
         <Noise
           premultiply
           blendFunction={BlendFunction.ADD}
-          opacity={0.02}
+          opacity={0.014}
         />
       )}
     </EffectComposer>

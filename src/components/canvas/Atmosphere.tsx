@@ -1,5 +1,5 @@
 // ============================================================================
-// Atmosphere — Fog and background color
+// Atmosphere — Architectural Fog & Atmospheric Depth
 // ============================================================================
 
 'use client';
@@ -10,11 +10,11 @@ import * as THREE from 'three';
 import { useStore } from '@/store/useStore';
 
 /**
- * Sets up atmospheric depth for the Observatory:
- * - Exponential fog creating cinematic scale and distance fading
- * - Deep background color
+ * Atmospheric depth for the vast interior observatory hall:
+ * - Exponential fog creating distance separation and scale
+ * - Deep architectural obsidian/graphite background
  *
- * Density subtly shifts along scroll progress without crushing geometry.
+ * Density subtly shifts along scroll progress without extinguishing geometry.
  */
 export function Atmosphere() {
   const fogRef = useRef<THREE.FogExp2>(null);
@@ -24,23 +24,23 @@ export function Atmosphere() {
 
     if (fogRef.current) {
       if (progress < 0.18) {
-        // Subtle mystery at entrance, clearly revealing aperture
+        // Subtle entrance atmosphere framing the primary instrument
         const introT = progress / 0.18;
-        fogRef.current.density = 0.016 - introT * 0.008;
+        fogRef.current.density = 0.011 - introT * 0.004;
       } else if (progress < 0.6) {
-        // Crisp architectural depth throughout the main corridor
-        fogRef.current.density = 0.008;
+        // Crisp architectural depth down the column corridor
+        fogRef.current.density = 0.007;
       } else {
-        // Distant horizon haze for deep zones
-        fogRef.current.density = 0.006;
+        // Distant horizon haze revealing the boundary wall and distant pavilions
+        fogRef.current.density = 0.005;
       }
     }
   });
 
   return (
     <>
-      <color attach="background" args={['#08080a']} />
-      <fogExp2 attach="fog" args={['#08080a', 0.014]} ref={fogRef} />
+      <color attach="background" args={['#07080a']} />
+      <fogExp2 attach="fog" args={['#07080a', 0.01]} ref={fogRef} />
     </>
   );
 }

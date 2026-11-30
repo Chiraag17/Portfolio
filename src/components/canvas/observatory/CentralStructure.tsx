@@ -1,5 +1,5 @@
 // ============================================================================
-// CentralStructure — Monumental circular/optical aperture at origin
+// CentralStructure — Monumental Architectural Observational Instrument
 // ============================================================================
 
 'use client';
@@ -7,127 +7,300 @@
 import { useRef, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { MATERIALS, PALETTE } from '@/lib/three/materials';
+import { MATERIALS } from '@/lib/three/materials';
 import { useStore } from '@/store/useStore';
 
 /**
- * The Central Structure is the primary focal point of the Observatory.
+ * Reimagined Central Observatory Instrument.
  *
- * It is a monumental circular/optical aperture structure.
- *
- * Construction:
- * - Outer lens housing: massive dark steel torus
- * - Concentric aperture rings: rotating mechanical precision rings
- * - Warm tungsten accent ring: visible focal illumination
- * - 4 vertical support pylons
- * - Multi-tiered stepped circular base platform
+ * Physical architectural observational apparatus:
+ * - Deep cylindrical collimator barrel / shroud extending along Z
+ * - Heavy structural outer collar with bolted mechanical gusset ribs
+ * - Layered internal diaphragms / precision aperture stages with physical depth
+ * - Monumental architectural support pylons and angled buttresses
+ * - Stepped stone plinth anchoring the apparatus into the facility floor
+ * - Restrained champagne metal trims that catch light without glowing like neon
  */
 export function CentralStructure() {
   const groupRef = useRef<THREE.Group>(null);
 
-  // Smooth rotation for the inner optical rings
+  // Smooth, subtle mechanical rotation of the interior precision diaphragm
   useFrame((_, delta) => {
     const reducedMotion = useStore.getState().reducedMotion;
     if (reducedMotion || !groupRef.current) return;
 
-    const inner = groupRef.current.children.find(
-      (c) => c.userData.id === 'inner-rings'
+    const diaphragm = groupRef.current.children.find(
+      (c) => c.userData.id === 'precision-diaphragm'
     ) as THREE.Group | undefined;
-    if (inner) {
-      inner.rotation.z += delta * 0.05;
+    if (diaphragm) {
+      diaphragm.rotation.z += delta * 0.02;
     }
   });
 
   return (
     <group ref={groupRef} position={[0, 4.5, -2]}>
-      {/* ─── Outer Lens Housing ─── */}
-      <mesh castShadow receiveShadow>
-        <torusGeometry args={[6, 0.7, 24, 64]} />
+      {/* ─── 1. Deep Cylindrical Instrument Barrel (Depth along Z) ─── */}
+      {/* Outer structural cowl */}
+      <mesh position={[0, 0, -2.5]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[6.2, 6.4, 5.5, 48, 1, true]} />
         <primitive object={MATERIALS.structure} attach="material" />
       </mesh>
 
-      {/* ─── Secondary Chamfered Frame ─── */}
-      <mesh>
-        <torusGeometry args={[5.2, 0.25, 16, 48]} />
+      {/* Inner recessed chamber liner (machined steel) */}
+      <mesh position={[0, 0, -2.5]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[5.7, 5.7, 5.6, 48, 1, true]} />
+        <primitive object={MATERIALS.machinedSteel} attach="material" />
+      </mesh>
+
+      {/* ─── 2. Front Heavy Structural Collar ─── */}
+      <mesh position={[0, 0, 0.2]} castShadow receiveShadow>
+        <torusGeometry args={[6.2, 0.55, 20, 64]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+
+      {/* Front chamfered retention ring */}
+      <mesh position={[0, 0, 0.4]}>
+        <torusGeometry args={[5.5, 0.2, 16, 48]} />
+        <primitive object={MATERIALS.machinedSteel} attach="material" />
+      </mesh>
+
+      {/* Fine-gauge champagne instrument bevel collar (subdued, not neon) */}
+      <mesh position={[0, 0, 0.5]}>
+        <torusGeometry args={[5.1, 0.08, 12, 64]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+
+      {/* ─── 3. Radial Structural Gussets / Mounting Brackets ─── */}
+      <StructuralGussets count={8} radius={6.2} />
+
+      {/* ─── 4. Recessed Internal Diaphragms & Baffles (Physical Depth) ─── */}
+      {/* Fixed intermediate baffle at z = -1.2 */}
+      <mesh position={[0, 0, -1.2]} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[4.2, 5.6, 48]} />
         <primitive object={MATERIALS.structureInner} attach="material" />
       </mesh>
 
-      {/* ─── Rotating Optical Aperture Rings ─── */}
-      <group userData={{ id: 'inner-rings' }}>
+      {/* Rotating precision aperture stage at z = -2.2 */}
+      <group userData={{ id: 'precision-diaphragm' }} position={[0, 0, -2.2]}>
         <mesh>
-          <torusGeometry args={[4.2, 0.2, 16, 48]} />
+          <ringGeometry args={[3.2, 4.2, 48]} />
           <primitive object={MATERIALS.structureInner} attach="material" />
         </mesh>
-        <mesh>
-          <torusGeometry args={[2.8, 0.16, 12, 36]} />
-          <primitive object={MATERIALS.structureInner} attach="material" />
+        {/* Fine mechanical index ring */}
+        <mesh position={[0, 0, 0.02]}>
+          <ringGeometry args={[3.3, 3.42, 48]} />
+          <primitive object={MATERIALS.instrumentTrim} attach="material" />
         </mesh>
-        <mesh>
-          <torusGeometry args={[1.5, 0.12, 10, 32]} />
-          <primitive object={MATERIALS.structureInner} attach="material" />
-        </mesh>
+        {/* Radial diaphragm vane guides */}
+        <DiaphragmVanes count={12} innerR={3.45} outerR={4.15} />
       </group>
 
-      {/* ─── Warm Tungsten Luminescent Ring ─── */}
-      <mesh>
-        <torusGeometry args={[4.8, 0.09, 12, 64]} />
-        <meshStandardMaterial
-          color={PALETTE.accent}
-          emissive={PALETTE.accent}
-          emissiveIntensity={1.4}
-          roughness={0.2}
-          metalness={0.8}
-        />
+      {/* Deep interior choke ring at z = -3.8 */}
+      <mesh position={[0, 0, -3.8]} rotation={[Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[2.4, 5.6, 48]} />
+        <primitive object={MATERIALS.machinedSteel} attach="material" />
       </mesh>
 
-      {/* ─── Vertical Support Pylons ─── */}
-      <SupportColumn position={[-6.2, -4, 0]} height={9} />
-      <SupportColumn position={[6.2, -4, 0]} height={9} />
-      <SupportColumn position={[0, -4, -6.2]} height={9} />
-      <SupportColumn position={[0, -4, 6.2]} height={9} />
+      {/* Rear exit frame at z = -5.2 (framing the central corridor) */}
+      <mesh position={[0, 0, -5.2]} castShadow receiveShadow>
+        <torusGeometry args={[5.6, 0.45, 16, 48]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
 
-      {/* ─── Stepped Circular Base ─── */}
-      <BasePlatform />
+      {/* ─── 5. Monumental Architectural Pylons & Buttresses ─── */}
+      {/* Massive Left Pylon */}
+      <Pylon position={[-6.8, -4.2, -1.0]} width={1.2} depth={2.4} height={9.5} />
+      <AngledButtress position={[-8.0, -5.0, -1.0]} angle={0.25} />
+
+      {/* Massive Right Pylon */}
+      <Pylon position={[6.8, -4.2, -1.0]} width={1.2} depth={2.4} height={9.5} />
+      <AngledButtress position={[8.0, -5.0, -1.0]} angle={-0.25} />
+
+      {/* Rear stabilizing columns */}
+      <mesh position={[-5.8, -4.2, -4.2]} castShadow receiveShadow>
+        <boxGeometry args={[0.9, 9.5, 1.2]} />
+        <primitive object={MATERIALS.pillar} attach="material" />
+      </mesh>
+      <mesh position={[5.8, -4.2, -4.2]} castShadow receiveShadow>
+        <boxGeometry args={[0.9, 9.5, 1.2]} />
+        <primitive object={MATERIALS.pillar} attach="material" />
+      </mesh>
+
+      {/* ─── 6. Stepped Architectural Plinth / Dais ─── */}
+      <BasePlinth />
     </group>
   );
 }
 
-function SupportColumn({
+/**
+ * Radial structural brackets bracing the outer collar against the cylinder barrel.
+ */
+function StructuralGussets({ count, radius }: { count: number; radius: number }) {
+  const gussets = useMemo(() => {
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2;
+      items.push({
+        angle,
+        x: Math.cos(angle) * radius,
+        y: Math.sin(angle) * radius,
+      });
+    }
+    return items;
+  }, [count, radius]);
+
+  return (
+    <group>
+      {gussets.map((g, i) => (
+        <group key={i} position={[g.x, g.y, -0.6]} rotation={[0, 0, g.angle + Math.PI / 2]}>
+          <mesh castShadow receiveShadow>
+            <boxGeometry args={[0.3, 0.8, 1.4]} />
+            <primitive object={MATERIALS.machinedSteel} attach="material" />
+          </mesh>
+          {/* Subtle champagne mechanical bolt pin */}
+          <mesh position={[0, 0.45, 0.4]}>
+            <cylinderGeometry args={[0.06, 0.06, 0.35, 12]} />
+            <primitive object={MATERIALS.instrumentTrim} attach="material" />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
+/**
+ * Mechanical radial vane lines on the rotating aperture stage.
+ */
+function DiaphragmVanes({
+  count,
+  innerR,
+  outerR,
+}: {
+  count: number;
+  innerR: number;
+  outerR: number;
+}) {
+  const length = outerR - innerR;
+  const midR = innerR + length / 2;
+
+  const vanes = useMemo(() => {
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2;
+      items.push({
+        x: Math.cos(angle) * midR,
+        y: Math.sin(angle) * midR,
+        rot: angle + Math.PI / 2,
+      });
+    }
+    return items;
+  }, [count, midR]);
+
+  return (
+    <group>
+      {vanes.map((v, i) => (
+        <mesh key={i} position={[v.x, v.y, 0.01]} rotation={[0, 0, v.rot]}>
+          <planeGeometry args={[0.04, length]} />
+          <primitive object={MATERIALS.floorSeam} attach="material" />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+/**
+ * Monumental structural vertical pylon supporting the instrument frame.
+ */
+function Pylon({
   position,
+  width,
+  depth,
   height,
 }: {
   position: [number, number, number];
+  width: number;
+  depth: number;
   height: number;
 }) {
   return (
-    <mesh position={position} castShadow receiveShadow>
-      <cylinderGeometry args={[0.3, 0.45, height, 16]} />
-      <primitive object={MATERIALS.pillar} attach="material" />
+    <group position={position}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[width, height, depth]} />
+        <primitive object={MATERIALS.pillar} attach="material" />
+      </mesh>
+      {/* Recessed vertical architectural reveal channel */}
+      <mesh position={[0, 0, depth / 2 + 0.01]}>
+        <planeGeometry args={[width * 0.3, height * 0.9]} />
+        <primitive object={MATERIALS.plinthMatte} attach="material" />
+      </mesh>
+    </group>
+  );
+}
+
+/**
+ * Diagonal architectural buttress anchoring pylon into the ground plinth.
+ */
+function AngledButtress({
+  position,
+  angle,
+}: {
+  position: [number, number, number];
+  angle: number;
+}) {
+  return (
+    <mesh position={position} rotation={[0, 0, angle]} castShadow receiveShadow>
+      <boxGeometry args={[0.7, 6.5, 1.8]} />
+      <primitive object={MATERIALS.structure} attach="material" />
     </mesh>
   );
 }
 
-function BasePlatform() {
-  const steps = useMemo(
+/**
+ * Tiered architectural plinth/dais anchoring the instrument into the floor.
+ */
+function BasePlinth() {
+  const tiers = useMemo(
     () => [
-      { radius: 9, height: 0.4, y: -8.8 },
-      { radius: 7.5, height: 0.35, y: -8.4 },
-      { radius: 6.2, height: 0.3, y: -8.05 },
+      // Bottom terrace: wide monumental foundation slab
+      { width: 22, depth: 14, height: 0.4, y: -8.8 },
+      // Mid terrace: observation platform
+      { width: 18, depth: 10, height: 0.35, y: -8.4 },
+      // Top cradle plinth directly seating the apparatus
+      { width: 15, depth: 7, height: 0.3, y: -8.05 },
     ],
     []
   );
 
   return (
     <group>
-      {steps.map((step, i) => (
-        <mesh key={i} position={[0, step.y, 0]} receiveShadow>
-          <cylinderGeometry args={[step.radius, step.radius + 0.2, step.height, 48]} />
-          <primitive
-            object={i === 0 ? MATERIALS.darkMatte : MATERIALS.structure}
-            attach="material"
-          />
-        </mesh>
+      {tiers.map((t, i) => (
+        <group key={i} position={[0, t.y, -2.5]}>
+          <mesh receiveShadow castShadow>
+            <boxGeometry args={[t.width, t.height, t.depth]} />
+            <primitive
+              object={i === 0 ? MATERIALS.plinthMatte : MATERIALS.floor}
+              attach="material"
+            />
+          </mesh>
+          {/* Subtle perimeter joint edge on upper terraces */}
+          {i > 0 && (
+            <mesh position={[0, t.height / 2 + 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <planeGeometry args={[t.width - 0.2, t.depth - 0.2]} />
+              <primitive object={MATERIALS.floorSeam} attach="material" />
+            </mesh>
+          )}
+        </group>
       ))}
+
+      {/* Dual center transit rails embedded into the plinth */}
+      <mesh position={[-0.9, -7.88, -2.5]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.08, 12]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+      <mesh position={[0.9, -7.88, -2.5]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.08, 12]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
     </group>
   );
 }

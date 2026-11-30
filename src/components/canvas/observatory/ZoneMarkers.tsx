@@ -1,24 +1,21 @@
 // ============================================================================
-// ZoneMarkers — Four distinct architectural landmarks
+// ZoneMarkers — Subtle Physical Architectural Landmarks for the Four Zones
 // ============================================================================
 
 'use client';
 
-import { useRef, useMemo, useLayoutEffect } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { useMemo } from 'react';
 import { ZONES } from '@/data/zones';
-import { MATERIALS, PALETTE } from '@/lib/three/materials';
-import { useStore } from '@/store/useStore';
+import { MATERIALS } from '@/lib/three/materials';
 
 /**
- * Four architectural landmarks visible in the distance.
- * Each has a distinct visual personality while sharing the same material palette.
+ * Physical architectural landmarks for future project worlds:
+ * - BUILD   → Modular structural pavilion (cantilevered engineering blocks)
+ * - THINK   → Layered analytical observation pavilion (replaces floating sphere)
+ * - SECURE  → Enclosed perimeter bastion (heavy pylons & perimeter transoms)
+ * - EXPLORE → Open cantilevered overlook terrace (monumental negative space)
  *
- * BUILD   → Modular stacked cubes (systematic, engineered)
- * THINK   → Smooth, flowing curved forms (organic, intelligent)
- * SECURE  → Interlocking geometric lattice (layered defense)
- * EXPLORE → Asymmetric experimental shapes (curiosity, discovery)
+ * Grounded, architectural, minimal. Zero decorative floating sci-fi spheres.
  */
 export function ZoneMarkers() {
   return (
@@ -31,237 +28,204 @@ export function ZoneMarkers() {
 }
 
 function ZoneMarker({ zone }: { zone: (typeof ZONES)[number] }) {
-  switch (zone.personality) {
-    case 'modular':
-      return <BuildMarker position={zone.position} />;
-    case 'flowing':
-      return <ThinkMarker position={zone.position} />;
-    case 'networked':
-      return <SecureMarker position={zone.position} />;
-    case 'experimental':
-      return <ExploreMarker position={zone.position} />;
+  switch (zone.id) {
+    case 'build':
+      return <BuildPavilion position={zone.position} />;
+    case 'think':
+      return <ThinkPavilion position={zone.position} />;
+    case 'secure':
+      return <SecureBastion position={zone.position} />;
+    case 'explore':
+      return <ExploreTerrace position={zone.position} />;
+    default:
+      return null;
   }
 }
 
-// ─── BUILD: Modular stacked geometry ───
+// ─── 1. BUILD: Modular Structural Engineering Assembly ───
+// Rectilinear, cantilevered architectural blocks grounded on a heavy base plinth
 
-function BuildMarker({ position }: { position: [number, number, number] }) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  const blocks = useMemo(() => {
-    const configs = [];
-    // Stacked, offset cubes — like a building under construction
-    const sizes: [number, number, number][] = [
-      [3, 1.5, 3],
-      [2.5, 1.2, 2.5],
-      [2, 1, 2],
-      [1.5, 0.8, 1.5],
-      [1, 0.6, 1],
-    ];
-    let y = 0;
-    for (let i = 0; i < sizes.length; i++) {
-      const [, h] = sizes[i];
-      const offsetX = (i % 2 === 0 ? 1 : -1) * i * 0.15;
-      const offsetZ = (i % 2 === 1 ? 1 : -1) * i * 0.1;
-      configs.push({
-        position: [offsetX, y + h / 2, offsetZ] as [number, number, number],
-        size: sizes[i],
-      });
-      y += h + 0.1;
-    }
-    return configs;
-  }, []);
-
-  return (
-    <group ref={groupRef} position={position}>
-      {blocks.map((block, i) => (
-        <mesh
-          key={i}
-          position={block.position}
-          castShadow
-          receiveShadow
-        >
-          <boxGeometry args={block.size} />
-          <primitive
-            object={i === blocks.length - 1 ? MATERIALS.lightMatte : MATERIALS.structure}
-            attach="material"
-          />
-        </mesh>
-      ))}
-      {/* Accent edge line on top block */}
-      <mesh position={[0, 5.4, 0]}>
-        <boxGeometry args={[1.2, 0.04, 1.2]} />
-        <meshStandardMaterial
-          color={PALETTE.accent}
-          emissive={PALETTE.accent}
-          emissiveIntensity={0.3}
-        />
-      </mesh>
-    </group>
+function BuildPavilion({ position }: { position: [number, number, number] }) {
+  const blocks = useMemo(
+    () => [
+      // Base plinth slab
+      { pos: [0, 0.25, 0] as [number, number, number], size: [8, 0.5, 8] as [number, number, number], mat: MATERIALS.plinthMatte },
+      // Core structural column tower
+      { pos: [-1.2, 3.0, -1.0] as [number, number, number], size: [2.2, 5.0, 2.2] as [number, number, number], mat: MATERIALS.structure },
+      // Cantilevered cross-beam
+      { pos: [0.8, 4.2, 0] as [number, number, number], size: [4.8, 1.2, 2.0] as [number, number, number], mat: MATERIALS.structureInner },
+      // Offset secondary block
+      { pos: [1.8, 2.0, 1.2] as [number, number, number], size: [2.4, 3.5, 2.4] as [number, number, number], mat: MATERIALS.pillar },
+      // High inspection ledge
+      { pos: [-0.6, 5.8, -0.6] as [number, number, number], size: [2.8, 0.6, 1.8] as [number, number, number], mat: MATERIALS.machinedSteel },
+    ],
+    []
   );
-}
-
-// ─── THINK: Flowing curved forms ───
-
-function ThinkMarker({ position }: { position: [number, number, number] }) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    const reducedMotion = useStore.getState().reducedMotion;
-    if (reducedMotion || !groupRef.current) return;
-    groupRef.current.rotation.y += delta * 0.015;
-  });
-
-  return (
-    <group ref={groupRef} position={position}>
-      {/* Primary sphere — smooth, contemplative */}
-      <mesh position={[0, 3, 0]} castShadow>
-        <sphereGeometry args={[2, 32, 32]} />
-        <primitive object={MATERIALS.structureInner} attach="material" />
-      </mesh>
-
-      {/* Orbiting ring */}
-      <mesh position={[0, 3, 0]} rotation={[Math.PI / 4, 0, 0]}>
-        <torusGeometry args={[3, 0.08, 8, 48]} />
-        <primitive object={MATERIALS.lightMatte} attach="material" />
-      </mesh>
-
-      {/* Second ring, different axis */}
-      <mesh position={[0, 3, 0]} rotation={[0, Math.PI / 3, Math.PI / 6]}>
-        <torusGeometry args={[3.4, 0.06, 8, 48]} />
-        <meshStandardMaterial
-          color={PALETTE.accent}
-          emissive={PALETTE.accent}
-          emissiveIntensity={0.25}
-          transparent
-          opacity={0.7}
-        />
-      </mesh>
-
-      {/* Base pedestal */}
-      <mesh position={[0, 0.3, 0]} receiveShadow>
-        <cylinderGeometry args={[1.5, 1.8, 0.6, 24]} />
-        <primitive object={MATERIALS.darkMatte} attach="material" />
-      </mesh>
-    </group>
-  );
-}
-
-// ─── SECURE: Interlocking geometric lattice ───
-
-function SecureMarker({ position }: { position: [number, number, number] }) {
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-  const count = 24;
-
-  useLayoutEffect(() => {
-    const mesh = meshRef.current;
-    if (!mesh) return;
-
-    const dummy = new THREE.Object3D();
-    let idx = 0;
-    const layers = 3;
-    const perLayer = 8;
-    const layerHeight = 1.8;
-    const radius = 2;
-
-    for (let layer = 0; layer < layers; layer++) {
-      for (let j = 0; j < perLayer; j++) {
-        if (idx >= count) break;
-        const angle = (j / perLayer) * Math.PI * 2 + layer * 0.4;
-        const r = radius - layer * 0.3;
-        dummy.position.set(
-          Math.cos(angle) * r,
-          layer * layerHeight + 1,
-          Math.sin(angle) * r
-        );
-        dummy.rotation.set(angle, layer * 0.5, angle * 0.3);
-        dummy.scale.setScalar(0.5 - layer * 0.08);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(idx, dummy.matrix);
-        idx++;
-      }
-    }
-    mesh.instanceMatrix.needsUpdate = true;
-  }, [count]);
 
   return (
     <group position={position}>
-      <instancedMesh ref={meshRef} args={[undefined, undefined, count]} castShadow>
-        <octahedronGeometry args={[1, 0]} />
-        <primitive object={MATERIALS.structure} attach="material" />
-      </instancedMesh>
+      {blocks.map((b, i) => (
+        <mesh key={i} position={b.pos} castShadow receiveShadow>
+          <boxGeometry args={b.size} />
+          <primitive object={b.mat} attach="material" />
+        </mesh>
+      ))}
 
-      {/* Central glowing core */}
-      <mesh position={[0, 3, 0]}>
-        <dodecahedronGeometry args={[0.6, 0]} />
-        <meshStandardMaterial
-          color={PALETTE.accent}
-          emissive={PALETTE.accent}
-          emissiveIntensity={0.4}
-          roughness={0.3}
-          metalness={0.5}
-        />
-      </mesh>
-
-      {/* Base ring */}
-      <mesh position={[0, 0.1, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <ringGeometry args={[2.5, 3, 6]} />
-        <primitive object={MATERIALS.darkMatte} attach="material" />
+      {/* Subtle recessed champagne accent seam along cantilever underside */}
+      <mesh position={[0.8, 3.58, 0]}>
+        <boxGeometry args={[4.4, 0.04, 0.08]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
       </mesh>
     </group>
   );
 }
 
-// ─── EXPLORE: Asymmetric experimental structure ───
+// ─── 2. THINK: Layered Analytical Observation Pavilion ───
+// Replaces the former floating sphere!
+// Concentric stepped terrace rising to an analytical observation light shaft
 
-function ExploreMarker({ position }: { position: [number, number, number] }) {
-  const groupRef = useRef<THREE.Group>(null);
-
-  useFrame((_, delta) => {
-    const reducedMotion = useStore.getState().reducedMotion;
-    if (reducedMotion || !groupRef.current) return;
-    groupRef.current.rotation.y -= delta * 0.01;
-  });
+function ThinkPavilion({ position }: { position: [number, number, number] }) {
+  const layers = useMemo(
+    () => [
+      // Base terrace plinth
+      { y: 0.25, size: [8, 0.5, 8] as [number, number, number], mat: MATERIALS.plinthMatte },
+      // Mid analytical platform
+      { y: 0.9, size: [6.4, 0.8, 6.4] as [number, number, number], mat: MATERIALS.structure },
+      // Upper observation deck
+      { y: 1.8, size: [4.8, 1.0, 4.8] as [number, number, number], mat: MATERIALS.structureInner },
+    ],
+    []
+  );
 
   return (
-    <group ref={groupRef} position={position}>
-      {/* Primary tilted monolith */}
-      <mesh
-        position={[0, 3, 0]}
-        rotation={[0.15, 0.3, -0.1]}
-        castShadow
-        receiveShadow
-      >
-        <boxGeometry args={[1.5, 6, 0.8]} />
+    <group position={position}>
+      {layers.map((l, i) => (
+        <mesh key={i} position={[0, l.y, 0]} castShadow receiveShadow>
+          <boxGeometry args={l.size} />
+          <primitive object={l.mat} attach="material" />
+        </mesh>
+      ))}
+
+      {/* Four vertical analytical corner fins */}
+      <Fin position={[-1.8, 3.8, -1.8]} />
+      <Fin position={[1.8, 3.8, -1.8]} />
+      <Fin position={[-1.8, 3.8, 1.8]} />
+      <Fin position={[1.8, 3.8, 1.8]} />
+
+      {/* Suspended overhead analytical frame */}
+      <mesh position={[0, 5.2, 0]} castShadow receiveShadow>
+        <boxGeometry args={[4.2, 0.4, 4.2]} />
         <primitive object={MATERIALS.structure} attach="material" />
       </mesh>
 
-      {/* Secondary angled slab */}
-      <mesh
-        position={[1.5, 2, 0.5]}
-        rotation={[-0.2, -0.5, 0.3]}
-        castShadow
-      >
-        <boxGeometry args={[0.6, 4, 1.2]} />
-        <primitive object={MATERIALS.lightMatte} attach="material" />
+      {/* Recessed central core light well (champagne calibration bevel) */}
+      <mesh position={[0, 2.32, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.6, 1.6]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+    </group>
+  );
+}
+
+function Fin({ position }: { position: [number, number, number] }) {
+  return (
+    <mesh position={position} castShadow receiveShadow>
+      <boxGeometry args={[0.3, 3.0, 0.6]} />
+      <primitive object={MATERIALS.machinedSteel} attach="material" />
+    </mesh>
+  );
+}
+
+// ─── 3. SECURE: Enclosed Perimeter Bastion ───
+// Heavy perimeter pylons linked by massive lintels, enclosing a secure calibration plinth
+
+function SecureBastion({ position }: { position: [number, number, number] }) {
+  return (
+    <group position={position}>
+      {/* Foundation plinth */}
+      <mesh position={[0, 0.3, 0]} receiveShadow>
+        <boxGeometry args={[10, 0.6, 10]} />
+        <primitive object={MATERIALS.plinthMatte} attach="material" />
       </mesh>
 
-      {/* Floating accent piece */}
-      <mesh position={[-1, 5.5, -0.5]} rotation={[0.4, 0.2, 0.6]}>
-        <boxGeometry args={[0.8, 0.15, 2]} />
-        <meshStandardMaterial
-          color={PALETTE.accent}
-          emissive={PALETTE.accent}
-          emissiveIntensity={0.3}
-          roughness={0.4}
-          metalness={0.4}
-        />
+      {/* 4 Massive perimeter corner pylons */}
+      <mesh position={[-3.6, 3.0, -3.6]} castShadow receiveShadow>
+        <boxGeometry args={[1.4, 4.8, 1.4]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[3.6, 3.0, -3.6]} castShadow receiveShadow>
+        <boxGeometry args={[1.4, 4.8, 1.4]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[-3.6, 3.0, 3.6]} castShadow receiveShadow>
+        <boxGeometry args={[1.4, 4.8, 1.4]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[3.6, 3.0, 3.6]} castShadow receiveShadow>
+        <boxGeometry args={[1.4, 4.8, 1.4]} />
+        <primitive object={MATERIALS.structure} attach="material" />
       </mesh>
 
-      {/* Ground anchor point */}
-      <mesh position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[2, 32]} />
-        <primitive object={MATERIALS.darkMatte} attach="material" />
+      {/* Heavy perimeter lintels linking the pylons */}
+      <mesh position={[0, 5.0, -3.6]} castShadow receiveShadow>
+        <boxGeometry args={[8.6, 0.8, 1.2]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[0, 5.0, 3.6]} castShadow receiveShadow>
+        <boxGeometry args={[8.6, 0.8, 1.2]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[-3.6, 5.0, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.2, 0.8, 6.0]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      <mesh position={[3.6, 5.0, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.2, 0.8, 6.0]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+
+      {/* Inner monolithic inspection core */}
+      <mesh position={[0, 1.6, 0]} castShadow receiveShadow>
+        <boxGeometry args={[2.8, 2.0, 2.8]} />
+        <primitive object={MATERIALS.machinedSteel} attach="material" />
+      </mesh>
+      {/* Precision perimeter seam */}
+      <mesh position={[0, 2.61, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.8, 1.8]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+    </group>
+  );
+}
+
+// ─── 4. EXPLORE: Cantilevered Overlook Terrace ───
+// Clean horizontal observation planes framing distant negative space
+
+function ExploreTerrace({ position }: { position: [number, number, number] }) {
+  return (
+    <group position={position}>
+      {/* Base foundation platform */}
+      <mesh position={[0, 0.25, 0]} receiveShadow>
+        <boxGeometry args={[12, 0.5, 8]} />
+        <primitive object={MATERIALS.plinthMatte} attach="material" />
+      </mesh>
+
+      {/* Cantilevered observation deck projecting forward */}
+      <mesh position={[0, 1.2, 1.5]} castShadow receiveShadow>
+        <boxGeometry args={[10, 0.5, 7]} />
+        <primitive object={MATERIALS.floor} attach="material" />
+      </mesh>
+
+      {/* Slender vertical observation mast */}
+      <mesh position={[-3.8, 4.5, -2.0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.15, 0.2, 7.0, 12]} />
+        <primitive object={MATERIALS.machinedSteel} attach="material" />
+      </mesh>
+
+      {/* Horizontal horizon visor framing */}
+      <mesh position={[0, 3.8, -2.5]} castShadow receiveShadow>
+        <boxGeometry args={[9, 0.35, 1.4]} />
+        <primitive object={MATERIALS.structure} attach="material" />
       </mesh>
     </group>
   );
