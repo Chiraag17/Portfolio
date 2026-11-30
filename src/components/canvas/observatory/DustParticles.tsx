@@ -95,7 +95,7 @@ export function DustParticles() {
         size={0.018} // Microscopic dust particle size
         color="#d2c9bd" // Warm architectural grey-ivory (NOT bright star point)
         transparent
-        opacity={0.18} // Barely perceptible dust in air
+        opacity={0.13} // Nearly invisible atmospheric dust
         sizeAttenuation
         depthWrite={false}
       />

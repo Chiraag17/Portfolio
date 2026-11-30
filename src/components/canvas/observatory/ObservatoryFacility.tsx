@@ -65,16 +65,62 @@ export function ObservatoryFacility() {
         <group key={i} position={[0, 19, z]}>
           {/* Main heavy cross-girder */}
           <mesh castShadow receiveShadow>
-            <boxGeometry args={[56, 1.2, 0.9]} />
+            <boxGeometry args={[56, 1.4, 1.1]} />
             <primitive object={MATERIALS.trussSteel} attach="material" />
           </mesh>
           {/* Lower secondary tie-rod */}
-          <mesh position={[0, -1.0, 0]}>
-            <boxGeometry args={[54, 0.15, 0.15]} />
+          <mesh position={[0, -1.2, 0]}>
+            <boxGeometry args={[54, 0.18, 0.18]} />
             <primitive object={MATERIALS.machinedSteel} attach="material" />
           </mesh>
+          {/* Connecting vertical web stiffeners (every 12 units along span) */}
+          {[-24, -12, 0, 12, 24].map((x) => (
+            <mesh key={x} position={[x, -0.6, 0]}>
+              <boxGeometry args={[0.12, 1.0, 0.9]} />
+              <primitive object={MATERIALS.trussSteel} attach="material" />
+            </mesh>
+          ))}
         </group>
       ))}
+
+      {/* ─── 4. Suspended Observation Gantry Near Central Structure ─── */}
+      {/* A short platform segment near z = -12 that frames the aperture from
+          above, making the closest truss feel intentional rather than arbitrary. */}
+      <group position={[0, 17.2, -12]}>
+        {/* Platform deck */}
+        <mesh receiveShadow>
+          <boxGeometry args={[14, 0.18, 2.5]} />
+          <primitive object={MATERIALS.machinedSteel} attach="material" />
+        </mesh>
+        {/* Platform edge rail — left */}
+        <mesh position={[-7, 0.5, 0]}>
+          <boxGeometry args={[0.08, 0.9, 2.5]} />
+          <primitive object={MATERIALS.trussSteel} attach="material" />
+        </mesh>
+        {/* Platform edge rail — right */}
+        <mesh position={[7, 0.5, 0]}>
+          <boxGeometry args={[0.08, 0.9, 2.5]} />
+          <primitive object={MATERIALS.trussSteel} attach="material" />
+        </mesh>
+        {/* Accent trim strip along the underside */}
+        <mesh position={[0, -0.12, 1.24]}>
+          <boxGeometry args={[12, 0.04, 0.04]} />
+          <primitive object={MATERIALS.instrumentTrim} attach="material" />
+        </mesh>
+      </group>
+
+      {/* ─── 5. Longitudinal Spine Beams Connecting Trusses ─── */}
+      {/* Two longitudinal runners along the ceiling tying the transverse
+          trusses together — makes the overhead read as a coherent structural
+          frame rather than isolated cross-beams. */}
+      <mesh position={[-18, 18.8, -48]} castShadow>
+        <boxGeometry args={[0.3, 0.5, 80]} />
+        <primitive object={MATERIALS.trussSteel} attach="material" />
+      </mesh>
+      <mesh position={[18, 18.8, -48]} castShadow>
+        <boxGeometry args={[0.3, 0.5, 80]} />
+        <primitive object={MATERIALS.trussSteel} attach="material" />
+      </mesh>
     </group>
   );
 }

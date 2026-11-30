@@ -126,7 +126,12 @@ export function CentralStructure() {
         <primitive object={MATERIALS.pillar} attach="material" />
       </mesh>
 
-      {/* ─── 6. Stepped Architectural Plinth / Dais ─── */}
+      {/* ─── 6. Housing Alcove Walls (embedding the instrument into architecture) ─── */}
+      {/* Side containment walls extending from pylons, creating a physical chamber
+          that wraps around the aperture barrel rather than leaving it freestanding. */}
+      <HousingAlcove />
+
+      {/* ─── 7. Stepped Architectural Plinth / Dais ─── */}
       <BasePlinth />
     </group>
   );
@@ -252,6 +257,74 @@ function AngledButtress({
       <boxGeometry args={[0.7, 6.5, 1.8]} />
       <primitive object={MATERIALS.structure} attach="material" />
     </mesh>
+  );
+}
+
+/**
+ * Housing alcove walls that embed the instrument barrel into surrounding
+ * architecture. Creates a physical chamber/room rather than a standalone object.
+ */
+function HousingAlcove() {
+  return (
+    <group>
+      {/* ── Left side containment wall ── */}
+      <mesh position={[-8.6, 0.6, -2.8]} castShadow receiveShadow>
+        <boxGeometry args={[0.5, 7.0, 7.0]} />
+        <primitive object={MATERIALS.facilityWall} attach="material" />
+      </mesh>
+      {/* Left wall recessed panel detail */}
+      <mesh position={[-8.33, 0.6, -2.8]}>
+        <boxGeometry args={[0.06, 5.5, 5.4]} />
+        <primitive object={MATERIALS.structureInner} attach="material" />
+      </mesh>
+
+      {/* ── Right side containment wall ── */}
+      <mesh position={[8.6, 0.6, -2.8]} castShadow receiveShadow>
+        <boxGeometry args={[0.5, 7.0, 7.0]} />
+        <primitive object={MATERIALS.facilityWall} attach="material" />
+      </mesh>
+      {/* Right wall recessed panel detail */}
+      <mesh position={[8.33, 0.6, -2.8]}>
+        <boxGeometry args={[0.06, 5.5, 5.4]} />
+        <primitive object={MATERIALS.structureInner} attach="material" />
+      </mesh>
+
+      {/* ── Rear backing plate behind the instrument barrel ── */}
+      {/* Closes the back of the chamber so the structure feels enclosed,
+          not floating in open space. */}
+      <mesh position={[0, 1.2, -6.8]} castShadow receiveShadow>
+        <boxGeometry args={[17.7, 10.0, 0.6]} />
+        <primitive object={MATERIALS.facilityWall} attach="material" />
+      </mesh>
+      {/* Rear plate horizontal datum ledge */}
+      <mesh position={[0, -2.5, -6.48]}>
+        <boxGeometry args={[16.5, 0.08, 0.1]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+
+      {/* ── Horizontal connecting shelves between pylons and upper collar ── */}
+      {/* Left shelf */}
+      <mesh position={[-7.5, 2.8, -1.0]} castShadow receiveShadow>
+        <boxGeometry args={[2.0, 0.2, 2.0]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      {/* Right shelf */}
+      <mesh position={[7.5, 2.8, -1.0]} castShadow receiveShadow>
+        <boxGeometry args={[2.0, 0.2, 2.0]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+
+      {/* ── Upper lintel beam across the top of the housing ── */}
+      <mesh position={[0, 5.2, -2.8]} castShadow receiveShadow>
+        <boxGeometry args={[17.7, 0.6, 7.0]} />
+        <primitive object={MATERIALS.structure} attach="material" />
+      </mesh>
+      {/* Lintel underside trim */}
+      <mesh position={[0, 4.88, -2.8]}>
+        <boxGeometry args={[16.0, 0.04, 6.0]} />
+        <primitive object={MATERIALS.instrumentTrim} attach="material" />
+      </mesh>
+    </group>
   );
 }
 

@@ -47,13 +47,15 @@ export function Floor() {
       </mesh>
 
       {/* ─── 2. Raised Central Runway / Aisle (Width 12m) ─── */}
+      {/* Distinct material: slightly lower roughness + higher metalness than
+          surrounding floor to read as polished architectural observation path. */}
       <mesh
         position={[0, 0.02, -35]}
         rotation={[-Math.PI / 2, 0, 0]}
         receiveShadow
       >
         <planeGeometry args={[12, 170]} />
-        <primitive object={MATERIALS.plinthMatte} attach="material" />
+        <primitive object={MATERIALS.runwaySurface} attach="material" />
       </mesh>
 
       {/* Aisle border curb lines */}
@@ -64,6 +66,16 @@ export function Floor() {
       <mesh position={[6, 0.025, -35]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.06, 170]} />
         <primitive object={MATERIALS.floorSeam} attach="material" />
+      </mesh>
+
+      {/* Recessed strip illumination along inner curb edges */}
+      <mesh position={[-5.9, 0.028, -35]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.04, 160]} />
+        <primitive object={MATERIALS.curbGlow} attach="material" />
+      </mesh>
+      <mesh position={[5.9, 0.028, -35]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.04, 160]} />
+        <primitive object={MATERIALS.curbGlow} attach="material" />
       </mesh>
 
       {/* ─── 3. Dual Center Transit Rails (Axis to deep corridor) ─── */}
@@ -101,19 +113,19 @@ export function Floor() {
         </mesh>
       ))}
 
-      {/* ─── 5. Fine Embedded Concentric Calibration Arcs ─── */}
+      {/* ─── 5. Fine Embedded Concentric Calibration Arcs (near-invisible) ─── */}
       {calibrationRadii.map((radius) => (
         <mesh
           key={`cal-${radius}`}
           rotation={[-Math.PI / 2, 0, 0]}
-          position={[0, 0.015, -2]} // Centered on primary instrument [0, 0, -2]
+          position={[0, 0.015, -2]}
         >
-          <ringGeometry args={[radius - 0.04, radius + 0.04, 96]} />
-          <primitive object={MATERIALS.floorGauge} attach="material" />
+          <ringGeometry args={[radius - 0.03, radius + 0.03, 96]} />
+          <primitive object={MATERIALS.floorGaugeSubtle} attach="material" />
         </mesh>
       ))}
 
-      {/* Calibration tick marks on the 20m circle */}
+      {/* Calibration tick marks on the 20m circle (reduced visibility) */}
       <CalibrationTicks radius={20} count={24} />
     </group>
   );
@@ -144,8 +156,8 @@ function CalibrationTicks({ radius, count }: { radius: number; count: number }) 
           position={[t.x, 0.02, t.z]}
           rotation={[-Math.PI / 2, 0, t.rot]}
         >
-          <planeGeometry args={[0.03, 0.6]} />
-          <primitive object={MATERIALS.floorGauge} attach="material" />
+          <planeGeometry args={[0.025, 0.5]} />
+          <primitive object={MATERIALS.floorGaugeSubtle} attach="material" />
         </mesh>
       ))}
     </group>

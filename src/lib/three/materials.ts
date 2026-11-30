@@ -123,16 +123,34 @@ export const MATERIALS = {
     roughness: 0.92,
     metalness: 0.06,
   }),
-  // Perimeter facility concrete walls
+  // Perimeter facility concrete walls (rougher than structure for contrast)
   facilityWall: createArchitecturalMaterial({
     color: '#16171c',
-    roughness: 0.9,
-    metalness: 0.08,
+    roughness: 0.94,
+    metalness: 0.06,
   }),
   // Structural overhead truss steel
   trussSteel: createArchitecturalMaterial({
     color: '#1f2128',
     roughness: 0.75,
     metalness: 0.4,
+  }),
+  // Central runway — slightly more polished than surrounding floor
+  runwaySurface: createArchitecturalMaterial({
+    color: '#131418',
+    roughness: 0.62,
+    metalness: 0.22,
+  }),
+  // Recessed curb strip illumination along the runway edges
+  curbGlow: new THREE.MeshBasicMaterial({
+    color: '#d8c4a6',
+    transparent: true,
+    opacity: 0.08,
+  }),
+  // Near-invisible calibration arcs (reduced from 0.12)
+  floorGaugeSubtle: new THREE.MeshBasicMaterial({
+    color: '#eae5de',
+    transparent: true,
+    opacity: 0.06,
   }),
 } as const;

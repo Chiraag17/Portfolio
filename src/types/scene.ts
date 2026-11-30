@@ -57,7 +57,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: true,
     shadowMapSize: 1024,
     postProcessing: ['bloom', 'vignette', 'dof', 'noise'],
-    particleCount: 500, // Reduced by 75% — subtle indoor dust motes, not outer space stars
+    particleCount: 350, // Sparse indoor dust motes — further reduced for architectural subtlety
     geometryDetail: 1.0,
     pointerParallax: true,
   },
@@ -66,7 +66,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: true,
     shadowMapSize: 512,
     postProcessing: ['bloom', 'vignette', 'noise'],
-    particleCount: 220, // Reduced by 72%
+    particleCount: 150, // Sparse architectural dust
     geometryDetail: 0.6,
     pointerParallax: true,
   },
@@ -75,7 +75,7 @@ export const QUALITY_PRESETS: Record<DeviceTier, QualitySettings> = {
     shadows: false,
     shadowMapSize: 0,
     postProcessing: ['vignette'],
-    particleCount: 60, // Reduced by 70%
+    particleCount: 40, // Minimal architectural dust
     geometryDetail: 0.3,
     pointerParallax: false,
   },
