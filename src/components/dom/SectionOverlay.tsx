@@ -40,24 +40,24 @@ export function SectionOverlay() {
           animate={{ opacity: 1, y: 0 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
           transition={{ duration: reducedMotion ? 0.15 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full max-w-lg border border-[#ece7e1]/10 bg-[#07080a]/72 px-6 py-4 text-center select-none"
+          className="w-full max-w-lg border border-[#ece7e1]/15 bg-[#090a0e]/80 px-6 py-4 text-center select-none"
         >
           {/* Editorial stop index */}
-          <div className="flex items-center justify-center gap-2.5 font-mono text-[10px] tabular-nums tracking-[0.3em] uppercase text-[#d8c4a6]/85">
+          <div className="flex items-center justify-center gap-2.5 font-mono text-[10px] tabular-nums tracking-[0.3em] uppercase text-[#d8c4a6]/90">
             <span>{section.index}</span>
-            <span aria-hidden="true" className="text-[#ece7e1]/25">
+            <span aria-hidden="true" className="text-[#ece7e1]/35">
               /
             </span>
             <span>{section.label}</span>
           </div>
 
           {/* Spatial stop title */}
-          <h2 className="mt-1.5 text-sm sm:text-base font-light tracking-[0.2em] uppercase text-[#ece7e1]/95">
+          <h2 className="mt-1.5 text-sm sm:text-base font-light tracking-[0.2em] uppercase text-[#ece7e1]">
             {section.title}
           </h2>
 
           {/* Concise purpose orientation */}
-          <p className="mt-2 text-xs sm:text-[13px] font-light leading-relaxed text-[#ece7e1]/65 text-balance">
+          <p className="mt-2 text-xs sm:text-[13px] font-light leading-relaxed text-[#ece7e1]/78 text-balance">
             {section.subtitle}
           </p>
         </motion.div>

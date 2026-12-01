@@ -36,20 +36,20 @@ export function Navigation() {
     <>
       {/* ─── Top Left: Practitioner Identity ─── */}
       <header className="fixed left-5 top-5 sm:left-8 sm:top-8 z-50 select-none pointer-events-none">
-        <h1 className="text-[11px] font-light tracking-[0.28em] uppercase text-[#ece7e1]/90 whitespace-nowrap">
+        <h1 className="text-[11px] font-light tracking-[0.28em] uppercase text-[#ece7e1]/95 whitespace-nowrap">
           Chiraag Mutupuri
         </h1>
-        <p className="mt-1 text-[9px] font-light tracking-[0.24em] uppercase text-[#ece7e1]/50 whitespace-nowrap">
+        <p className="mt-1 text-[9px] font-light tracking-[0.24em] uppercase text-[#ece7e1]/65 whitespace-nowrap">
           AI &amp; Systems Engineer
         </p>
       </header>
 
       {/* ─── Top Right: Exhibition Reference ─── */}
       <aside className="fixed right-5 top-5 sm:right-8 sm:top-8 z-50 select-none text-right pointer-events-none">
-        <p className="text-[10px] font-light tracking-[0.26em] uppercase text-[#ece7e1]/65 whitespace-nowrap">
+        <p className="text-[10px] font-light tracking-[0.26em] uppercase text-[#ece7e1]/75 whitespace-nowrap">
           The Observatory
         </p>
-        <p className="mt-1 font-mono text-[9px] tabular-nums tracking-[0.22em] uppercase text-[#d8c4a6]/70 whitespace-nowrap">
+        <p className="mt-1 font-mono text-[9px] tabular-nums tracking-[0.22em] uppercase text-[#d8c4a6]/80 whitespace-nowrap">
           {introComplete ? `${activeObj.index} · ${activeObj.label}` : 'Threshold'}
         </p>
       </aside>
@@ -74,7 +74,7 @@ export function Navigation() {
               disabled={!introComplete || isTransitioning}
               tabIndex={introComplete ? 0 : -1}
               className={`group flex items-center gap-3 text-left min-h-[36px] py-1 transition-opacity duration-200 focus-visible:outline-1 focus-visible:outline-[#d8c4a6] focus-visible:outline-offset-4 cursor-pointer disabled:cursor-default ${
-                isActive ? 'opacity-100' : 'opacity-45 hover:opacity-85'
+                isActive ? 'opacity-100' : 'opacity-55 hover:opacity-95'
               }`}
               aria-current={isActive ? 'step' : undefined}
               aria-label={`Navigate to ${section.index} ${section.label}`}
@@ -82,7 +82,7 @@ export function Navigation() {
               {/* Index number */}
               <span
                 className={`font-mono text-[10px] tabular-nums tracking-[0.2em] transition-colors duration-200 ${
-                  isActive ? 'text-[#d8c4a6]' : 'text-[#ece7e1]/55'
+                  isActive ? 'text-[#d8c4a6]' : 'text-[#ece7e1]/70'
                 }`}
               >
                 {section.index}
@@ -93,7 +93,7 @@ export function Navigation() {
                 className={`text-[10px] font-light tracking-[0.24em] uppercase transition-all duration-300 overflow-hidden whitespace-nowrap ${
                   isActive
                     ? 'text-[#ece7e1] max-w-[140px]'
-                    : 'text-[#ece7e1]/70 max-w-0 group-hover:max-w-[140px] group-focus-visible:max-w-[140px]'
+                    : 'text-[#ece7e1]/80 max-w-0 group-hover:max-w-[140px] group-focus-visible:max-w-[140px]'
                 }`}
               >
                 {section.label}
@@ -103,7 +103,7 @@ export function Navigation() {
               <span
                 aria-hidden="true"
                 className={`block h-px transition-all duration-300 ${
-                  isActive ? 'w-6 bg-[#d8c4a6]/85' : 'w-0 bg-transparent'
+                  isActive ? 'w-6 bg-[#d8c4a6]/90' : 'w-0 bg-transparent'
                 }`}
               />
             </button>
@@ -114,7 +114,7 @@ export function Navigation() {
       {/* ─── Mobile Bottom Strip: Compact Spatial Navigation ─── */}
       {introComplete && (
         <nav
-          className="flex md:hidden fixed bottom-0 inset-x-0 z-50 items-center justify-around border-t border-[#ece7e1]/10 bg-[#07080a]/92 px-1.5 py-1"
+          className="flex md:hidden fixed bottom-0 inset-x-0 z-50 items-center justify-around border-t border-[#ece7e1]/14 bg-[#07080a]/94 px-1.5 py-1"
           aria-label="Observatory mobile navigation"
         >
           {SECTIONS.map((section) => {
@@ -130,7 +130,7 @@ export function Navigation() {
                 aria-current={isActive ? 'step' : undefined}
                 aria-label={`Navigate to ${section.index} ${section.label}`}
                 className={`flex flex-col items-center justify-center min-h-[44px] min-w-[44px] px-1 transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-[#d8c4a6] ${
-                  isActive ? 'text-[#d8c4a6]' : 'text-[#ece7e1]/50 hover:text-[#ece7e1]/85'
+                  isActive ? 'text-[#d8c4a6]' : 'text-[#ece7e1]/60 hover:text-[#ece7e1]/90'
                 }`}
               >
                 <span className="font-mono text-[10px] tabular-nums tracking-[0.12em]">
@@ -148,11 +148,11 @@ export function Navigation() {
       {/* ─── Subtle Scroll Invitation on Observatory Landing (Desktop) ─── */}
       <div
         className={`hidden md:flex fixed bottom-3 left-1/2 -translate-x-1/2 z-40 flex-col items-center gap-1.5 pointer-events-none transition-opacity duration-500 ${
-          introComplete && activeSection === 'observatory' ? 'opacity-60' : 'opacity-0'
+          introComplete && activeSection === 'observatory' ? 'opacity-75' : 'opacity-0'
         }`}
         aria-hidden="true"
       >
-        <span className="text-[9px] font-light tracking-[0.32em] uppercase text-[#ece7e1]/55">
+        <span className="text-[9px] font-light tracking-[0.32em] uppercase text-[#ece7e1]/70">
           Scroll to Traverse
         </span>
       </div>

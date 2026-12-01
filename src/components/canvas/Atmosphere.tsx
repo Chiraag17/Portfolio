@@ -8,13 +8,15 @@ import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { getScrollProgress } from '@/systems/camera/scrollBridge';
+import { PALETTE } from '@/lib/three/materials';
 
 /**
  * Atmospheric depth for the vast interior observatory hall:
- * - Exponential fog creating distance separation and scale
- * - Deep architectural obsidian/graphite background
+ * - Exponential fog creating distance separation and monumental scale
+ * - Deep architectural obsidian-slate background matching PALETTE.background
  *
- * Reads scroll progress directly from scrollBridge for zero React overhead.
+ * Calibrated so foreground, midground pavilions, and distant horizon walls
+ * remain distinct without extinguishing architectural geometry.
  */
 export function Atmosphere() {
   const fogRef = useRef<THREE.FogExp2>(null);
@@ -24,23 +26,23 @@ export function Atmosphere() {
 
     if (fogRef.current) {
       if (progress < 0.18) {
-        // Subtle entrance atmosphere framing the primary instrument
+        // Subtle entrance atmosphere framing the primary collimator instrument
         const introT = progress / 0.18;
-        fogRef.current.density = 0.011 - introT * 0.004;
+        fogRef.current.density = 0.0095 - introT * 0.004;
       } else if (progress < 0.68) {
         // Crisp architectural depth down the column corridor & flanking pavilions
-        fogRef.current.density = 0.007;
+        fogRef.current.density = 0.0052;
       } else {
-        // Distant horizon haze revealing the bastion, terrace, and boundary wall
-        fogRef.current.density = 0.005;
+        // Distant horizon haze revealing the bastion, terrace, and rear wall
+        fogRef.current.density = 0.0038;
       }
     }
   });
 
   return (
     <>
-      <color attach="background" args={['#07080a']} />
-      <fogExp2 attach="fog" args={['#07080a', 0.011]} ref={fogRef} />
+      <color attach="background" args={[PALETTE.background]} />
+      <fogExp2 attach="fog" args={[PALETTE.background, 0.0095]} ref={fogRef} />
     </>
   );
 }
