@@ -1,29 +1,46 @@
 // ============================================================================
-// ProgressIndicator — Subtle scroll progress bar
+// ProgressIndicator — Zero-Re-Render Scroll Progress Track
 // ============================================================================
 
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useStore } from '@/store/useStore';
+import { subscribeScrollProgress } from '@/systems/camera/scrollBridge';
 
 /**
- * A thin vertical line on the right side that fills as the user scrolls.
- * Invisible during the intro, then fades in.
+ * Thin architectural vertical track on the right edge indicating travel depth.
+ *
+ * Subscribes only to `introComplete` in React and updates the fill indicator
+ * via direct ref transform (`scaleY`) from `scrollBridge` — zero React
+ * re-renders during scrolling.
  */
 export function ProgressIndicator() {
-  const scrollProgress = useStore((s) => s.scrollProgress);
+  const sceneReady = useStore((s) => s.sceneReady);
+  const introComplete = useStore((s) => s.introComplete);
+  const fillRef = useRef<HTMLDivElement>(null);
 
-  // Hide during intro
-  if (scrollProgress < 0.12) return null;
+  useEffect(() => {
+    if (!sceneReady || !introComplete) return;
+
+    return subscribeScrollProgress((progress) => {
+      if (fillRef.current) {
+        fillRef.current.style.transform = `scaleY(${Math.max(0, Math.min(1, progress))})`;
+      }
+    });
+  }, [sceneReady, introComplete]);
+
+  if (!sceneReady || !introComplete) return null;
 
   return (
     <div
-      className="fixed right-4 top-1/2 -translate-y-1/2 z-50 h-32 w-px bg-[#f5f0eb]/10"
+      className="hidden sm:block fixed right-6 top-1/2 -translate-y-1/2 z-40 h-32 w-px bg-[#f5f0eb]/12 pointer-events-none"
       aria-hidden="true"
     >
       <div
-        className="w-full bg-[#f5f0eb]/60 transition-[height] duration-300 ease-out"
-        style={{ height: `${scrollProgress * 100}%` }}
+        ref={fillRef}
+        className="h-full w-full origin-top bg-[#d8c4a6]/70 will-change-transform"
+        style={{ transform: 'scaleY(0)' }}
       />
     </div>
   );

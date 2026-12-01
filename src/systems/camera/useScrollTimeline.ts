@@ -1,5 +1,5 @@
 // ============================================================================
-// useScrollTimeline — GSAP ScrollTrigger ↔ R3F bridge
+// useScrollTimeline — GSAP ScrollTrigger ↔ ScrollBridge / Zustand bridge
 // ============================================================================
 
 'use client';
@@ -8,58 +8,73 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useStore } from '@/store/useStore';
-import { getSectionAtProgress } from '@/data/sections';
+import {
+  getSectionAtProgress,
+  INTRO_COMPLETE_PROGRESS,
+} from '@/data/sections';
+import { setScrollBridgeProgress } from './scrollBridge';
 
-// Register GSAP plugin
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 /**
- * Bridges scroll position to the Zustand store.
- * 
- * This hook creates a ScrollTrigger that tracks the main scroll container
- * and writes normalized progress (0–1) into a mutable ref AND the store.
- * 
- * The store update (for DOM components) is throttled to avoid excessive
- * React re-renders. The ref is updated on every scroll tick for use
- * in useFrame (60fps camera updates).
- * 
- * @param scrollContainerSelector - CSS selector for the scroll container
- * @returns A ref containing the current scroll progress (for useFrame)
+ * Bridges DOM scroll position to the 3D camera and discrete DOM state.
+ *
+ * Performance architecture:
+ * - High-frequency 60fps progress flows into `scrollBridge` (zero React re-renders).
+ * - `activeSection` in Zustand is only updated when crossing a section boundary.
+ * - `introComplete` flips to `true` once the visitor scrolls through the aperture.
+ * - Zustand `scrollProgress` is coarsely quantized (0.05 increments + endpoints)
+ *   so non-3D consumers stay informed without triggering 60fps DOM re-renders.
  */
 export function useScrollTimeline(scrollContainerSelector = '.scroll-container') {
   const progressRef = useRef(0);
-  const setScrollProgress = useStore((s) => s.setScrollProgress);
-  const setActiveSection = useStore((s) => s.setActiveSection);
 
   useEffect(() => {
-    // Create a dummy target for the ScrollTrigger to tween
-    const progressObj = { value: 0 };
+    let lastSectionId = useStore.getState().activeSection;
+    let lastStoreProgress = useStore.getState().scrollProgress;
 
     const trigger = ScrollTrigger.create({
       trigger: scrollContainerSelector,
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 1.5, // Cinematic lag — higher = smoother
+      // Direct 1:1 scroll tracking — CameraRig applies smooth frame-rate-independent damping
+      scrub: true,
       onUpdate: (self) => {
         const progress = self.progress;
-        progressObj.value = progress;
         progressRef.current = progress;
 
-        // Update store (drives DOM updates — React re-renders)
-        setScrollProgress(progress);
+        // 1. 60fps channel for R3F CameraRig, Atmosphere & direct-ref ProgressIndicator
+        setScrollBridgeProgress(progress);
 
-        // Update active section
+        const store = useStore.getState();
+
+        // 2. Discrete section update — only fires when crossing a section boundary
         const section = getSectionAtProgress(progress);
-        setActiveSection(section.id);
+        if (section.id !== lastSectionId) {
+          lastSectionId = section.id;
+          store.setActiveSection(section.id);
+        }
+
+        // 3. Unlock normal experience atomically upon entering 02 OBSERVATORY
+        if (!store.introComplete && progress >= INTRO_COMPLETE_PROGRESS) {
+          store.setIntroComplete(true);
+        }
+
+        // 4. Coarsely sync Zustand scrollProgress (avoids 60fps store churn)
+        const isEndpoint = progress <= 0.002 || progress >= 0.998;
+        if (isEndpoint || Math.abs(progress - lastStoreProgress) >= 0.05) {
+          lastStoreProgress = progress;
+          store.setScrollProgress(progress);
+        }
       },
     });
 
     return () => {
       trigger.kill();
     };
-  }, [scrollContainerSelector, setScrollProgress, setActiveSection]);
+  }, [scrollContainerSelector]);
 
   return progressRef;
 }

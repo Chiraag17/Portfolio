@@ -1,66 +1,146 @@
 // ============================================================================
-// Observatory Client Shell — Client-side wrapper for all interactive components
+// Observatory Client Shell — Orchestrates 3D Canvas, Intro Lifecycle & Spatial Stops
 // ============================================================================
 
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { SceneCanvas } from '@/components/canvas/SceneCanvas';
 import { Navigation } from '@/components/dom/Navigation';
 import { ProgressIndicator } from '@/components/dom/ProgressIndicator';
 import { Loader } from '@/components/dom/Loader';
+import { IntroOverlay } from '@/components/dom/IntroOverlay';
+import { SectionOverlay } from '@/components/dom/SectionOverlay';
 import { useScrollTimeline } from '@/systems/camera/useScrollTimeline';
+import { useCameraTransition } from '@/systems/camera/useCameraTransition';
 import { useDeviceTier } from '@/systems/performance/useDeviceTier';
 import { useReducedMotion } from '@/systems/performance/useReducedMotion';
+import { useStore } from '@/store/useStore';
 import { SECTIONS } from '@/data/sections';
 
 /**
+ * Total scrollable travel height in viewport heights (excluding final 100vh).
+ * Each section's height is derived directly from its `scrollRange` span so
+ * native DOM section landmarks align 1:1 with the camera timeline.
+ */
+const TOTAL_TRAVEL_VH = 1300;
+
+/**
  * Client shell that orchestrates:
- * - Device tier detection
- * - Reduced motion preference
- * - Scroll timeline bridge
- * - Fixed 3D Canvas
- * - Editorial exhibition DOM overlays
- * - Scroll section volume
+ * - GPU device tier detection & prefers-reduced-motion synchronization
+ * - GSAP ScrollTrigger ↔ scrollBridge pipeline
+ * - Cinematic opening lifecycle (establishing approach, reduced-motion bypass, ?autostart=1)
+ * - Fixed 3D Observatory Canvas
+ * - Minimal editorial HUD, intro controls, and spatial orientation overlays
  */
 export function ObservatoryShell() {
   useDeviceTier();
   useReducedMotion();
   useScrollTimeline('.scroll-container');
 
+  const sceneReady = useStore((s) => s.sceneReady);
+  const introComplete = useStore((s) => s.introComplete);
+  const activeSection = useStore((s) => s.activeSection);
+  const reducedMotion = useStore((s) => s.reducedMotion);
+  const setIntroComplete = useStore((s) => s.setIntroComplete);
+
+  const { playIntroApproach, jumpToKeyframe, cancelActiveTransition } =
+    useCameraTransition();
+
+  const openingTriggeredRef = useRef(false);
+
+  // Coordinate the opening lifecycle as soon as the 3D scene is genuinely ready
+  useEffect(() => {
+    if (!sceneReady || openingTriggeredRef.current) return;
+    openingTriggeredRef.current = true;
+
+    const params = new URLSearchParams(window.location.search);
+    const autoStart = params.get('autostart') === '1';
+    const prefersReduced =
+      useStore.getState().reducedMotion ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || autoStart) {
+      // Immediately arrive at the Observatory main view without intro camera animation
+      jumpToKeyframe('observatory-enter');
+      setIntroComplete(true);
+      return;
+    }
+
+    // If the visitor already scrolled (e.g. browser scroll restoration), respect it
+    if (window.scrollY > 40) {
+      const totalHeight = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (window.scrollY / totalHeight >= 0.16) {
+        setIntroComplete(true);
+      }
+      return;
+    }
+
+    // Gentle restrained establishing drift toward the aperture collar
+    const timer = window.setTimeout(() => {
+      if (!useStore.getState().introComplete && window.scrollY < 10) {
+        playIntroApproach();
+      }
+    }, 350);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [sceneReady, jumpToKeyframe, playIntroApproach, setIntroComplete]);
+
+  // If user enables prefers-reduced-motion dynamically during the intro, skip immediately
+  useEffect(() => {
+    if (!sceneReady || !reducedMotion || introComplete) return;
+    jumpToKeyframe('observatory-enter');
+    setIntroComplete(true);
+  }, [sceneReady, reducedMotion, introComplete, jumpToKeyframe, setIntroComplete]);
+
+  // Ensure any active scroll tween is cleaned up on unmount
+  useEffect(() => {
+    return () => {
+      cancelActiveTransition();
+    };
+  }, [cancelActiveTransition]);
+
   return (
-    <>
-      {/* Loading overlay */}
+    <div
+      data-scene-ready={sceneReady ? 'true' : 'false'}
+      data-intro-complete={introComplete ? 'true' : 'false'}
+      data-active-section={activeSection}
+    >
+      {/* Honest readiness loader */}
       <Loader />
 
-      {/* Fixed 3D background */}
+      {/* Fixed 3D Observatory Canvas */}
       <SceneCanvas />
 
-      {/* DOM overlays */}
+      {/* Minimal editorial HUD & spatial overlays */}
       <Navigation />
       <ProgressIndicator />
+      <IntroOverlay />
+      <SectionOverlay />
 
-      {/* Scroll sections */}
-      <div className="scroll-container">
-        {SECTIONS.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="relative h-[250vh]"
-            aria-label={section.label}
-          >
-            <div className="section-content sticky top-0 flex h-screen items-end justify-center pb-16 pointer-events-none">
-              <div className="text-center select-none">
-                <span className="block font-mono text-[9px] tracking-[0.3em] text-[#d8c4a6]/60 uppercase">
-                  {section.index}
-                </span>
-                <h2 className="mt-1 text-xl font-light tracking-[0.25em] text-[#ece7e1]/75 uppercase">
-                  {section.label}
-                </h2>
-              </div>
-            </div>
-          </section>
-        ))}
+      {/* Proportional scroll volume mapped 1:1 to SECTIONS.scrollRange */}
+      <div className="scroll-container" aria-label="Observatory spatial journey">
+        {SECTIONS.map((section, idx) => {
+          const span = section.scrollRange[1] - section.scrollRange[0];
+          const isLast = idx === SECTIONS.length - 1;
+          const heightVh = Math.round(span * TOTAL_TRAVEL_VH) + (isLast ? 100 : 0);
+
+          return (
+            <section
+              key={section.id}
+              id={section.id}
+              style={{ height: `${heightVh}vh` }}
+              className="relative w-full pointer-events-none"
+              aria-label={`${section.index} ${section.label} — ${section.title}`}
+            />
+          );
+        })}
       </div>
-    </>
+    </div>
   );
 }

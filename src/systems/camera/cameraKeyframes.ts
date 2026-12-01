@@ -1,171 +1,174 @@
 // ============================================================================
-// Camera Keyframes — All camera positions as pure data
+// Camera Keyframes — Continuous Six-Section Architectural Journey
 // ============================================================================
 
 import type { CameraKeyframe } from '@/types/scene';
 
 /**
- * Master list of camera keyframes.
- * The scroll timeline interpolates between these.
- * 
+ * Master list of camera keyframes mapped intentionally to the six Observatory
+ * sections (01 INTRO → 06 EXPLORE).
+ *
  * Coordinate system:
- * - X: left/right
- * - Y: up/down
- * - Z: forward (negative) / backward (positive)
- * 
- * The intro starts far back on Z, moves forward through the aperture,
- * then into the observatory environment.
+ * - X: left (-) / right (+)
+ * - Y: up (+) / down (-)
+ * - Z: forward (-) / backward (+)
+ *
+ * Architectural landmarks in the existing 3D scene:
+ * - CentralStructure (aperture): [0, 4.5, -2] (rear housing plate at z = -8.8)
+ * - BuildPavilion:               [-20, 0, -30]
+ * - ThinkPavilion:               [20, 0, -30]
+ * - SecureBastion:               [0, 0, -50]
+ * - ExploreTerrace:              [0, 0, -65]
+ * - ArchFrames:                  z = -20, -48, -75
+ * - Rear Boundary Wall:          z = -95
  */
 export const CAMERA_KEYFRAMES: CameraKeyframe[] = [
   // ═══════════════════════════════════════════════════════════════
-  // INTRO SEQUENCE (0.00 – 0.18)
+  // 01 — INTRO (0.00 – 0.18): Approach & Pass Through Aperture
   // ═══════════════════════════════════════════════════════════════
   {
-    id: 'intro-darkness',
+    id: 'intro-start',
     scrollProgress: 0.0,
-    position: [0, 4.0, 32],
-    target: [0, 4.2, -2],
+    position: [0, 4.2, 26],
+    target: [0, 4.4, -2],
     fov: 38,
     easing: 'power2.inOut',
   },
   {
     id: 'intro-approach',
     scrollProgress: 0.06,
-    position: [0, 4.2, 16],
-    target: [0, 4.3, -2],
-    fov: 40,
+    position: [0, 4.35, 13.5],
+    target: [0, 4.45, -2],
+    fov: 41,
     easing: 'power1.inOut',
   },
   {
-    id: 'intro-aperture-close',
-    scrollProgress: 0.10,
-    position: [0, 4.4, 7],
-    target: [0, 4.4, -2],
-    fov: 44,
-    easing: 'power2.inOut',
-  },
-  {
-    id: 'intro-pass-through',
-    scrollProgress: 0.15,
-    position: [0, 4.5, 0.5],
-    target: [0, 4.5, -20],
-    fov: 50,
+    id: 'intro-aperture',
+    scrollProgress: 0.125,
+    position: [0, 4.5, -1.5],
+    target: [0, 4.2, -24],
+    fov: 49,
     easing: 'power2.in',
-  },
-  {
-    id: 'intro-exit',
-    scrollProgress: 0.18,
-    position: [0, 4.2, -6],
-    target: [0, 3.2, -22],
-    fov: 48,
-    easing: 'power2.out',
   },
 
   // ═══════════════════════════════════════════════════════════════
-  // OBSERVATORY (0.18 – 0.35)
+  // 02 — OBSERVATORY (0.18 – 0.34): Main Hall Reveal & Identity
   // ═══════════════════════════════════════════════════════════════
   {
     id: 'observatory-enter',
-    scrollProgress: 0.22,
-    position: [0, 3.8, -10],
-    target: [0, 2.5, -30],
-    fov: 48,
-    easing: 'power2.inOut',
+    scrollProgress: 0.18,
+    position: [0, 4.8, -14.5],
+    target: [0, 2.4, -36],
+    fov: 47,
+    easing: 'power2.out',
   },
   {
     id: 'observatory-overview',
-    scrollProgress: 0.30,
-    position: [0, 6.2, -16],
-    target: [0, 2.0, -42],
-    fov: 50,
+    scrollProgress: 0.28,
+    position: [0, 5.4, -19],
+    target: [0, 2.2, -42],
+    fov: 48,
     easing: 'power1.inOut',
   },
 
   // ═══════════════════════════════════════════════════════════════
-  // PROJECTS — BUILD ZONE (0.35 – 0.50)
+  // 03 — BUILD (0.34 – 0.52): Engineering Projects Pavilion
+  // Routed cleanly through the 14m colonnade bay between z=-22 and z=-36
   // ═══════════════════════════════════════════════════════════════
   {
-    id: 'projects-build',
-    scrollProgress: 0.35,
-    position: [-8, 3, -25],
-    target: [-12, 1, -32],
-    fov: 48,
+    id: 'build-enter',
+    scrollProgress: 0.36,
+    position: [-8.5, 4.2, -26.5],
+    target: [-20, 2.8, -30],
+    fov: 46,
     easing: 'power2.inOut',
   },
   {
-    id: 'projects-build-detail',
-    scrollProgress: 0.45,
-    position: [-10, 2, -30],
-    target: [-12, 1, -35],
-    fov: 45,
+    id: 'build-focus',
+    scrollProgress: 0.46,
+    position: [-12.5, 3.6, -28.5],
+    target: [-20, 2.8, -30],
+    fov: 44,
     easing: 'power1.inOut',
   },
 
   // ═══════════════════════════════════════════════════════════════
-  // PROJECTS — THINK ZONE (0.50 – 0.60)
+  // 04 — THINK (0.52 – 0.68): Systems & Architecture Pavilion
+  // Symmetric unobstructed sightline across the central runway
   // ═══════════════════════════════════════════════════════════════
   {
-    id: 'projects-think',
+    id: 'think-sweep',
     scrollProgress: 0.52,
-    position: [8, 3, -32],
-    target: [12, 1, -38],
+    position: [0, 4.6, -26],
+    target: [10, 2.8, -30],
     fov: 48,
     easing: 'power2.inOut',
   },
-
-  // ═══════════════════════════════════════════════════════════════
-  // PROJECTS — SECURE ZONE (0.60 – 0.68)
-  // ═══════════════════════════════════════════════════════════════
   {
-    id: 'projects-secure',
-    scrollProgress: 0.62,
-    position: [0, 4, -40],
-    target: [0, 2, -48],
-    fov: 48,
+    id: 'think-enter',
+    scrollProgress: 0.56,
+    position: [8.5, 4.2, -26.5],
+    target: [20, 2.8, -30],
+    fov: 46,
     easing: 'power2.inOut',
+  },
+  {
+    id: 'think-focus',
+    scrollProgress: 0.64,
+    position: [12.5, 3.6, -28.5],
+    target: [20, 2.6, -30],
+    fov: 44,
+    easing: 'power1.inOut',
   },
 
   // ═══════════════════════════════════════════════════════════════
-  // EXPERIENCE (0.68 – 0.78)
+  // 05 — SECURE (0.68 – 0.84): Resilience & Depth Bastion
   // ═══════════════════════════════════════════════════════════════
   {
-    id: 'experience-enter',
-    scrollProgress: 0.70,
-    position: [0, 3, -52],
-    target: [0, 1.5, -58],
-    fov: 50,
+    id: 'secure-enter',
+    scrollProgress: 0.72,
+    position: [0, 4.2, -37.5],
+    target: [0, 2.6, -50],
+    fov: 46,
     easing: 'power2.inOut',
   },
-
-  // ═══════════════════════════════════════════════════════════════
-  // ABOUT (0.78 – 0.88)
-  // ═══════════════════════════════════════════════════════════════
   {
-    id: 'about-enter',
+    id: 'secure-focus',
     scrollProgress: 0.80,
-    position: [-5, 2, -60],
-    target: [-8, 1.5, -65],
-    fov: 50,
-    easing: 'power2.inOut',
+    position: [-3.2, 3.4, -41.5],
+    target: [0, 2.2, -50],
+    fov: 44,
+    easing: 'power1.inOut',
   },
 
   // ═══════════════════════════════════════════════════════════════
-  // CONTACT (0.88 – 1.0)
+  // 06 — EXPLORE (0.84 – 1.00): Overlook Terrace & Horizon
   // ═══════════════════════════════════════════════════════════════
   {
-    id: 'contact-enter',
-    scrollProgress: 0.90,
-    position: [0, 2, -68],
-    target: [0, 1, -75],
-    fov: 50,
+    id: 'explore-approach',
+    scrollProgress: 0.85,
+    position: [-6.4, 4.6, -52],
+    target: [0, 2.3, -65],
+    fov: 48,
     easing: 'power2.inOut',
   },
   {
-    id: 'contact-end',
+    id: 'explore-enter',
+    scrollProgress: 0.90,
+    position: [-3.2, 4.3, -55.5],
+    target: [0, 2.3, -65],
+    fov: 46,
+    easing: 'power2.inOut',
+  },
+  {
+    id: 'explore-overlook',
     scrollProgress: 1.0,
-    position: [0, 2, -72],
-    target: [0, 1, -80],
-    fov: 50,
+    position: [0, 4.6, -59.5],
+    target: [0, 2.4, -76],
+    fov: 48,
     easing: 'power1.out',
   },
 ];
+
+/** Initial camera framing matching the opening keyframe */
+export const INITIAL_CAMERA = CAMERA_KEYFRAMES[0];

@@ -24,6 +24,10 @@ export interface Section {
   label: string;
   /** Section number (01, 02, etc.) */
   index: string;
+  /** Concise architectural title for the spatial stop */
+  title: string;
+  /** Brief one-line orientation note explaining the purpose of this stop */
+  subtitle: string;
   /** Scroll progress range [start, end] */
   scrollRange: [number, number];
   /** Camera keyframe ID this section starts at */
