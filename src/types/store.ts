@@ -3,6 +3,7 @@
 // ============================================================================
 
 import type { DeviceTier } from './scene';
+import type { ProjectId } from './project';
 
 export interface StoreState {
   // --- Scroll & Navigation ---
@@ -14,6 +15,8 @@ export interface StoreState {
   introComplete: boolean;
   /** Whether a camera transition is in progress (from nav click) */
   isTransitioning: boolean;
+  /** Active project currently open for engineering inspection inside BUILD */
+  selectedProjectId: ProjectId | null;
 
   // --- Device & Quality ---
   /** Detected device performance tier */
@@ -30,6 +33,7 @@ export interface StoreState {
   setActiveSection: (sectionId: string) => void;
   setIntroComplete: (complete: boolean) => void;
   setIsTransitioning: (transitioning: boolean) => void;
+  setSelectedProjectId: (projectId: ProjectId | null) => void;
   setDeviceTier: (tier: DeviceTier) => void;
   setReducedMotion: (reduced: boolean) => void;
   setSceneReady: (ready: boolean) => void;

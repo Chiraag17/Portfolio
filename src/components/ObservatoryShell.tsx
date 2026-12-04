@@ -11,6 +11,7 @@ import { ProgressIndicator } from '@/components/dom/ProgressIndicator';
 import { Loader } from '@/components/dom/Loader';
 import { IntroOverlay } from '@/components/dom/IntroOverlay';
 import { SectionOverlay } from '@/components/dom/SectionOverlay';
+import { BuildExperience } from '@/components/dom/build/BuildExperience';
 import { useScrollTimeline } from '@/systems/camera/useScrollTimeline';
 import { useCameraTransition } from '@/systems/camera/useCameraTransition';
 import { useDeviceTier } from '@/systems/performance/useDeviceTier';
@@ -122,6 +123,7 @@ export function ObservatoryShell() {
       <ProgressIndicator />
       <IntroOverlay />
       <SectionOverlay />
+      <BuildExperience />
 
       {/* Proportional scroll volume mapped 1:1 to SECTIONS.scrollRange */}
       <div className="scroll-container" aria-label="Observatory spatial journey">

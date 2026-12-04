@@ -24,7 +24,7 @@ export function SectionOverlay() {
   const activeSection = useStore((s) => s.activeSection);
   const reducedMotion = useStore((s) => s.reducedMotion);
 
-  if (!sceneReady || !introComplete) return null;
+  if (!sceneReady || !introComplete || activeSection === 'build') return null;
 
   const section = SECTIONS.find((s) => s.id === activeSection) ?? SECTIONS[1];
 

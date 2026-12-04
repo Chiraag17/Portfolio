@@ -102,6 +102,9 @@ export function jumpToKeyframeImmediate(keyframeId: string): void {
   setScrollBridgeProgress(keyframe.scrollProgress);
 
   const store = useStore.getState();
+  if (store.selectedProjectId !== null && !keyframeId.startsWith('build-')) {
+    store.setSelectedProjectId(null);
+  }
   store.setScrollProgress(keyframe.scrollProgress);
   store.setActiveSection(getSectionAtProgress(keyframe.scrollProgress).id);
   ScrollTrigger.update();
@@ -185,6 +188,12 @@ export function useCameraTransition() {
     (keyframeId: string, options?: TransitionOptions) => {
       const keyframe = CAMERA_KEYFRAMES.find((k) => k.id === keyframeId);
       if (!keyframe) return;
+
+      // Clear any active BUILD inspection when navigating via section index
+      const store = useStore.getState();
+      if (store.selectedProjectId !== null) {
+        store.setSelectedProjectId(null);
+      }
 
       // Scale duration subtly by travel distance for consistent architectural pacing
       const totalHeight = getScrollableDistance();

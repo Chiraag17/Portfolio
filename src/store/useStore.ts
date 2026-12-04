@@ -11,6 +11,7 @@ export const useStore = create<StoreState>((set) => ({
   activeSection: 'intro',
   introComplete: false,
   isTransitioning: false,
+  selectedProjectId: null,
 
   // --- Device & Quality ---
   deviceTier: 'medium',
@@ -23,6 +24,7 @@ export const useStore = create<StoreState>((set) => ({
   setActiveSection: (sectionId) => set({ activeSection: sectionId }),
   setIntroComplete: (complete) => set({ introComplete: complete }),
   setIsTransitioning: (transitioning) => set({ isTransitioning: transitioning }),
+  setSelectedProjectId: (projectId) => set({ selectedProjectId: projectId }),
   setDeviceTier: (tier) => set({ deviceTier: tier }),
   setReducedMotion: (reduced) => set({ reducedMotion: reduced }),
   setSceneReady: (ready) => set({ sceneReady: ready }),

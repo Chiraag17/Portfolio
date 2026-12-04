@@ -55,6 +55,9 @@ export function useScrollTimeline(scrollContainerSelector = '.scroll-container')
         if (section.id !== lastSectionId) {
           lastSectionId = section.id;
           store.setActiveSection(section.id);
+          if (section.id !== 'build' && store.selectedProjectId !== null) {
+            store.setSelectedProjectId(null);
+          }
         }
 
         // 3. Unlock normal experience atomically upon entering 02 OBSERVATORY
