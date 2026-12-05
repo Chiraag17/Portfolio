@@ -12,6 +12,8 @@ import { Loader } from '@/components/dom/Loader';
 import { IntroOverlay } from '@/components/dom/IntroOverlay';
 import { SectionOverlay } from '@/components/dom/SectionOverlay';
 import { BuildExperience } from '@/components/dom/build/BuildExperience';
+import { ThinkExperience } from '@/components/dom/think/ThinkExperience';
+import { SecureExperience } from '@/components/dom/secure/SecureExperience';
 import { useScrollTimeline } from '@/systems/camera/useScrollTimeline';
 import { useCameraTransition } from '@/systems/camera/useCameraTransition';
 import { useDeviceTier } from '@/systems/performance/useDeviceTier';
@@ -124,6 +126,8 @@ export function ObservatoryShell() {
       <IntroOverlay />
       <SectionOverlay />
       <BuildExperience />
+      <ThinkExperience />
+      <SecureExperience />
 
       {/* Proportional scroll volume mapped 1:1 to SECTIONS.scrollRange */}
       <div className="scroll-container" aria-label="Observatory spatial journey">

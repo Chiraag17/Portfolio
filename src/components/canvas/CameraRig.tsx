@@ -14,6 +14,8 @@ import { applyKeyframeEasing } from '@/systems/animation/easings';
 import { getScrollProgress } from '@/systems/camera/scrollBridge';
 import { useParallax } from '@/systems/animation/useParallax';
 import type { ProjectId } from '@/types/project';
+import type { ThinkLensId } from '@/types/think';
+import type { SecureLensId } from '@/types/secure';
 
 /**
  * Subtle station-focus framing offsets inside 03 / BUILD (`BuildPavilion` at [-20, 0, -30]).
@@ -39,15 +41,47 @@ const STATION_FOCUS_OFFSETS: Record<
 };
 
 /**
+ * Subtle analytical focus shifts inside 04 / THINK (`ThinkPavilion` at [20, 0, -30]).
+ * Keeps all offsets well clear of nearby pillars while emphasizing verticality
+ * during analytical inspection.
+ */
+const THINK_LENS_OFFSETS: Record<
+  ThinkLensId,
+  { pos: [number, number, number]; target: [number, number, number] }
+> = {
+  decompose: { pos: [0.4, 0.1, 0.4], target: [0, -0.3, 0] },
+  architect: { pos: [0.6, 0.3, 0.2], target: [0.2, 0.2, 0] },
+  decide: { pos: [0.8, 0.45, -0.1], target: [0, 0.5, 0] },
+  validate: { pos: [0.5, 0.35, -0.3], target: [-0.2, 0.2, -0.2] },
+  evolve: { pos: [0.3, 0.65, -0.4], target: [0, 0.85, 0] },
+};
+
+/**
+ * Subtle bastion-perimeter focus shifts inside 05 / SECURE (`SecureBastion` at [0, 0, -50]).
+ * Frames perimeter pylons, overhead lintels, and the central calibration core calmly
+ * while staying clear of surrounding columns and respecting `reducedMotion`.
+ */
+const SECURE_LENS_OFFSETS: Record<
+  SecureLensId,
+  { pos: [number, number, number]; target: [number, number, number] }
+> = {
+  threat: { pos: [0.6, 0.25, -0.5], target: [0.3, 0.1, 0] },
+  boundary: { pos: [-0.7, 0.4, -0.3], target: [0, 0.6, 0] },
+  detect: { pos: [0, 0, -1.1], target: [0, -0.4, 0] },
+  contain: { pos: [-0.8, 0.35, -0.8], target: [-0.2, 0.2, -0.2] },
+  recover: { pos: [0.3, 0.55, 0.3], target: [0, 0.15, 0] },
+};
+
+/**
  * Controls the camera position, lookAt target, and FOV based on scroll progress.
  *
- * Improvements in Phase 2 + Phase 3A:
+ * Improvements in Phase 2 + Phase 3A + Phase 3B + Phase 3C:
  * - Reads 60fps progress from scrollBridge (zero React/Zustand re-render overhead)
  * - Respects each keyframe's declared easing curve via applyKeyframeEasing(t, to.easing)
  * - Uses frame-rate-independent exponential damping via delta
  * - Initializes directly from INITIAL_CAMERA so frame 1 has zero startup jump
  * - Honors reducedMotion by applying camera positions directly without float/parallax
- * - Applies subtle damped station focus inside 03 / BUILD when inspecting a project
+ * - Applies subtle damped focus framing inside 03 / BUILD, 04 / THINK, and 05 / SECURE
  */
 export function CameraRig() {
   const { stateRef: parallaxRef, smoothing: parallaxSmoothing } = useParallax(0.3, 0.05);
@@ -64,7 +98,13 @@ export function CameraRig() {
   useFrame((state, delta) => {
     const cam = state.camera;
     const progress = getScrollProgress();
-    const { reducedMotion, activeSection, selectedProjectId } = useStore.getState();
+    const {
+      reducedMotion,
+      activeSection,
+      selectedProjectId,
+      selectedThinkLensId,
+      selectedSecureLensId,
+    } = useStore.getState();
 
     // Find bracketing keyframes and local interpolation factor [0, 1]
     const { from, to, t } = getKeyframePair(CAMERA_KEYFRAMES, progress);
@@ -79,11 +119,20 @@ export function CameraRig() {
     const toFov = to.fov ?? 46;
     const targetFov = fromFov + (toFov - fromFov) * easedT;
 
-    // Optional subtle BUILD station focus framing (zero offset under reducedMotion)
-    const stationFocus =
-      !reducedMotion && activeSection === 'build' && selectedProjectId
-        ? STATION_FOCUS_OFFSETS[selectedProjectId]
-        : null;
+    // Optional subtle BUILD / THINK / SECURE focus framing (zero offset under reducedMotion)
+    let activeFocus: {
+      pos: [number, number, number];
+      target: [number, number, number];
+    } | null = null;
+    if (!reducedMotion) {
+      if (activeSection === 'build' && selectedProjectId) {
+        activeFocus = STATION_FOCUS_OFFSETS[selectedProjectId];
+      } else if (activeSection === 'think' && selectedThinkLensId) {
+        activeFocus = THINK_LENS_OFFSETS[selectedThinkLensId];
+      } else if (activeSection === 'secure' && selectedSecureLensId) {
+        activeFocus = SECURE_LENS_OFFSETS[selectedSecureLensId];
+      }
+    }
 
     // Compute subtle pointer parallax (suppressed when reducedMotion is enabled)
     let parallaxX = 0;
@@ -97,13 +146,13 @@ export function CameraRig() {
       parallaxY = parallax.y;
     }
 
-    const finalPosX = interpPos.current[0] + parallaxX + (stationFocus?.pos[0] ?? 0);
-    const finalPosY = interpPos.current[1] + parallaxY + (stationFocus?.pos[1] ?? 0);
-    const finalPosZ = interpPos.current[2] + (stationFocus?.pos[2] ?? 0);
+    const finalPosX = interpPos.current[0] + parallaxX + (activeFocus?.pos[0] ?? 0);
+    const finalPosY = interpPos.current[1] + parallaxY + (activeFocus?.pos[1] ?? 0);
+    const finalPosZ = interpPos.current[2] + (activeFocus?.pos[2] ?? 0);
 
-    const finalTargetX = interpTarget.current[0] + (stationFocus?.target[0] ?? 0);
-    const finalTargetY = interpTarget.current[1] + (stationFocus?.target[1] ?? 0);
-    const finalTargetZ = interpTarget.current[2] + (stationFocus?.target[2] ?? 0);
+    const finalTargetX = interpTarget.current[0] + (activeFocus?.target[0] ?? 0);
+    const finalTargetY = interpTarget.current[1] + (activeFocus?.target[1] ?? 0);
+    const finalTargetZ = interpTarget.current[2] + (activeFocus?.target[2] ?? 0);
 
     if (reducedMotion) {
       currentPos.current.set(finalPosX, finalPosY, finalPosZ);

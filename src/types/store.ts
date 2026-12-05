@@ -4,6 +4,8 @@
 
 import type { DeviceTier } from './scene';
 import type { ProjectId } from './project';
+import type { ThinkLensId } from './think';
+import type { SecureLensId } from './secure';
 
 export interface StoreState {
   // --- Scroll & Navigation ---
@@ -17,6 +19,10 @@ export interface StoreState {
   isTransitioning: boolean;
   /** Active project currently open for engineering inspection inside BUILD */
   selectedProjectId: ProjectId | null;
+  /** Active analytical lens currently open inside THINK */
+  selectedThinkLensId: ThinkLensId | null;
+  /** Active defensive lens currently open inside SECURE */
+  selectedSecureLensId: SecureLensId | null;
 
   // --- Device & Quality ---
   /** Detected device performance tier */
@@ -34,6 +40,8 @@ export interface StoreState {
   setIntroComplete: (complete: boolean) => void;
   setIsTransitioning: (transitioning: boolean) => void;
   setSelectedProjectId: (projectId: ProjectId | null) => void;
+  setSelectedThinkLensId: (lensId: ThinkLensId | null) => void;
+  setSelectedSecureLensId: (lensId: SecureLensId | null) => void;
   setDeviceTier: (tier: DeviceTier) => void;
   setReducedMotion: (reduced: boolean) => void;
   setSceneReady: (ready: boolean) => void;
