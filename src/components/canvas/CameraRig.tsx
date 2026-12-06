@@ -16,6 +16,7 @@ import { useParallax } from '@/systems/animation/useParallax';
 import type { ProjectId } from '@/types/project';
 import type { ThinkLensId } from '@/types/think';
 import type { SecureLensId } from '@/types/secure';
+import type { ExploreLensId } from '@/types/explore';
 
 /**
  * Subtle station-focus framing offsets inside 03 / BUILD (`BuildPavilion` at [-20, 0, -30]).
@@ -72,10 +73,21 @@ const SECURE_LENS_OFFSETS: Record<
   recover: { pos: [0.3, 0.55, 0.3], target: [0, 0.15, 0] },
 };
 
+const EXPLORE_LENS_OFFSETS: Record<
+  ExploreLensId,
+  { pos: [number, number, number]; target: [number, number, number] }
+> = {
+  question: { pos: [0, 0.1, -0.9], target: [0, 0.15, -1.2] },
+  hypothesis: { pos: [-0.85, 0.25, -0.3], target: [-0.4, 0.35, -0.6] },
+  experiment: { pos: [0.35, -0.25, -1.1], target: [0, -0.2, 0] },
+  discover: { pos: [0.75, 0.35, -0.4], target: [0.35, 0.4, -1.5] },
+  next: { pos: [0, 0.75, 0.6], target: [0, 0.9, -4.5] },
+};
+
 /**
  * Controls the camera position, lookAt target, and FOV based on scroll progress.
  *
- * Improvements in Phase 2 + Phase 3A + Phase 3B + Phase 3C:
+ * Improvements in Phase 2 + Phase 3A + Phase 3B + Phase 3C + Phase 3D:
  * - Reads 60fps progress from scrollBridge (zero React/Zustand re-render overhead)
  * - Respects each keyframe's declared easing curve via applyKeyframeEasing(t, to.easing)
  * - Uses frame-rate-independent exponential damping via delta
@@ -104,6 +116,7 @@ export function CameraRig() {
       selectedProjectId,
       selectedThinkLensId,
       selectedSecureLensId,
+      selectedExploreLensId,
     } = useStore.getState();
 
     // Find bracketing keyframes and local interpolation factor [0, 1]
@@ -119,7 +132,7 @@ export function CameraRig() {
     const toFov = to.fov ?? 46;
     const targetFov = fromFov + (toFov - fromFov) * easedT;
 
-    // Optional subtle BUILD / THINK / SECURE focus framing (zero offset under reducedMotion)
+    // Optional subtle BUILD / THINK / SECURE / EXPLORE focus framing (zero offset under reducedMotion)
     let activeFocus: {
       pos: [number, number, number];
       target: [number, number, number];
@@ -131,6 +144,8 @@ export function CameraRig() {
         activeFocus = THINK_LENS_OFFSETS[selectedThinkLensId];
       } else if (activeSection === 'secure' && selectedSecureLensId) {
         activeFocus = SECURE_LENS_OFFSETS[selectedSecureLensId];
+      } else if (activeSection === 'explore' && selectedExploreLensId) {
+        activeFocus = EXPLORE_LENS_OFFSETS[selectedExploreLensId];
       }
     }
 

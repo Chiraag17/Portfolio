@@ -64,6 +64,9 @@ export function useScrollTimeline(scrollContainerSelector = '.scroll-container')
           if (section.id !== 'secure' && store.selectedSecureLensId !== null) {
             store.setSelectedSecureLensId(null);
           }
+          if (section.id !== 'explore' && store.selectedExploreLensId !== null) {
+            store.setSelectedExploreLensId(null);
+          }
         }
 
         // 3. Unlock normal experience atomically upon entering 02 OBSERVATORY

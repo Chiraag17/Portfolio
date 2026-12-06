@@ -29,7 +29,8 @@ export function SectionOverlay() {
     !introComplete ||
     activeSection === 'build' ||
     activeSection === 'think' ||
-    activeSection === 'secure'
+    activeSection === 'secure' ||
+    activeSection === 'explore'
   ) {
     return null;
   }

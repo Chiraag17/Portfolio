@@ -6,6 +6,7 @@ import type { DeviceTier } from './scene';
 import type { ProjectId } from './project';
 import type { ThinkLensId } from './think';
 import type { SecureLensId } from './secure';
+import type { ExploreLensId } from './explore';
 
 export interface StoreState {
   // --- Scroll & Navigation ---
@@ -23,6 +24,8 @@ export interface StoreState {
   selectedThinkLensId: ThinkLensId | null;
   /** Active defensive lens currently open inside SECURE */
   selectedSecureLensId: SecureLensId | null;
+  /** Active exploration lens currently open inside EXPLORE */
+  selectedExploreLensId: ExploreLensId | null;
 
   // --- Device & Quality ---
   /** Detected device performance tier */
@@ -42,6 +45,7 @@ export interface StoreState {
   setSelectedProjectId: (projectId: ProjectId | null) => void;
   setSelectedThinkLensId: (lensId: ThinkLensId | null) => void;
   setSelectedSecureLensId: (lensId: SecureLensId | null) => void;
+  setSelectedExploreLensId: (lensId: ExploreLensId | null) => void;
   setDeviceTier: (tier: DeviceTier) => void;
   setReducedMotion: (reduced: boolean) => void;
   setSceneReady: (ready: boolean) => void;

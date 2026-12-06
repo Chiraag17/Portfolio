@@ -111,6 +111,9 @@ export function jumpToKeyframeImmediate(keyframeId: string): void {
   if (store.selectedSecureLensId !== null && !keyframeId.startsWith('secure-')) {
     store.setSelectedSecureLensId(null);
   }
+  if (store.selectedExploreLensId !== null && !keyframeId.startsWith('explore-')) {
+    store.setSelectedExploreLensId(null);
+  }
   store.setScrollProgress(keyframe.scrollProgress);
   store.setActiveSection(getSectionAtProgress(keyframe.scrollProgress).id);
   ScrollTrigger.update();
@@ -195,7 +198,7 @@ export function useCameraTransition() {
       const keyframe = CAMERA_KEYFRAMES.find((k) => k.id === keyframeId);
       if (!keyframe) return;
 
-      // Clear active BUILD, THINK, or SECURE inspections when navigating via section index
+      // Clear active BUILD, THINK, SECURE, or EXPLORE inspections when navigating via section index
       const store = useStore.getState();
       if (store.selectedProjectId !== null) {
         store.setSelectedProjectId(null);
@@ -205,6 +208,9 @@ export function useCameraTransition() {
       }
       if (store.selectedSecureLensId !== null) {
         store.setSelectedSecureLensId(null);
+      }
+      if (store.selectedExploreLensId !== null) {
+        store.setSelectedExploreLensId(null);
       }
 
       // Scale duration subtly by travel distance for consistent architectural pacing

@@ -14,6 +14,7 @@ export const useStore = create<StoreState>((set) => ({
   selectedProjectId: null,
   selectedThinkLensId: null,
   selectedSecureLensId: null,
+  selectedExploreLensId: null,
 
   // --- Device & Quality ---
   deviceTier: 'medium',
@@ -29,6 +30,7 @@ export const useStore = create<StoreState>((set) => ({
   setSelectedProjectId: (projectId) => set({ selectedProjectId: projectId }),
   setSelectedThinkLensId: (lensId) => set({ selectedThinkLensId: lensId }),
   setSelectedSecureLensId: (lensId) => set({ selectedSecureLensId: lensId }),
+  setSelectedExploreLensId: (lensId) => set({ selectedExploreLensId: lensId }),
   setDeviceTier: (tier) => set({ deviceTier: tier }),
   setReducedMotion: (reduced) => set({ reducedMotion: reduced }),
   setSceneReady: (ready) => set({ sceneReady: ready }),
