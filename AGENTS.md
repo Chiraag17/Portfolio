@@ -36,3 +36,13 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project design and development rules
+
+- This portfolio follows the FORM & FUNCTION visual system in `docs/DESIGN.md` and verified content in `docs/CONTENT.md`.
+- Keep the experience recruiter-friendly: quiet editorial layouts, meaningful motion, clear hierarchy, accessible contrast, and responsive behavior.
+- Keep portfolio facts in `lib/content.ts`; do not invent metrics, credentials, repository URLs, deployments, dates, or personal details. Mark unavailable details as placeholders.
+- Keep route pages and reusable UI in the App Router and `components/`. Prefer semantic HTML and server components unless interaction requires a client component.
+- Use the installed versions in `package.json`; consult the installed `node_modules/next/dist/docs/` guidance before changing Next.js APIs.
+- Keep Three.js and animation work out of static page rendering; honor reduced motion and provide useful non-WebGL content.
+- Follow the phase checklist in `docs/ROADMAP.md`. Do not start a later phase without a direct user request.
