@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-## Phase 1 — Foundation and static portfolio (current)
+## Phase 1 — Foundation and static portfolio
 
 - [x] Inspect repository and installed dependencies.
 - [x] Establish design tokens and global styles.
@@ -12,11 +12,17 @@
 - [x] Run lint, type check, and production build.
 - [x] Resolve validation issues.
 
-## Phase 2 — Project details
+## Phase 2 — Visual refinement and editorial design (complete)
 
-- [ ] Confirm missing project facts, links, screenshots, and outcomes.
-- [ ] Build dedicated project case-study routes from verified content.
-- [ ] Add appropriate project artwork and route metadata.
+- [x] Create distinct abstract SVG artwork for each featured project.
+- [x] Establish shared spacing tokens and tighten compact section rhythm.
+- [x] Replace repeated case-study notices with one concise section-level note.
+- [x] Clarify education institution, program, duration, and status hierarchy.
+- [x] Improve small metadata sizing and supporting text contrast.
+- [x] Add accessible navigation to all portfolio sections with a responsive menu.
+- [x] Remove unverified email destinations and mark unavailable contact details.
+- [x] Review desktop, tablet, and mobile layouts, keyboard access, and contrast.
+- [x] Run lint, TypeScript checks, and production build.
 
 ## Phase 3 — 3D signature experience
 
@@ -37,4 +43,4 @@
 - [ ] Add verified repository and contribution information where useful.
 - [ ] Complete final SEO, Open Graph artwork, and production review.
 
-Do not begin a later phase until requested. Phase 1 is complete when the validation checklist passes.
+Do not begin a later phase until requested. Phase 2 is complete; Phase 3 has not started.

@@ -37,8 +37,8 @@ Typography uses Space Grotesk for display, Manrope for body copy, and IBM Plex M
 
 - Desktop: split hero, horizontal navigation, asymmetric project features, four-column expertise list.
 - Tablet: compact navigation and narrower split hero; feature rows retain a two-column structure where space allows.
-- Mobile: horizontally scrollable navigation, stacked hero and project layouts, two-column expertise list, and compact footer.
+- Mobile: button-controlled section navigation with visible keyboard focus, stacked hero and project layouts, two-column expertise list, and compact footer.
 
 ## Phase 1 decisions
 
-The hero sculpture is a static CSS material study rather than a 3D scene. Project visual panels are typographic placeholders, not claims about deployed product screenshots. Use the exact color and font system above; no external image assets are required for this phase.
+The hero sculpture is a static CSS material study rather than a 3D scene. Project visual panels are original abstract SVG illustrations, not claims about deployed product screenshots. Use the exact color and font system above; no external image assets are required.

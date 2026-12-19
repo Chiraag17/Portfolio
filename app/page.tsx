@@ -1,6 +1,7 @@
-import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
-import { projects, expertise, education } from "@/lib/content";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { projects, expertise, education, contact } from "@/lib/content";
 import { SiteHeader } from "@/components/site-header";
+import { ProjectArtwork } from "@/components/project-artwork";
 
 function SectionLabel({ number, children }: { number: string; children: React.ReactNode }) {
   return <div className="section-label"><span>{number}</span><span>{children}</span></div>;
@@ -18,7 +19,7 @@ export default function Home() {
               <p className="hero-intro">I’m Chiraag Mutupuri, a computer science undergraduate building thoughtful software at the intersection of intelligence and interaction.</p>
               <div className="hero-actions">
                 <a className="text-link" href="#work">Explore selected work <ArrowDownRight size={17} aria-hidden="true" /></a>
-                <a className="text-link quiet-link" href="mailto:hello@chiraagmutupuri.com?subject=Resume%20request">Résumé on request <ArrowUpRight size={16} aria-hidden="true" /></a>
+                <span className="quiet-note mono">RÉSUMÉ UNAVAILABLE</span>
               </div>
             </div>
           </div>
@@ -33,15 +34,20 @@ export default function Home() {
         <section className="intro-strip page-gutter" id="about">
           <SectionLabel number="01">A LITTLE ABOUT ME</SectionLabel>
           <div className="intro-content"><h2>Curious by nature.<br /><em>Intentional</em> by design.</h2><div className="intro-detail"><p>I’m drawn to the space where rigorous engineering meets clear, human-centered design. I study computer science with a focus on AI and machine learning, and enjoy turning complex ideas into useful, well-crafted products.</p><a className="text-link" href="#contact">More about me <ArrowUpRight size={16} aria-hidden="true" /></a></div></div>
-          <div className="education-note"><span className="mono">EDUCATION</span><span>{education.institution}</span><span>{education.program}</span><span className="mono">{education.status}</span></div>
+          <dl className="education-note">
+            <div className="education-field education-institution"><dt className="mono">INSTITUTION</dt><dd>{education.institution}</dd></div>
+            <div className="education-field education-program"><dt className="mono">PROGRAM</dt><dd>{education.program}</dd></div>
+            <div className="education-field education-duration"><dt className="mono">DURATION</dt><dd>{education.duration}</dd></div>
+            <div className="education-field education-status"><dt className="mono">STATUS</dt><dd>{education.status}</dd></div>
+          </dl>
         </section>
 
         <section className="work-section page-gutter" id="work">
           <SectionLabel number="02">SELECTED WORK</SectionLabel>
-          <div className="section-heading"><h2>Built with <em>purpose.</em></h2><p>A selection of projects exploring intelligent systems, useful tools and considered interfaces.</p></div>
+          <div className="section-heading"><h2>Built with <em>purpose.</em></h2><p>Selected project overviews; further case study details are unavailable.</p></div>
           <div className="project-list">{projects.map((project, index) => <article className={`project-row project-${index + 1}`} key={project.name}>
-            <div className="project-visual" aria-hidden="true"><span className="project-visual-mark">{project.mark}</span><span className="mono visual-label">{project.category}</span></div>
-            <div className="project-info"><div className="project-number mono">0{index + 1} / FEATURED PROJECT</div><h3>{project.name}</h3><p>{project.description}</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul><span className="mono case-note">CASE STUDY DETAILS TO FOLLOW</span></div>
+            <div className="project-visual" aria-hidden="true"><ProjectArtwork slug={project.slug} /><span className="mono visual-label">{project.category}</span></div>
+            <div className="project-info"><div className="project-number mono">0{index + 1} / FEATURED PROJECT</div><h3>{project.name}</h3><p>{project.description}</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></div>
           </article>)}</div>
         </section>
 
@@ -56,9 +62,9 @@ export default function Home() {
 
         <section className="github-section page-gutter" id="github"><SectionLabel number="06">OPEN SOURCE</SectionLabel><div className="github-callout"><span className="github-mark mono" aria-hidden="true">GH</span><div><h2>Code in the open.</h2><p>Explore my public repositories and current work on GitHub.</p></div><a className="text-link" href="https://github.com/Chiraag17" target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={16} aria-hidden="true" /></a></div></section>
 
-        <section className="contact-section page-gutter" id="contact"><SectionLabel number="07">GET IN TOUCH</SectionLabel><p className="mono contact-kicker">HAVE A GOOD QUESTION OR A GOOD PROJECT?</p><h2>Let’s make<br /><em>something matter.</em></h2><a className="contact-link" href="mailto:hello@chiraagmutupuri.com">Start a conversation <ArrowUpRight size={18} aria-hidden="true" /></a><p className="contact-placeholder mono">EMAIL ADDRESS PLACEHOLDER — UPDATE BEFORE LAUNCH</p></section>
+        <section className="contact-section page-gutter" id="contact"><SectionLabel number="07">GET IN TOUCH</SectionLabel><p className="mono contact-kicker">HAVE A GOOD QUESTION OR A GOOD PROJECT?</p><h2>Let’s make<br /><em>something matter.</em></h2><p className="contact-unavailable">{contact.status}</p></section>
       </main>
-      <footer className="site-footer page-gutter"><a className="brand" href="#top">CM<span>.</span></a><p>Designed with intention. Built to keep learning.</p><a href="mailto:hello@chiraagmutupuri.com" aria-label="Email Chiraag"><Mail size={17} /></a><span className="mono">© 2026 CHIRAAG MUTUPURI</span></footer>
+      <footer className="site-footer page-gutter"><a className="brand" href="#top">CM<span>.</span></a><p>Designed with intention. Built to keep learning.</p><span className="mono">© 2026 CHIRAAG MUTUPURI</span></footer>
     </>
   );
 }
