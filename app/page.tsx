@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { projects, expertise, education, contact } from "@/lib/content";
+import { Sculpture } from "@/components/sculpture";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectArtwork } from "@/components/project-artwork";
 
@@ -23,9 +24,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="hero-art" aria-label="Static sculptural study in brushed metal tones" role="img">
+          <div className="hero-art" aria-label="Sculptural study in brushed metal tones" role="img">
             <div className="art-index mono">STUDY 01<br />FORM / 2026</div>
-            <div className="sculpture"><span className="sculpture-inner" /></div>
+            <Sculpture />
             <div className="art-caption mono"><span>OBJECT 001</span><span>METAL STUDY</span></div>
           </div>
           <div className="hero-meta mono"><span>PORTFOLIO / 2026</span><a href="#about">SCROLL TO EXPLORE <ArrowDownRight size={14} aria-hidden="true" /></a><span>LOCATION TO BE CONFIRMED</span></div>
@@ -44,7 +45,7 @@ export default function Home() {
 
         <section className="work-section page-gutter" id="work">
           <SectionLabel number="02">SELECTED WORK</SectionLabel>
-          <div className="section-heading"><h2>Built with <em>purpose.</em></h2><p>Selected project overviews; further case study details are unavailable.</p></div>
+          <div className="section-heading"><h2>Built with <em>purpose.</em></h2><div className="section-study sculpture-stage" aria-hidden="true" /><p>Selected project overviews; further case study details are unavailable.</p></div>
           <div className="project-list">{projects.map((project, index) => <article className={`project-row project-${index + 1}`} key={project.name}>
             <div className="project-visual" aria-hidden="true"><ProjectArtwork slug={project.slug} /><span className="mono visual-label">{project.category}</span></div>
             <div className="project-info"><div className="project-number mono">0{index + 1} / FEATURED PROJECT</div><h3>{project.name}</h3><p>{project.description}</p><ul className="tag-list">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul></div>
@@ -52,11 +53,11 @@ export default function Home() {
         </section>
 
         <section className="expertise-section page-gutter" id="expertise">
-          <SectionLabel number="03">PRACTICE &amp; TOOLS</SectionLabel><div className="section-heading"><h2>Tools in <em>practice.</em></h2><p>Capabilities developed through coursework and project work, organized around how I use them.</p></div>
+          <SectionLabel number="03">PRACTICE &amp; TOOLS</SectionLabel><div className="section-heading"><h2>Tools in <em>practice.</em></h2><div className="section-study sculpture-stage" aria-hidden="true" /><p>Capabilities developed through coursework and project work, organized around how I use them.</p></div>
           <div className="expertise-grid">{expertise.map((group) => <article className="expertise-item" key={group.title}><span className="mono">{group.number}</span><h3>{group.title}</h3><p>{group.items.join(" · ")}</p></article>)}</div>
         </section>
 
-        <section className="path-section page-gutter" id="path"><SectionLabel number="04">EDUCATION &amp; EXPERIENCE</SectionLabel><div className="section-heading"><h2>A path of <em>learning.</em></h2><p>Experience details will be added as they are confirmed.</p></div><div className="path-entry"><span className="mono">{education.status}</span><div><h3>{education.institution}</h3><p>{education.program}</p></div><span className="mono">CURRENT</span></div></section>
+        <section className="path-section page-gutter" id="path"><SectionLabel number="04">EDUCATION &amp; EXPERIENCE</SectionLabel><div className="section-heading"><h2>A path of <em>learning.</em></h2><div className="section-study sculpture-stage" aria-hidden="true" /><p>Experience details will be added as they are confirmed.</p></div><div className="path-entry"><span className="mono">{education.status}</span><div><h3>{education.institution}</h3><p>{education.program}</p></div><span className="mono">CURRENT</span></div></section>
 
         <section className="recognition-section page-gutter" id="recognition"><SectionLabel number="05">RECOGNITION</SectionLabel><div className="section-heading"><h2>Milestones &amp; <em>recognition.</em></h2><p>Achievements and certifications will appear here once details are provided.</p></div><div className="empty-note mono">NO ITEMS ADDED YET</div></section>
 

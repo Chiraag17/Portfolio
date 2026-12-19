@@ -219,3 +219,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rust-ink); outl
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+.sculpture-stage { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.sculpture-stage canvas { position:absolute; width:100%; height:100%; opacity:0; transition:opacity .65s; }
+.sculpture-stage[data-ready] canvas { opacity:1; }
+.sculpture-stage[data-ready] .sculpture { visibility:hidden; }
+.sculpture-stage[data-ready]::before { content:""; position:absolute; bottom:14%; width:46%; height:5%; border-radius:50%; background:#706f652b; filter:blur(9px); }
+.art-index,.art-caption { z-index:1; }
+.section-study.sculpture-stage { position:relative; inset:auto; width:clamp(5rem,10vw,9rem); aspect-ratio:1; flex:none; }
+@media(max-width:680px),(prefers-reduced-motion:reduce) { .section-study.sculpture-stage { display:none; } }

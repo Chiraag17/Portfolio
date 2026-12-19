@@ -42,3 +42,6 @@ Typography uses Space Grotesk for display, Manrope for body copy, and IBM Plex M
 ## Phase 1 decisions
 
 The hero sculpture is a static CSS material study rather than a 3D scene. Project visual panels are original abstract SVG illustrations, not claims about deployed product screenshots. Use the exact color and font system above; no external image assets are required.
+
+## Phase 3 sculpture
+The hero knot shares one transparent Three.js canvas with small studies in Work, Expertise and Path. The form scales between modules, a lattice and a rising spiral. A procedural studio environment supplies reflections. Mobile and reduced-motion visitors see the CSS hero study.

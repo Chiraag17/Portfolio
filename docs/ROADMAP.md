@@ -26,10 +26,10 @@
 
 ## Phase 3 — 3D signature experience
 
-- [ ] Build a procedural metallic torus knot with React Three Fiber and Drei.
-- [ ] Lazy-load the interactive scene so it does not block primary content.
-- [ ] Add static fallbacks for mobile, unsupported WebGL, and reduced motion.
-- [ ] Introduce restrained scroll states for curiosity, creation, knowledge, and growth.
+- [x] Build a procedural metallic torus knot with React Three Fiber and Drei.
+- [x] Lazy-load the interactive scene so it does not block primary content.
+- [x] Add static fallbacks for mobile, unsupported WebGL, and reduced motion.
+- [x] Introduce restrained scroll states for curiosity, creation, knowledge, and growth.
 
 ## Phase 4 — Motion and polish
 
@@ -43,4 +43,4 @@
 - [ ] Add verified repository and contribution information where useful.
 - [ ] Complete final SEO, Open Graph artwork, and production review.
 
-Do not begin a later phase until requested. Phase 2 is complete; Phase 3 has not started.
+Do not begin a later phase until requested. Phase 3 is implemented.
