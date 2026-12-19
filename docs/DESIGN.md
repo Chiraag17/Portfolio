@@ -45,3 +45,12 @@ The hero sculpture is a static CSS material study rather than a 3D scene. Projec
 
 ## Phase 3 sculpture
 The hero knot shares one transparent Three.js canvas with small studies in Work, Expertise and Path. The form scales between modules, a lattice and a rising spiral. A procedural studio environment supplies reflections. Mobile and reduced-motion visitors see the CSS hero study.
+
+## Phase 5 motion & interaction system
+- Shared CSS motion tokens (`--ease-out-editorial`, `--ease-in-out-editorial`, `--motion-fast/base/slow/reveal`, `--motion-stagger`, `--reveal-distance`) live in `app/globals.css`.
+- Reusable progressive-enhancement primitives (`Reveal`, `MaskHeading`, `MaskLine`, `TimelineRule`, `RouteMarker`) in `components/motion-primitives.tsx` share a single `IntersectionObserver`. Above-the-fold content and non-JS/reduced-motion visitors always remain visible with zero layout shift.
+- Masked line-level heading reveals use descender-safe overflow clips (`padding-bottom: .14em; margin-bottom: -.14em`) rather than character-by-character splits.
+- Existing SVG project artworks respond subtly only on `(hover: hover) and (pointer: fine)` devices: connected panel shift/path draw for BlogFlow AI, elevation parallax/pin settling for RENTFLIX, and sonar arc/ping expansion for AUV Network Security.
+- Native React 19.3 `<ViewTransition>` provides subtle `18px` directional route glides (`nav-forward` / `nav-back`) between the homepage and case studies while keeping the header and footer anchored in `app/layout.tsx`.
+- Active-section navigation tracking uses `IntersectionObserver` on the homepage (`Work` highlighted on `/projects/*`) with `aria-current="true"` and rust-ink underline indicators.
+- The 3D sculpture refines asymmetric outgoing/incoming damping (`11` vs `5.2`), state-specific optical scales and tilt (upright ascending spiral for Growth), slightly crisper metal roughness (`0.25`), and synchronous resize when reparenting the single shared canvas. Native scrolling is preserved (no Lenis scroll hijacking or GSAP loops).

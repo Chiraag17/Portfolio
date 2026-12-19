@@ -1,6 +1,6 @@
 # Implementation Roadmap
 
-## Phase 1 — Foundation and static portfolio
+## Phase 1 — Foundation and static portfolio (complete)
 
 - [x] Inspect repository and installed dependencies.
 - [x] Establish design tokens and global styles.
@@ -24,23 +24,42 @@
 - [x] Review desktop, tablet, and mobile layouts, keyboard access, and contrast.
 - [x] Run lint, TypeScript checks, and production build.
 
-## Phase 3 — 3D signature experience
+## Phase 3 — 3D signature experience (complete)
 
-- [x] Build a procedural metallic torus knot with React Three Fiber and Drei.
+- [x] Build a procedural metallic torus knot with Three.js.
 - [x] Lazy-load the interactive scene so it does not block primary content.
 - [x] Add static fallbacks for mobile, unsupported WebGL, and reduced motion.
 - [x] Introduce restrained scroll states for curiosity, creation, knowledge, and growth.
 
-## Phase 4 — Motion and polish
+## Phase 4 — Project case studies and portfolio content (complete)
 
-- [ ] Add purposeful motion only where it improves orientation or storytelling.
-- [ ] Integrate Lenis and GSAP ScrollTrigger only if they improve the experience and accessibility remains intact.
-- [ ] Review keyboard access, reduced motion, small-screen layout, and performance.
+- [x] Create dynamic App Router case-study routes (`/projects/blogflow-ai`, `/projects/rentflix`, `/projects/auv-network-security`) with `generateStaticParams`, project-specific metadata/Open Graph, and custom editorial `not-found` states.
+- [x] Centralize typed project case studies and expertise associations in `lib/content.ts`.
+- [x] Reuse distinct SVG artwork as case-study hero visuals with optional `next/image` screenshot support.
+- [x] Build lightweight, keyboard-accessible interactive architecture and workflow diagrams without extra WebGL.
+- [x] Refine expertise section to link verified technologies to project case studies without arbitrary skill percentages.
+- [x] Add cached server-side GitHub repository integration (`lib/github.ts`, `components/github-repos.tsx`) with graceful rate-limit and offline fallbacks.
+- [x] Gate résumé open/download actions on `public/resume.pdf` presence (`lib/resume.ts`).
+- [x] Keep `SiteHeader` and `SiteFooter` working across routes (cross-route `/#section` navigation).
+- [x] Verify Phase 3 regressions (explicit WebGL failure fallback, scroll transitions across all four slots, mobile and reduced-motion fallbacks, and zero Three.js loading on project routes).
+- [x] Validate desktop (`1440×1000`), tablet (`900×1100`), and mobile (`390×844`) layouts, keyboard accessibility, 404 responses, lint, TypeScript, and production build.
 
-## Phase 5 — Verified content and launch readiness
+## Phase 5 — Motion design and interaction polish (complete)
 
-- [ ] Replace institution, résumé, email, and achievement placeholders with confirmed information.
-- [ ] Add verified repository and contribution information where useful.
-- [ ] Complete final SEO, Open Graph artwork, and production review.
+- [x] Establish shared CSS motion tokens and reusable progressive-enhancement primitives (`components/motion-primitives.tsx`) using one shared `IntersectionObserver` without adding Lenis scroll hijacking or GSAP loops.
+- [x] Add descender-safe masked line reveals for hero, section, project, case-study, and contact headings.
+- [x] Add distinct hover-only SVG artwork interactions for BlogFlow AI, RENTFLIX, and AUV Network Security (static on touch and reduced motion).
+- [x] Refine micro-interactions across navigation links, arrows, GitHub rows, expertise links, architecture diagram tabs, and pagination while preserving visible focus rings.
+- [x] Add scroll-triggered section reveals, animated timeline hairline rules, and accessible active-section navigation (`aria-current="true"`).
+- [x] Move persistent header/footer into `app/layout.tsx` and wire React 19.3 `<ViewTransition>` directional route transitions (`nav-forward` / `nav-back`).
+- [x] Refine the 3D sculpture's asymmetric morph damping, per-state scale/tilt framing, material response, and synchronous host resizing while preserving all fallbacks.
+- [x] Align unavailable metadata terminology (`LOCATION UNAVAILABLE`, `RÉSUMÉ UNAVAILABLE`, `Contact details unavailable`) without fabricating missing facts.
+- [x] Validate desktop (`1440×1000`), tablet (`900×1100`), and mobile (`390×844`) layouts, CLS, keyboard access, reduced motion, WebGL failure fallback, 404 responses, lint, TypeScript, and production build.
 
-Do not begin a later phase until requested. Phase 3 is implemented.
+## Phase 6 — Verified content and launch readiness
+
+- [ ] Replace institution, dates, location, résumé, email, experience, and achievement placeholders with confirmed information.
+- [ ] Add verified project screenshots, AUV Network Security source/metrics, and confirmed RENTFLIX implementation details.
+- [ ] Add GitHub repository descriptions and complete final SEO, Open Graph artwork, and production review.
+
+Do not begin Phase 6 until requested. Phase 5 is complete.
