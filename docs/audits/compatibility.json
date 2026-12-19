@@ -1,0 +1,162 @@
+[
+  {
+    "browser": "firefox",
+    "width": 390,
+    "route": "/",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 390,
+    "route": "/projects/blogflow-ai",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 390,
+    "route": "/projects/rentflix",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 390,
+    "route": "/projects/auv-network-security",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 1440,
+    "route": "/",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 1440,
+    "route": "/projects/blogflow-ai",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 1440,
+    "route": "/projects/rentflix",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "width": 1440,
+    "route": "/projects/auv-network-security",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 390,
+    "route": "/",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 390,
+    "route": "/projects/blogflow-ai",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 390,
+    "route": "/projects/rentflix",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 390,
+    "route": "/projects/auv-network-security",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 1440,
+    "route": "/",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 1440,
+    "route": "/projects/blogflow-ai",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 1440,
+    "route": "/projects/rentflix",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "width": 1440,
+    "route": "/projects/auv-network-security",
+    "overflow": 0,
+    "errors": []
+  },
+  {
+    "browser": "edge",
+    "route": "/",
+    "cssZoom": 2,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/",
+    "cssZoom": 4,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/blogflow-ai",
+    "cssZoom": 2,
+    "overflow": 218
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/blogflow-ai",
+    "cssZoom": 4,
+    "overflow": 1877
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/rentflix",
+    "cssZoom": 2,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/rentflix",
+    "cssZoom": 4,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/auv-network-security",
+    "cssZoom": 2,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/auv-network-security",
+    "cssZoom": 4,
+    "overflow": 0
+  }
+]

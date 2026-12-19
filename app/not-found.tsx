@@ -4,7 +4,7 @@ import { RouteMarker } from "@/components/motion-primitives";
 
 export default function NotFound() {
   return (
-    <main className="not-found-page page-gutter">
+    <main id="main-content" tabIndex={-1} className="not-found-page page-gutter">
       <RouteMarker mode="other" />
       <span className="mono not-found-kicker">404 / PAGE NOT FOUND</span>
       <h1>Page not found.</h1>

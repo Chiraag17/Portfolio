@@ -858,3 +858,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--rust-ink); outl
     animation-delay: 0s !important;
   }
 }
+.skip-link { position:fixed; top:1rem; left:1rem; z-index:100; padding:.75rem 1rem; background:var(--paper); color:var(--ink); transform:translateY(-200%); }
+.skip-link:focus { transform:translateY(0); }
+.contact-section .section-label span:first-child { color:#e59a79; }
+.arch-diagram { container-type: inline-size; min-width: 0; }
+@container (max-width: 1080px) {
+  .arch-nodes-flow { display: grid; grid-template-columns: 1fr; gap: .4rem; }
+  .arch-nodes-flow .arch-node-slot { display: grid; gap: .4rem; min-width: 0; }
+  .arch-connector-h { display: none; }
+  .arch-connector-v { display: block; }
+}
+@container (max-width: 600px) {
+  .arch-branches li, .arch-detail-io { grid-template-columns: 1fr; }
+}

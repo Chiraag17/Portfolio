@@ -56,10 +56,17 @@
 - [x] Align unavailable metadata terminology (`LOCATION UNAVAILABLE`, `RÉSUMÉ UNAVAILABLE`, `Contact details unavailable`) without fabricating missing facts.
 - [x] Validate desktop (`1440×1000`), tablet (`900×1100`), and mobile (`390×844`) layouts, CLS, keyboard access, reduced motion, WebGL failure fallback, 404 responses, lint, TypeScript, and production build.
 
-## Phase 6 — Verified content and launch readiness
+## Phase 6 — Testing, accessibility and performance optimization
 
 - [ ] Replace institution, dates, location, résumé, email, experience, and achievement placeholders with confirmed information.
 - [ ] Add verified project screenshots, AUV Network Security source/metrics, and confirmed RENTFLIX implementation details.
 - [ ] Add GitHub repository descriptions and complete final SEO, Open Graph artwork, and production review.
 
-Do not begin Phase 6 until requested. Phase 5 is complete.
+Phase 6 local audit completed. See docs/PHASE6-AUDIT.md for measurements, fixes and outstanding validation limitations. Phase 7 requires a direct request.
+
+- [x] Audit production routes at seven viewport widths and record before/after laboratory samples.
+- [x] Fix confirmed automated accessibility findings and add skip navigation.
+- [x] Verify 3D fallbacks and section transitions, and release contexts on disposal.
+- [x] Add repeatable browser audit and lifecycle scripts.
+- [x] Run dependency audit, lint, TypeScript and production build.
+- [ ] Complete physical-device, browser zoom, screen-reader and Firefox/WebKit checks.

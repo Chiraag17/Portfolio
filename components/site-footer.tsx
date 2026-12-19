@@ -4,7 +4,7 @@ import { siteMeta } from "@/lib/content";
 export function SiteFooter() {
   return (
     <footer className="site-footer page-gutter">
-      <Link className="brand" href="/#top" aria-label={`${siteMeta.name}, back to top`}>
+      <Link className="brand" href="/#top" aria-label={`${siteMeta.monogram}. ${siteMeta.name}, back to top`}>
         {siteMeta.monogram}
         <span>.</span>
       </Link>

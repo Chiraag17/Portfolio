@@ -34,7 +34,7 @@ export default function Home() {
       }}
       default="none"
     >
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <RouteMarker mode="home" />
         <section className="hero page-gutter" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">

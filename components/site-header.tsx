@@ -139,7 +139,7 @@ export function SiteHeader() {
       <Link
         className="brand"
         href="/#top"
-        aria-label={`${siteMeta.name}, home`}
+        aria-label={`${siteMeta.monogram}. ${siteMeta.name}, home`}
         transitionTypes={isProjectRoute ? ["nav-back"] : undefined}
         onClick={() => setMenuOpen(false)}
       >

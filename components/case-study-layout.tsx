@@ -247,7 +247,7 @@ export function CaseStudyLayout({
       }}
       default="none"
     >
-      <main className="case-study">
+      <main id="main-content" tabIndex={-1} className="case-study">
         <RouteMarker mode="project" />
         <section className="case-hero page-gutter" aria-labelledby="case-study-title">
           <div className="case-breadcrumb">
@@ -305,7 +305,7 @@ export function CaseStudyLayout({
 
           <figure
             className={`case-hero-visual ${project.themeClass}`}
-            role="img"
+
             aria-label={project.artworkAlt}
           >
             <div className="case-hero-visual-inner">

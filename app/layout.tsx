@@ -23,6 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${ibmPlexMono.variable}`}>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <noscript><style>{".site-navigation { display:block !important; } .nav-toggle { display:none !important; }"}</style></noscript>
         <SiteHeader />
         {children}
         <SiteFooter />

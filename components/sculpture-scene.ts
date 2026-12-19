@@ -81,6 +81,7 @@ export function mount(host: HTMLElement) {
 
   let state = 0;
   const canvas = renderer.domElement;
+  canvas.setAttribute("aria-hidden", "true");
   host.append(canvas);
 
   function sizeToHost() {
@@ -174,6 +175,7 @@ export function mount(host: HTMLElement) {
       [block, shell, edges, bead, spiral, lines, metal].forEach((resource) => resource.dispose());
       environment.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

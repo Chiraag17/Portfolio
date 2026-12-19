@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "cycle": 0,
+      "created": 1,
+      "lost": 1,
+      "draws": 108,
+      "canvases": 0
+    },
+    {
+      "cycle": 1,
+      "created": 2,
+      "lost": 2,
+      "draws": 197,
+      "canvases": 0
+    },
+    {
+      "cycle": 2,
+      "created": 3,
+      "lost": 3,
+      "draws": 354,
+      "canvases": 0
+    },
+    {
+      "cycle": 3,
+      "created": 4,
+      "lost": 4,
+      "draws": 840,
+      "canvases": 0
+    },
+    {
+      "cycle": 4,
+      "created": 5,
+      "lost": 5,
+      "draws": 957,
+      "canvases": 0
+    }
+  ],
+  "offscreenPaused": true,
+  "simulatedHiddenPaused": true
+}

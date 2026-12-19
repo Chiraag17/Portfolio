@@ -1,0 +1,2740 @@
+{
+  "samples": [
+    {
+      "width": 320,
+      "route": "/",
+      "lcp": 2372,
+      "cls": 0,
+      "blocking": 63,
+      "fcp": 2372,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/projects/blogflow-ai",
+      "lcp": 260,
+      "cls": 0,
+      "blocking": 35,
+      "fcp": 260,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/projects/rentflix",
+      "lcp": 324,
+      "cls": 0,
+      "blocking": 3,
+      "fcp": 324,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/projects/auv-network-security",
+      "lcp": 244,
+      "cls": 0,
+      "blocking": 0,
+      "fcp": 244,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "lcp": 648,
+      "cls": 0,
+      "blocking": 114,
+      "fcp": 648,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/blogflow-ai",
+      "lcp": 244,
+      "cls": 0,
+      "blocking": 54,
+      "fcp": 244,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/rentflix",
+      "lcp": 324,
+      "cls": 0,
+      "blocking": 3,
+      "fcp": 324,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/auv-network-security",
+      "lcp": 252,
+      "cls": 0,
+      "blocking": 90,
+      "fcp": 252,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "lcp": 360,
+      "cls": 0,
+      "blocking": 751,
+      "fcp": 360,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        },
+        {
+          "type": "script",
+          "bytes": 139532,
+          "name": "3_vaglb62hynw.js"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/projects/blogflow-ai",
+      "lcp": 364,
+      "cls": 0,
+      "blocking": 24,
+      "fcp": 364,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/projects/rentflix",
+      "lcp": 272,
+      "cls": 0,
+      "blocking": 68,
+      "fcp": 272,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/projects/auv-network-security",
+      "lcp": 248,
+      "cls": 0,
+      "blocking": 95,
+      "fcp": 248,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "route": "/",
+      "lcp": 376,
+      "cls": 0,
+      "blocking": 664,
+      "fcp": 376,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        },
+        {
+          "type": "script",
+          "bytes": 139532,
+          "name": "3_vaglb62hynw.js"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "route": "/projects/blogflow-ai",
+      "lcp": 296,
+      "cls": 0,
+      "blocking": 105,
+      "fcp": 296,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "route": "/projects/rentflix",
+      "lcp": 272,
+      "cls": 0,
+      "blocking": 85,
+      "fcp": 272,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "route": "/projects/auv-network-security",
+      "lcp": 352,
+      "cls": 0,
+      "blocking": 13,
+      "fcp": 352,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/",
+      "lcp": 572,
+      "cls": 0,
+      "blocking": 653,
+      "fcp": 572,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        },
+        {
+          "type": "script",
+          "bytes": 139532,
+          "name": "3_vaglb62hynw.js"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/projects/blogflow-ai",
+      "lcp": 332,
+      "cls": 0,
+      "blocking": 89,
+      "fcp": 332,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/projects/rentflix",
+      "lcp": 284,
+      "cls": 0,
+      "blocking": 110,
+      "fcp": 284,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "route": "/projects/auv-network-security",
+      "lcp": 304,
+      "cls": 0,
+      "blocking": 83,
+      "fcp": 304,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "lcp": 500,
+      "cls": 0,
+      "blocking": 591,
+      "fcp": 500,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        },
+        {
+          "type": "script",
+          "bytes": 139532,
+          "name": "3_vaglb62hynw.js"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/blogflow-ai",
+      "lcp": 484,
+      "cls": 0,
+      "blocking": 110,
+      "fcp": 484,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/rentflix",
+      "lcp": 496,
+      "cls": 0,
+      "blocking": 148,
+      "fcp": 496,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/auv-network-security",
+      "lcp": 324,
+      "cls": 0,
+      "blocking": 90,
+      "fcp": 324,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/",
+      "lcp": 556,
+      "cls": 0,
+      "blocking": 460,
+      "fcp": 556,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=5CB68i4pnAekjehf"
+        },
+        {
+          "type": "script",
+          "bytes": 139532,
+          "name": "3_vaglb62hynw.js"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/projects/blogflow-ai",
+      "lcp": 660,
+      "cls": 0,
+      "blocking": 141,
+      "fcp": 660,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=pIGxMTqClAaNQYpv"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=I3ugBkTBQUiRPyai"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/projects/rentflix",
+      "lcp": 556,
+      "cls": 0,
+      "blocking": 68,
+      "fcp": 556,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=_zDy_2N4EjNBkv8Z"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=0oT5aM_f_8AIC_mP"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "route": "/projects/auv-network-security",
+      "lcp": 436,
+      "cls": 0,
+      "blocking": 124,
+      "fcp": 436,
+      "overflow": 0,
+      "assets": [
+        {
+          "type": "link",
+          "bytes": 22620,
+          "name": "237858b39a32779d-s.p.2cyn07wtgehh0.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10316,
+          "name": "73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 24736,
+          "name": "82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 10356,
+          "name": "9f5be66613d9c872-s.p.27korwsf9c79u.woff2"
+        },
+        {
+          "type": "link",
+          "bytes": 11957,
+          "name": "0at0ig79ocr4n.css"
+        },
+        {
+          "type": "link",
+          "bytes": 2329,
+          "name": "1oyrxi90x4jw8.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8069,
+          "name": "3x-_0g4zqnc97.js"
+        },
+        {
+          "type": "script",
+          "bytes": 48007,
+          "name": "29im9a_q_u_l3.js"
+        },
+        {
+          "type": "script",
+          "bytes": 72518,
+          "name": "0r1py9-srqer9.js"
+        },
+        {
+          "type": "script",
+          "bytes": 4465,
+          "name": "turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "type": "script",
+          "bytes": 9310,
+          "name": "0hlxooudt7fn1.js"
+        },
+        {
+          "type": "script",
+          "bytes": 8068,
+          "name": "2nf08bqsoeul2.js"
+        },
+        {
+          "type": "other",
+          "bytes": 2841,
+          "name": "favicon.ico?favicon.117ezoe8m31dk.ico"
+        },
+        {
+          "type": "fetch",
+          "bytes": 618,
+          "name": "?_rsc=7mfbWaCVPJ858F6m"
+        },
+        {
+          "type": "fetch",
+          "bytes": 7355,
+          "name": "?_rsc=8UKI5a9_uU-ZrOn8"
+        },
+        {
+          "type": "script",
+          "bytes": 1827,
+          "name": "0ohx6bmoqfxyd.js"
+        }
+      ]
+    },
+    {
+      "route": "/projects/unknown-1797665896256",
+      "status": 200,
+      "noindex": "noindex"
+    },
+    {
+      "route": "/missing-1797665896256",
+      "status": 404,
+      "noindex": "noindex"
+    }
+  ],
+  "violations": [
+    {
+      "width": 390,
+      "route": "/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#contact > .section-label > span:nth-child(1)"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/blogflow-ai",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/rentflix",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/projects/auv-network-security",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "issues": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "#contact > .section-label > span:nth-child(1)"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/blogflow-ai",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/rentflix",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/projects/auv-network-security",
+      "issues": [
+        {
+          "id": "aria-allowed-role",
+          "impact": "minor",
+          "nodes": [
+            [
+              "figure"
+            ]
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": [
+            [
+              "a[aria-label=\"Chiraag Mutupuri, home\"]"
+            ],
+            [
+              "a[aria-label=\"Chiraag Mutupuri, back to top\"]"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "browsers": {
+    "firefox": "not installed",
+    "webkit": "not installed"
+  },
+  "errors": []
+}
