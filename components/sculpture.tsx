@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HeroRibbonFallback } from "@/components/studio-ribbon-fallback";
 
 export function Sculpture() {
   const host = useRef<HTMLDivElement>(null);
@@ -10,8 +11,6 @@ export function Sculpture() {
     if (!el) return;
 
     const media = matchMedia("(min-width:681px) and (prefers-reduced-motion:no-preference)");
-    const slots = [el, ...document.querySelectorAll<HTMLElement>(".section-study")];
-    let target: HTMLElement = el;
     let visible = false;
     let disposed = false;
     let pending = false;
@@ -21,7 +20,7 @@ export function Sculpture() {
     async function sync() {
       if (!media.matches || !visible || document.hidden || disposed) {
         scene?.pause();
-        if (!media.matches) target.removeAttribute("data-ready");
+        if (!media.matches) el?.removeAttribute("data-ready");
         return;
       }
       if (!scene && !pending && !failed) {
@@ -36,27 +35,19 @@ export function Sculpture() {
         }
       }
       if (!disposed && visible && media.matches && !document.hidden) {
-        scene?.play(target, Math.max(0, slots.indexOf(target)));
+        scene?.play();
       }
     }
 
-    const intersections = new Map<Element, number>();
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          intersections.set(entry.target, entry.intersectionRatio);
-        }
-        const next = slots
-          .filter((slot) => (intersections.get(slot) ?? 0) > 0)
-          .sort((a, b) => (intersections.get(b) ?? 0) - (intersections.get(a) ?? 0))[0];
-        visible = Boolean(next);
-        if (next) target = next;
+        visible = entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0);
         void sync();
       },
-      { threshold: [0, 0.15, 0.35, 0.55, 0.75, 1] },
+      { threshold: [0, 0.1, 0.25] },
     );
 
-    slots.forEach((slot) => observer.observe(slot));
+    observer.observe(el);
     media.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
 
@@ -71,8 +62,8 @@ export function Sculpture() {
 
   return (
     <div ref={host} className="sculpture-stage">
-      <div className="sculpture">
-        <span className="sculpture-inner" />
+      <div className="sculpture-fallback" aria-hidden="true">
+        <HeroRibbonFallback />
       </div>
     </div>
   );

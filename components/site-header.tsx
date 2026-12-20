@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { contact, portfolioSections, siteMeta } from "@/lib/content";
+import { portfolioSections, siteMeta } from "@/lib/content";
 import type { RouteMode } from "@/components/motion-primitives";
 
 export function SiteHeader() {
@@ -139,12 +139,12 @@ export function SiteHeader() {
       <Link
         className="brand"
         href="/#top"
-        aria-label={`${siteMeta.monogram}. ${siteMeta.name}, home`}
+        aria-label={`${siteMeta.name}, home`}
         transitionTypes={isProjectRoute ? ["nav-back"] : undefined}
         onClick={() => setMenuOpen(false)}
       >
-        {siteMeta.monogram}
-        <span>.</span>
+        <span>{siteMeta.monogram}</span>
+        <span className="brand-mark" aria-hidden="true" />
       </Link>
       <button
         ref={toggleRef}
@@ -155,7 +155,7 @@ export function SiteHeader() {
         aria-label={menuOpen ? "Close navigation" : "Open navigation"}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>
       <nav
         id="site-navigation"
@@ -181,7 +181,14 @@ export function SiteHeader() {
           })}
         </ul>
       </nav>
-      <span className="header-contact-status">{contact.status}</span>
+      <a
+        className="header-github link-arrow-ne"
+        href={siteMeta.githubProfileUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
     </header>
   );
 }

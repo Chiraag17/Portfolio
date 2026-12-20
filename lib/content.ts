@@ -3,32 +3,28 @@ export type ProjectSlug = "blogflow-ai" | "rentflix" | "auv-network-security";
 export const siteMeta = {
   name: "Chiraag Mutupuri",
   monogram: "CM",
-  title: "Chiraag Mutupuri — Form & Function",
+  title: "Chiraag Mutupuri — Software, AI & Interactive Systems",
   description:
-    "Chiraag Mutupuri is a computer science undergraduate focused on artificial intelligence and machine learning, building thoughtful software with form and function.",
+    "Chiraag Mutupuri is a computer science undergraduate focused on artificial intelligence and machine learning, building intelligent systems, web software, and interactive experiences.",
   githubProfileUrl: "https://github.com/Chiraag17",
   githubUsername: "Chiraag17",
 } as const;
 
 export const portfolioSections = [
-  { label: "About", id: "about" },
   { label: "Work", id: "work" },
   { label: "Expertise", id: "expertise" },
-  { label: "Path", id: "path" },
-  { label: "Recognition", id: "recognition" },
+  { label: "About", id: "about" },
   { label: "Open source", id: "github" },
-  { label: "Contact", id: "contact" },
 ] as const;
 
 export const contact = {
   email: null as string | null,
-  status: "Contact details unavailable",
 };
 
 export const education = {
-  institution: "Institution details unavailable",
+  institution: null as string | null,
   program: "Computer Science · Artificial Intelligence & Machine Learning",
-  duration: "Duration not provided",
+  duration: null as string | null,
   status: "Undergraduate",
 };
 

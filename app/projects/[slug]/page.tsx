@@ -46,7 +46,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       project={project}
       previous={previous}
       next={next}
-      totalProjects={projects.length}
     />
   );
 }

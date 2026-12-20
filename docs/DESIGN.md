@@ -1,56 +1,34 @@
-# FORM & FUNCTION — Design System
+# CHIRAAG / STUDIO — Design System
 
 ## Direction
 
-An editorial portfolio for a computer science undergraduate focused on AI and machine learning. Balance a calm, considered foundation with a small amount of sculptural experimentation. Favor generous whitespace, asymmetric composition, clear navigation, and direct project context. Avoid SaaS cards, decorative skill scores, neon gradients, glass effects, floating tech logos, and animation that competes with the content.
+A contemporary digital art studio and engineering portfolio for Chiraag Mutupuri (`CM`). Combines sculptural 3D design, computational surface art, spatial project showcases, and deliberate light/dark architectural environments—avoiding printed-brochure numbering, giant italic accents, decorative micro-labels, and repeated horizontal rules.
 
-## Foundations
+## Color Palette
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Paper | `#F2F0E8` | Main canvas |
-| Ink | `#242820` | Text and dark contact panel |
-| Sage | `#A6B09C` | Quiet supporting color |
-| Metal | `#B8BDBF` | Sculptural material |
-| Rust | `#C46A48` | Small emphasis and active details |
-| Rule | ink at 19% opacity | Editorial dividers |
+| Graphite | `#171B25` | Header, Hero, AUV dark stage, Open Source, Closing, Footer, Case-study heroes |
+| Porcelain | `#F5F3EC` | Spatial Project Gallery, About, Case-study reading bands |
+| Cobalt | `#2348F5` | Sculptural ribbon surface, primary CTAs, active indicators |
+| Periwinkle | `#DCE2FF` | Capability Explorer band, BlogFlow AI visual stage, Architecture band |
+| Satin Silver | `#C5C9D5` | Metallic ribbon edges, secondary dark-mode ink, contour meshes |
 
-Typography uses Space Grotesk for display, Manrope for body copy, and IBM Plex Mono for labels. The global CSS variables are registered by `next/font` in `app/layout.tsx`. The page uses fluid display sizes, restrained body sizing, and monospaced uppercase metadata.
+Typography uses `Space Grotesk` for crisp upright display headlines, `Manrope` for readable body copy, and `IBM Plex Mono` sparingly for technical metadata (`language`, diagram IO, category labels).
 
-## Layout and spacing
+## Section Rhythm
 
-- Use responsive page gutters (`--gutter`) and a restrained reading width at wide screens.
-- Section labels pair a rust section number with an uppercase descriptor and a fine rule.
-- Project features use a two-column editorial row with a quiet, abstract visual panel and a text column. Stack the columns on narrow screens.
-- Keep border radii minimal. Use natural tonal gradients and soft shadows only for the static metallic study.
-- Use the warm paper canvas consistently; the contact section is the single dark contrast panel.
+1. **Header** — Sticky translucent Graphite bar (`CM` mark, `Work`, `Expertise`, `About`, `Open source`, `GitHub ↗`).
+2. **Hero (`#top`, Graphite)** — `CHIRAAG MUTUPURI`, short introduction, working CTAs, and an integrated procedural folded cobalt ribbon with satin silver metallic edge rail and wireframe mathematical echo mesh.
+3. **Spatial Project Gallery (`#work`, Porcelain)** — Flagship wide **BlogFlow AI** stage (Periwinkle/Porcelain) followed by an asymmetric offset diptych pairing **RENTFLIX** (silver-porcelain architectural volumes) with **AUV Network Security** (deep Graphite acoustic wave mesh).
+4. **Capability Explorer (`#expertise`, Periwinkle)** — Interactive keyboard-accessible `tablist`/`tabpanel` connecting verified technologies directly to project case studies.
+5. **About (`#about`, Porcelain)** — Concise personal prose, verified academic focus/status only, and an optional portrait slot (`public/portrait.*`) falling back to a generative `CM` Graphite contour plate.
+6. **Open Source & Closing (`#github`, `#contact`, Graphite)** — 2-column live GitHub repository cards with graceful offline fallback, followed by a calm closing band framed by a subtle parametric wave mesh.
 
-## Interaction and accessibility
+Incomplete sections (`Path`, `Recognition`) and unavailable metadata labels are hidden until verified source data is supplied.
 
-- Navigation uses in-page anchors and remains keyboard accessible with visible focus.
-- Links use subtle color changes and underlines; motion should remain short and optional.
-- `prefers-reduced-motion` disables smooth scrolling and minimizes transitions.
-- The hero artwork is CSS only in Phase 1, so content and layout do not depend on WebGL.
-- Maintain semantic headings, landmark regions, descriptive labels for icon-only links, and readable contrast.
+## Motion & Fallbacks
 
-## Responsive behavior
-
-- Desktop: split hero, horizontal navigation, asymmetric project features, four-column expertise list.
-- Tablet: compact navigation and narrower split hero; feature rows retain a two-column structure where space allows.
-- Mobile: button-controlled section navigation with visible keyboard focus, stacked hero and project layouts, two-column expertise list, and compact footer.
-
-## Phase 1 decisions
-
-The hero sculpture is a static CSS material study rather than a 3D scene. Project visual panels are original abstract SVG illustrations, not claims about deployed product screenshots. Use the exact color and font system above; no external image assets are required.
-
-## Phase 3 sculpture
-The hero knot shares one transparent Three.js canvas with small studies in Work, Expertise and Path. The form scales between modules, a lattice and a rising spiral. A procedural studio environment supplies reflections. Mobile and reduced-motion visitors see the CSS hero study.
-
-## Phase 5 motion & interaction system
-- Shared CSS motion tokens (`--ease-out-editorial`, `--ease-in-out-editorial`, `--motion-fast/base/slow/reveal`, `--motion-stagger`, `--reveal-distance`) live in `app/globals.css`.
-- Reusable progressive-enhancement primitives (`Reveal`, `MaskHeading`, `MaskLine`, `TimelineRule`, `RouteMarker`) in `components/motion-primitives.tsx` share a single `IntersectionObserver`. Above-the-fold content and non-JS/reduced-motion visitors always remain visible with zero layout shift.
-- Masked line-level heading reveals use descender-safe overflow clips (`padding-bottom: .14em; margin-bottom: -.14em`) rather than character-by-character splits.
-- Existing SVG project artworks respond subtly only on `(hover: hover) and (pointer: fine)` devices: connected panel shift/path draw for BlogFlow AI, elevation parallax/pin settling for RENTFLIX, and sonar arc/ping expansion for AUV Network Security.
-- Native React 19.3 `<ViewTransition>` provides subtle `18px` directional route glides (`nav-forward` / `nav-back`) between the homepage and case studies while keeping the header and footer anchored in `app/layout.tsx`.
-- Active-section navigation tracking uses `IntersectionObserver` on the homepage (`Work` highlighted on `/projects/*`) with `aria-current="true"` and rust-ink underline indicators.
-- The 3D sculpture refines asymmetric outgoing/incoming damping (`11` vs `5.2`), state-specific optical scales and tilt (upright ascending spiral for Growth), slightly crisper metal roughness (`0.25`), and synchronous resize when reparenting the single shared canvas. Native scrolling is preserved (no Lenis scroll hijacking or GSAP loops).
+- Motion relies on shared CSS tokens, one shared `IntersectionObserver` (`components/motion-primitives.tsx`), hover-only fine-pointer SVG interactions, restrained Three.js pointer damping, and native React 19.3 `<ViewTransition>` route glides (`nav-forward` / `nav-back`).
+- Three.js is lazy-loaded only on the homepage for desktop viewports with motion enabled; pixel ratio is capped at `1.5`, and rendering pauses offscreen and in hidden tabs.
+- Mobile (`<= 680px`), `prefers-reduced-motion: reduce`, and WebGL initialization failures fall back cleanly to `HeroRibbonFallback` SVG.
