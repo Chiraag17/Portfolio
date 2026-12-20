@@ -7,7 +7,7 @@ Portfolio copy, case studies, expertise associations, and navigation metadata li
 ## Homepage sections
 
 1. **Navigation** — `CM.` wordmark and cross-route links (`/#about`, `/#work`, `/#expertise`, `/#path`, `/#recognition`, `/#github`, `/#contact`).
-2. **Hero** — FORM & FUNCTION title, introduction, selected work link, conditional résumé links (shown only when `public/resume.pdf` exists; otherwise `RÉSUMÉ UNAVAILABLE`), location placeholder text, and the signature Three.js sculpture with CSS fallback.
+2. **Hero** — Chiraag Mutupuri identity, introduction, selected work link, conditional résumé link, and the original Ink & Interface CM artwork. The former Three.js sculpture is no longer mounted on the homepage.
 3. **About** — Short introduction and education summary. Institution name and education dates remain unavailable.
 4. **Selected work** — BlogFlow AI, RENTFLIX, and AUV Network Security, each linking to its dedicated case-study route under `/projects/[slug]`.
 5. **Expertise** — Four practical categories (`Intelligent systems`, `Product engineering`, `Data & platforms`, `Interface & spatial`) associating verified technologies with case-study links. No arbitrary skill percentages are used.

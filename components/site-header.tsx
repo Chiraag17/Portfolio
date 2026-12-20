@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { portfolioSections, siteMeta } from "@/lib/content";
 import type { RouteMode } from "@/components/motion-primitives";
+import { SignatureMark } from "@/components/ink-artwork";
 
 export function SiteHeader() {
   const [routeMode, setRouteMode] = useState<RouteMode | null>(null);
@@ -143,8 +144,8 @@ export function SiteHeader() {
         transitionTypes={isProjectRoute ? ["nav-back"] : undefined}
         onClick={() => setMenuOpen(false)}
       >
-        <span>{siteMeta.monogram}</span>
-        <span className="brand-mark" aria-hidden="true" />
+        <SignatureMark className="brand-signature" />
+        <span className="brand-wordmark">{siteMeta.name}</span>
       </Link>
       <button
         ref={toggleRef}

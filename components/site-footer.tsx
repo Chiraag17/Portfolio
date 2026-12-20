@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteMeta } from "@/lib/content";
+import { SignatureMark } from "@/components/ink-artwork";
 
 export function SiteFooter() {
   return (
     <footer className="site-footer page-gutter">
       <Link className="brand" href="/#top" aria-label={`${siteMeta.name}, back to top`}>
-        <span>{siteMeta.monogram}</span>
-        <span className="brand-mark" aria-hidden="true" />
+        <SignatureMark className="brand-signature" />
+        <span className="brand-wordmark">{siteMeta.name}</span>
       </Link>
       <a
         className="footer-link link-arrow-ne"

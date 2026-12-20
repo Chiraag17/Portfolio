@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { projects, expertise, education, contact, siteMeta } from "@/lib/content";
 import { getResumeStatus } from "@/lib/resume";
 import { getPortraitStatus } from "@/lib/portrait";
-import { Sculpture } from "@/components/sculpture";
+import { BlogflowInkArtwork, InkHeroArtwork, SignatureMark } from "@/components/ink-artwork";
 import { ProjectArtwork } from "@/components/project-artwork";
 import { CapabilityExplorer } from "@/components/capability-explorer";
 import { GitHubRepos } from "@/components/github-repos";
@@ -35,24 +35,21 @@ export default function Home() {
         <RouteMarker mode="home" />
 
         {/* HERO — Graphite studio canvas + procedural cobalt ribbon */}
-        <section className="hero-studio page-gutter" id="top" aria-labelledby="hero-title">
-          <div className="hero-ambient-glow" aria-hidden="true" />
+        <section className="hero-studio hero-ink page-gutter" id="top" aria-labelledby="hero-title">
 
           <div className="hero-copy-col">
-            <p className="hero-role">Computer Science · AI &amp; Machine Learning</p>
-            <MaskHeading as="h1" id="hero-title" immediate>
-              <MaskLine delayMs={40}>CHIRAAG</MaskLine>
-              <MaskLine delayMs={125}>MUTUPURI</MaskLine>
-            </MaskHeading>
+            <p className="hero-role">Software developer · intelligent systems</p>
+            <h1 id="hero-title">Chiraag <span>Mutupuri</span></h1>
             <p className="hero-lead">
               Building intelligent systems, reliable web software, and computational interfaces.
             </p>
+            <SignatureMark className="hero-signature" />
             <div className="hero-cta-row">
-              <a className="btn-cobalt link-arrow-e" href="#work">
+              <a className="btn-cobalt ink-primary-link link-arrow-e" href="#work">
                 Explore work <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a
-                className="btn-ghost-light link-arrow-ne"
+                className="btn-ghost-light ink-secondary-link link-arrow-ne"
                 href={contact.email ? `mailto:${contact.email}` : siteMeta.githubProfileUrl}
                 target={contact.email ? undefined : "_blank"}
                 rel={contact.email ? undefined : "noreferrer"}
@@ -73,20 +70,19 @@ export default function Home() {
           </div>
 
           <div
-            className="hero-sculpture-col"
+            className="hero-sculpture-col ink-art-col"
             role="img"
-            aria-label="Procedural folded cobalt ribbon sculpture with satin silver edges"
+            aria-label="Expressive black ink monogram with a vermilion accent"
           >
-            <Sculpture />
+            <InkHeroArtwork />
+            <span className="ink-art-caption" aria-hidden="true">Ink study / CM</span>
           </div>
         </section>
 
         {/* SPATIAL PROJECT GALLERY — Porcelain canvas */}
-        <section className="gallery-band page-gutter" id="work" aria-labelledby="work-heading">
+        <section className="gallery-band ink-gallery page-gutter" id="work" aria-labelledby="work-heading">
           <div className="gallery-head">
-            <MaskHeading as="h2" id="work-heading">
-              <MaskLine>Selected work</MaskLine>
-            </MaskHeading>
+            <h2 id="work-heading">Selected work</h2>
             <p className="band-intro">
               Three projects across autonomous AI workflows, rental discovery, and underwater
               communication security.
@@ -94,8 +90,8 @@ export default function Home() {
           </div>
 
           {flagship ? (
-            <Reveal className="showcase-flagship-wrap">
-              <article className="showcase-card showcase-flagship">
+            <div className="showcase-flagship-wrap">
+              <article className="showcase-card showcase-flagship showcase-ink-blogflow">
                 <Link
                   className="showcase-stage stage-blogflow"
                   href={`/projects/${flagship.slug}`}
@@ -103,7 +99,7 @@ export default function Home() {
                   tabIndex={-1}
                   aria-hidden="true"
                 >
-                  <ProjectArtwork slug={flagship.slug} />
+                  <BlogflowInkArtwork />
                 </Link>
                 <div className="showcase-body">
                   <span className="showcase-category">{flagship.category}</span>
@@ -124,7 +120,7 @@ export default function Home() {
                   </ul>
                   <div className="showcase-actions">
                     <Link
-                      className="btn-cobalt-sm link-arrow-e"
+                      className="btn-cobalt-sm ink-primary-link link-arrow-e"
                       href={`/projects/${flagship.slug}`}
                       transitionTypes={["nav-forward"]}
                     >
@@ -143,7 +139,7 @@ export default function Home() {
                   </div>
                 </div>
               </article>
-            </Reveal>
+            </div>
           ) : null}
 
           <div className="showcase-diptych">

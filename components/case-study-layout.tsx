@@ -92,7 +92,6 @@ export function CaseStudyLayout({
 
           <figure
             className={`cs-visual ${project.themeClass}`}
-            role="img"
             aria-label={project.artworkAlt}
           >
             <div className="cs-visual-inner">
