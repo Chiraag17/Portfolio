@@ -40,12 +40,13 @@ for (const [name, engine] of Object.entries({ firefox, webkit })) {
 }
 const browser = await chromium.launch({ channel: "msedge" });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
-for (const route of routes) {
-  await page.goto("http://localhost:3100" + route);
-  for (const zoom of [2, 4]) {
-    await page.evaluate(value => { document.documentElement.style.zoom = String(value); }, zoom);
+for (const width of [360, 720]) {
+  await page.setViewportSize({ width, height: 1000 });
+  for (const route of routes) {
+    await page.goto("http://localhost:3100" + route);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    results.push({ browser: "edge", route, cssZoom: zoom, overflow });
+    assert.equal(overflow, 0);
+    results.push({ browser: "edge", route, width, overflow });
   }
 }
 await page.goto("http://localhost:3100/projects/uncached-" + Date.now());

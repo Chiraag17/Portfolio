@@ -58,15 +58,18 @@
 
 ## Phase 6 — Testing, accessibility and performance optimization
 
-- [ ] Replace institution, dates, location, résumé, email, experience, and achievement placeholders with confirmed information.
-- [ ] Add verified project screenshots, AUV Network Security source/metrics, and confirmed RENTFLIX implementation details.
-- [ ] Add GitHub repository descriptions and complete final SEO, Open Graph artwork, and production review.
-
-Phase 6 local audit completed. See docs/PHASE6-AUDIT.md for measurements, fixes and outstanding validation limitations. Phase 7 requires a direct request.
-
-- [x] Audit production routes at seven viewport widths and record before/after laboratory samples.
-- [x] Fix confirmed automated accessibility findings and add skip navigation.
-- [x] Verify 3D fallbacks and section transitions, and release contexts on disposal.
-- [x] Add repeatable browser audit and lifecycle scripts.
+- [x] Audit four production routes at seven Edge widths and collect desktop/mobile Lighthouse scores and asset sizes.
+- [x] Record before/after local browser timing samples without claiming a standardized score improvement.
+- [x] Fix confirmed automated accessibility findings, add skip navigation and confirm no-JavaScript access.
+- [x] Confirm 3D fallbacks, scroll states, rendering suspension and context disposal across repeated navigation.
+- [x] Return strict cold 404 and `noindex` for unknown project slugs while preserving Cache Components.
+- [x] Test Firefox and WebKit at mobile and desktop widths; check additional narrow viewport reflow.
+- [x] Add repeatable browser, lifecycle, compatibility and progressive-enhancement checks.
 - [x] Run dependency audit, lint, TypeScript and production build.
-- [ ] Complete physical-device, browser zoom, screen-reader and Firefox/WebKit checks.
+- [ ] Investigate the mobile homepage's exceptional Lighthouse blocking task on representative hardware.
+- [ ] Validate native 200%/400% browser zoom, physical touch devices, and real screen-reader use.
+- [ ] Supply verified institution, dates, location, résumé, contact, experience and achievement details.
+- [ ] Supply project screenshots, AUV source/evaluation evidence and confirmed RENTFLIX implementation details.
+- [ ] Complete final production content, GitHub descriptions and Open Graph artwork review.
+
+Phase 6 implementation and available local checks are complete. See [the Phase 6 audit](PHASE6-AUDIT.md) and [performance table](audits/PERFORMANCE.md) for evidence and release concerns. Phase 7 requires a direct request.

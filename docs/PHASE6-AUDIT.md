@@ -1,65 +1,43 @@
 # Phase 6 production audit
 
-## Results and fixes
+The production build was tested locally in Edge, Firefox and WebKit. These are laboratory checks, not real-device performance or WCAG certification. [Lighthouse measurements and asset transfers](audits/PERFORMANCE.md) contain all eight desktop and mobile results. Raw observations are in `audits/baseline.json`, `audits/after.json`, `audits/compatibility.json`, and `audits/gpu-lifecycle.json`.
 
-The production server on port 3100 was audited in installed Microsoft Edge using software WebGL. All four routes passed at 320, 390, 768, 900, 1024, 1440 and 1920 pixels with zero horizontal overflow or uncaught page errors. Axe scanned the four routes at 390 and 1440 pixels.
+## Issues and changes
 
-Confirmed serious accessibility findings were insufficient contrast on the contact section number and accessible brand names that omitted visible CM. text. A minor finding concerned an unsupported role on a figure. All were corrected. The repeated eight axe scans returned zero violations. This is not a full WCAG certification.
+| Priority | Finding | Resolution or status |
+| --- | --- | --- |
+| High | Fresh unknown project slugs returned HTTP 200 while displaying not-found content. | A project-path proxy rejects unknown slugs before streaming. Cold invalid requests now return 404 and `noindex`; known projects remain 200. |
+| High | Mobile homepage Lighthouse Performance scored 62 with 10,838 ms TBT and an unattributed 10-second task. | Cause unresolved. This local simulated result needs investigation on representative hardware before release. |
+| Medium | Axe found insufficient contrast on the contact number, brand accessible names omitting visible text, and an invalid figure role. | Corrected; all eight subsequent axe scans returned zero violations. |
+| Medium | BlogFlow architecture content lacked narrow-container reflow. | Added container-based diagram reflow and stacked branches. Narrow viewport results are in `audits/compatibility.json`. |
+| Medium | WebGL cleanup lacked explicit context release. | Context release added; mobile, reduced-motion, no-JavaScript, and failed-WebGL states retain the CSS fallback. |
 
-A skip link now targets each page's main landmark. Navigation remains visible without JavaScript. Decorative WebGL canvases are explicitly hidden from assistive technology. Scene disposal now explicitly releases its WebGL context.
+A skip link now leads to each main landmark. Navigation remains visible without JavaScript. Decorative WebGL canvases are hidden from assistive technology. Diagram tab keyboard interaction, mobile menu Escape, cross-route section links, unsupported ViewTransition fallback, and browser back/forward passed local checks.
 
-## Local laboratory measurements
+## Performance and loading
 
-These single samples use local unthrottled networking and desktop CPU, with mobile viewport/touch simulation. They do not represent real-user performance or a throttled mobile benchmark. LCP and FCP were identical in these samples. CLS was zero throughout. Long-task excess sums durations beyond 50ms during the observation window and is not Lighthouse TBT.
+Lighthouse 13.9.1 ran sequentially on a local production server. All eight runs scored 100 for Accessibility, Best Practices and SEO, with zero CLS. Performance was 62-78 on simulated mobile and 70-100 on desktop. FCP and LCP ranged from 214-1163 ms. TBT ranged from 0-10,838 ms. The exceptional homepage task drives the worst result; its source remains unknown. Earlier overlapping mobile Lighthouse runs are retained only as diagnostic files.
 
-| Route | Width | LCP/FCP before ? after (ms) | Long-task excess before ? after (ms) |
-| --- | --- | --- | --- |
-| Home | 390 | 648 ? 520 | 114 ? 5 |
-| BlogFlow | 390 | 244 ? 204 | 54 ? 14 |
-| RENTFLIX | 390 | 324 ? 204 | 3 ? 0 |
-| AUV | 390 | 252 ? 364 | 90 ? 76 |
-| Home | 1440 | 500 ? 856 | 591 ? 910 |
-| BlogFlow | 1440 | 484 ? 356 | 110 ? 47 |
-| RENTFLIX | 1440 | 496 ? 292 | 148 ? 10 |
-| AUV | 1440 | 324 ? 280 | 90 ? 7 |
+Before/after browser observer samples at 390 and 1440 px are in the raw JSON. They are single unthrottled local samples. Mobile homepage LCP changed from 648 to 520 ms and desktop homepage from 500 to 856 ms; both had zero CLS. Observer long-task excess is not Lighthouse TBT. No pre-change Lighthouse scores were collected, so standardized before/after scores are unavailable. No measured performance gain is claimed.
 
-The desktop homepage sample became slower. Software WebGL and run variance prevent attributing that difference to the small accessibility changes. No performance improvement is claimed. Raw resource timing entries and transfer sizes by resource name/type are retained in audits/baseline.json and audits/after.json. Response HTML bytes are not included in those resource entries. Lighthouse Performance, Accessibility, SEO, Best Practices scores and standardized TBT are unavailable.
+Mobile homepage transfer was 245,536 bytes, including 147,288 bytes of JavaScript and 68,028 bytes of self-hosted fonts. Project transfers were 257,736-264,139 bytes; the desktop homepage loaded 385,298 bytes, including lazy 3D code. Lighthouse reported zero image transfers because project artwork is inline SVG. There are no verified screenshots to optimize. Case-study routes did not create a WebGL canvas. GitHub data is server fetched with caching, a six-second timeout and sanitized HTTP(S) URLs.
 
-## Rendering and loading
+## 3D lifecycle
 
-Three.js is dynamically imported when a visible desktop/tablet slot is eligible. Case-study routes rendered no canvas. The single canvas moved through all four states in both directions. Mobile, reduced motion, forced WebGL initialization failure and disabled JavaScript retained the CSS hero fallback. The renderer caps DPR at 1.5 and suspends its loop offscreen or in a hidden document. Geometries, materials and environment textures have explicit cleanup. Context release was added.
+The single canvas moved through all four sculpture states in both scroll directions. Five SPA navigation cycles observed one WebGL context created and lost per cycle, with no canvas left on case-study routes. Instrumented draw calls stopped offscreen and when the document was simulated as hidden. The renderer retains its DPR cap of 1.5 and releases resources on disposal. Mobile, reduced motion, WebGL failure and disabled JavaScript showed the CSS fallback. Software WebGL and simulated visibility cannot establish physical GPU utilization, device frame pacing, memory trends or thermals.
 
-Software rendering cannot establish hardware GPU/CPU utilization or physical-device frame rates. GPU memory, draw-call profiling, prolonged route-cycle memory trends and background-tab timing were not instrumented. These remain follow-up validation work.
+## Browser and routing coverage
 
-Fonts use next/font and are self-hosted in the production output. Current project artwork is inline SVG. No verified screenshots or résumé exist. GitHub is fetched on the server with a six-second timeout, hour caching for success, short failure caching, and HTTP(S) URL sanitization. No credentials are used by that integration.
+Edge passed four routes at 320, 390, 768, 900, 1024, 1440 and 1920 px without horizontal overflow or page exceptions. Additional 360 and 720 px reflow checks are in `audits/compatibility.json`. Firefox and WebKit passed four routes at 390 and 1440 px in reduced-motion mode, including diagram tab keyboard interaction. CSS `zoom` on the root element produced misleading overflow because it scales coordinates without changing the layout viewport, so it was not accepted as a native browser zoom test. Native 200%/400% browser zoom, real screen-reader interaction and physical touch devices remain untested. Automated zero-violation results do not establish full WCAG 2.2 AA compliance.
 
-## Routing
+Known project routes and the homepage returned 200. Fresh invalid project URLs returned 404 with `noindex`; the global not-found route returned 404. The proxy is scoped to `/projects/:path*`. Installed Next.js guidance says `dynamicParams` is incompatible with Cache Components, so route-level `notFound()` cannot guarantee cold response status before streaming.
 
-All valid routes returned 200. A fresh invalid project slug returned 200 with noindex. A global missing route returned 404 with noindex. Installed Next.js documentation explicitly excludes dynamicParams with Cache Components. The application retains notFound() and existing caching. A strict cold 404 remains an outstanding routing limitation. Cross-route section anchors and browser back/forward navigation passed.
+## Security, privacy and content
 
-## Accessibility and compatibility limitations
+`npm audit --omit=dev` found zero published vulnerabilities. A bounded tracked-file scan found no environment files or matching private-key, GitHub-token or AWS-key patterns. `.gitignore` excludes `.env*` and PEM files. This is not a complete secret-history audit. No external repository was accessed. The previously reported RENTFLIX `.env` concern remains a separate external issue.
 
-Keyboard architecture tabs and mobile Escape handling passed. Main content is available without JavaScript. Desktop screenshot review confirmed the Work artwork and sculpture placement. Full-page screenshots taken without scrolling omit unrevealed content, so they are unsuitable as complete visual evidence.
-
-Firefox and WebKit were not installed and were not tested. Native browser 200%/400% zoom, physical touch devices, screen-reader interaction, unsupported ViewTransition browsers and full keyboard traversal remain unverified. Narrow viewport reflow passed, but does not substitute for browser zoom testing.
-
-## Security and content
-
-npm audit --omit=dev reported zero published vulnerabilities. A bounded tracked-file scan found zero environment files and zero matching private-key/GitHub-token/AWS-key patterns. This does not exclude every possible secret format or historical exposure. .gitignore excludes environment files and PEM files.
-
-The previously reported RENTFLIX .env concern remains a separate external issue. No external repository was accessed or modified during this audit.
-
-Deployment content remains incomplete. Institution, degree dates, CGPA, location, professional experience, achievements, certifications, verified email/social contact, résumé and screenshots must be supplied. RENTFLIX source/schema/live URL and AUV source/datasets/evaluation evidence remain unavailable. Existing supplied names and public project links were preserved. User approval of any future résumé and personal information is required before adding them.
+The portfolio still needs confirmed institution and degree dates, CGPA, location, experience, achievements, certifications, verified email and social contact, a public resume and project screenshots. RENTFLIX source/schema/live URL and AUV source/datasets/evaluation evidence are unavailable. The site marks unavailable contact and resume details without inventing them. These missing facts and the unresolved mobile homepage blocking task are the main public release concerns.
 
 ## Repeatable checks
 
-Start a fresh production server with npm run build and npm run start -- --port 3100.
-
-- npm run lint
-- npx tsc --noEmit
-- node scripts/audit.mjs audit-results.json
-- node scripts/lifecycle-check.mjs
-
-The scripts use the installed Playwright, axe-core and Edge packages. They record local timing, viewport checks, automated accessibility findings and fallback/navigation results. No prior regression suite was present. Lint, TypeScript and the production build passed after the application fixes.
-
-Phase 6 implementation and the available local checks are complete. The unverified items above remain explicit release-review limitations.
+Run `npm run build` and `npm run start -- --port 3100`, then `node scripts/audit.mjs docs/audits/after.json`, `node scripts/lifecycle-check.mjs`, `node scripts/gpu-lifecycle.mjs`, `node scripts/compatibility-check.mjs` and `node scripts/progressive-check.mjs`. Run `npm run lint`, `npx tsc --noEmit` and `npm audit --omit=dev` separately. The browser scripts use locally installed Playwright, axe-core and browser binaries. Final lint, TypeScript and production build passed.

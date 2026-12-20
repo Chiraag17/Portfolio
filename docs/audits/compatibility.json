@@ -114,49 +114,49 @@
   {
     "browser": "edge",
     "route": "/",
-    "cssZoom": 2,
+    "width": 360,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/blogflow-ai",
+    "width": 360,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/rentflix",
+    "width": 360,
+    "overflow": 0
+  },
+  {
+    "browser": "edge",
+    "route": "/projects/auv-network-security",
+    "width": 360,
     "overflow": 0
   },
   {
     "browser": "edge",
     "route": "/",
-    "cssZoom": 4,
+    "width": 720,
     "overflow": 0
   },
   {
     "browser": "edge",
     "route": "/projects/blogflow-ai",
-    "cssZoom": 2,
-    "overflow": 218
-  },
-  {
-    "browser": "edge",
-    "route": "/projects/blogflow-ai",
-    "cssZoom": 4,
-    "overflow": 1877
-  },
-  {
-    "browser": "edge",
-    "route": "/projects/rentflix",
-    "cssZoom": 2,
+    "width": 720,
     "overflow": 0
   },
   {
     "browser": "edge",
     "route": "/projects/rentflix",
-    "cssZoom": 4,
+    "width": 720,
     "overflow": 0
   },
   {
     "browser": "edge",
     "route": "/projects/auv-network-security",
-    "cssZoom": 2,
-    "overflow": 0
-  },
-  {
-    "browser": "edge",
-    "route": "/projects/auv-network-security",
-    "cssZoom": 4,
+    "width": 720,
     "overflow": 0
   }
 ]
