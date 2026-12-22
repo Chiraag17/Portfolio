@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
 import { projects, expertise, education, contact, siteMeta } from "@/lib/content";
 import { getResumeStatus } from "@/lib/resume";
 import { getPortraitStatus } from "@/lib/portrait";
-import { BlogflowInkArtwork, InkHeroArtwork, SignatureMark } from "@/components/ink-artwork";
+import { BlogflowInkArtwork, InkHeroArtwork } from "@/components/ink-artwork";
 import { ProjectArtwork } from "@/components/project-artwork";
 import { CapabilityExplorer } from "@/components/capability-explorer";
 import { GitHubRepos } from "@/components/github-repos";
@@ -34,7 +34,7 @@ export default function Home() {
       <main className="studio-main">
         <RouteMarker mode="home" />
 
-        {/* HERO — Graphite studio canvas + procedural cobalt ribbon */}
+        {/* Hero: original ink gesture with cobalt linework. */}
         <section className="hero-studio hero-ink page-gutter" id="top" aria-labelledby="hero-title">
 
           <div className="hero-copy-col">
@@ -43,7 +43,6 @@ export default function Home() {
             <p className="hero-lead">
               Building intelligent systems, reliable web software, and computational interfaces.
             </p>
-            <SignatureMark className="hero-signature" />
             <div className="hero-cta-row">
               <a className="btn-cobalt ink-primary-link link-arrow-e" href="#work">
                 Explore work <ArrowRight size={16} aria-hidden="true" />
@@ -72,7 +71,7 @@ export default function Home() {
           <div
             className="hero-sculpture-col ink-art-col"
             role="img"
-            aria-label="Expressive black ink monogram with a vermilion accent"
+            aria-label="Expressive graphite ink monogram resolving into fine cobalt lines"
           >
             <InkHeroArtwork />
             <span className="ink-art-caption" aria-hidden="true">Ink study / CM</span>
@@ -96,10 +95,19 @@ export default function Home() {
                   className="showcase-stage stage-blogflow"
                   href={`/projects/${flagship.slug}`}
                   transitionTypes={["nav-forward"]}
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  tabIndex={flagship.screenshots?.[0] ? undefined : -1}
+                  aria-hidden={flagship.screenshots?.[0] ? undefined : "true"}
                 >
-                  <BlogflowInkArtwork />
+                  {flagship.screenshots?.[0] ? (
+                    <Image
+                      className="showcase-real-shot"
+                      src={flagship.screenshots[0].src}
+                      alt={flagship.screenshots[0].alt}
+                      width={flagship.screenshots[0].width}
+                      height={flagship.screenshots[0].height}
+                      sizes="(max-width: 960px) 100vw, 55vw"
+                    />
+                  ) : <BlogflowInkArtwork />}
                 </Link>
                 <div className="showcase-body">
                   <span className="showcase-category">{flagship.category}</span>

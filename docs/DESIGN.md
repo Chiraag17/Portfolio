@@ -1,8 +1,8 @@
 # Ink & Interface — Art Direction Study
 
-The first redesign pass covers the homepage hero, shared navigation mark, and BlogFlow AI showcase only. The remaining gallery cards, content bands, and case-study routes retain their prior styling until reviewed in a later pass. The new direction uses warm ivory (`#F4F0E6`), black ink (`#171713`), and restrained vermilion (`#B44831`). Chiraag Mutupuri is the primary identity. An original SVG ink composition and custom CM signature use a short CSS drawing entrance, with a subtle hover response and a static reduced-motion state. BlogFlow uses abstract layered editorial sheets; these are artwork, not product screenshots.
+The current refinement covers the homepage hero and BlogFlow AI showcase. The remaining gallery cards, capability explorer, About, open source, and case-study routes await a separate review. The hero now uses porcelain (`#F5F3EC`), graphite (`#171B25`), and fine cobalt (`#2348F5`) linework. Chiraag Mutupuri is the primary identity. One original tapered ink gesture appears in the hero and footer. The hero's short CSS entrance and the gallery's subtle perspective response honor reduced motion. BlogFlow uses an abstract branching workflow illustration until a verified application screenshot is supplied through `lib/content.ts`.
 
-The earlier production Lighthouse trace attributed an exact 10-second main-thread task to “Unattributable.” It did not identify an application script. This pass adds no canvas, image download, or animation dependency; the homepage no longer mounts the former 3D ribbon. The trace needs a repeat production performance audit before declaring the blocking task resolved.
+The earlier production Lighthouse trace attributed an exact 10-second main-thread task to “Unattributable.” It did not identify an application script. This pass adds no canvas or animation dependency; the homepage still does not mount the former 3D ribbon. The trace needs a repeat production performance audit before declaring the blocking task resolved.
 
 ## Previous system retained outside this pass
 

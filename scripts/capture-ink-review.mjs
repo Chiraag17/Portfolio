@@ -1,7 +1,8 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-fs.mkdirSync("docs/audits/ink-review", { recursive: true });
+const outputDir = "docs/audits/ink-refinement";
+fs.mkdirSync(outputDir, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" });
 for (const [name, width, height] of [["desktop", 1440, 1000], ["mobile", 390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
@@ -15,10 +16,10 @@ for (const [name, width, height] of [["desktop", 1440, 1000], ["mobile", 390, 84
   });
   await page.goto("http://localhost:3100/");
   await page.waitForTimeout(1800);
-  await page.screenshot({ path: `docs/audits/ink-review/${name}-viewport.png` });
-  await page.locator(".hero-ink").screenshot({ path: `docs/audits/ink-review/${name}-hero.png` });
+  await page.screenshot({ path: `${outputDir}/${name}-viewport.png` });
+  await page.locator(".hero-ink").screenshot({ path: `${outputDir}/${name}-hero.png` });
   await page.locator(".showcase-ink-blogflow").scrollIntoViewIfNeeded();
-  await page.locator(".showcase-ink-blogflow").screenshot({ path: `docs/audits/ink-review/${name}-blogflow.png` });
+  await page.locator(".showcase-ink-blogflow").screenshot({ path: `${outputDir}/${name}-blogflow.png` });
   console.log(name, {
     overflow: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
     canvas: await page.locator("canvas").count(),

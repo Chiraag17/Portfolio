@@ -1,27 +1,34 @@
-export function SignatureMark({ className = "" }: { className?: string }) {
+function InkGesture({ texture = false }: { texture?: boolean }) {
   return (
-    <svg className={className} viewBox="0 0 112 74" fill="none" aria-hidden="true">
-      <path d="M52 15C40 3 18 9 12 27C4 49 20 67 42 62C48 61 53 58 57 54" stroke="currentColor" strokeWidth="8" strokeLinecap="round" />
-      <path d="M52 61C57 40 62 21 67 15C68 29 71 45 77 49C85 39 94 21 102 12C98 33 96 50 103 61" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M15 69C39 65 71 68 103 70" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    </svg>
+    <g className="ink-gesture">
+      <path d="M598 98C458 39 273 67 177 172C75 285 102 456 225 521C351 588 538 543 652 410C534 494 387 520 274 472C158 423 152 299 231 206C311 112 444 86 598 98Z" fill="currentColor" />
+      <path d="M279 566C307 391 373 226 455 104C420 247 380 388 347 515C410 397 483 272 563 184C533 306 526 420 553 490C572 534 611 519 652 463" stroke="currentColor" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M455 104C422 174 390 248 367 324M563 184C544 243 533 298 529 342" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <path d="M157 548C272 527 428 533 624 569" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      {texture ? (
+        <g className="ink-grain" stroke="#f5f3ec" strokeLinecap="round">
+          <path d="M175 308l16-35M184 332l11-25M201 400l15 22M249 477l22 10M323 506l17 3M480 98l21 2M540 102l16 2" strokeWidth="2" />
+          <path d="M282 535l9-36M302 557l8-42M527 480l7 23M549 511l9 10" strokeWidth="1.5" />
+        </g>
+      ) : null}
+    </g>
   );
+}
+
+export function SignatureMark({ className = "" }: { className?: string }) {
+  return <svg className={className} viewBox="80 40 610 560" fill="none" aria-hidden="true"><InkGesture /></svg>;
 }
 
 export function InkHeroArtwork() {
   return (
     <svg className="ink-hero-artwork" viewBox="0 0 780 680" fill="none" aria-hidden="true">
-      <path className="ink-stroke ink-stroke-one" d="M610 93C483 37 333 80 245 185C143 306 174 479 317 546C432 600 602 550 680 425" stroke="#171713" strokeWidth="51" strokeLinecap="round" />
-      <path className="ink-stroke ink-stroke-two" d="M510 69C442 170 348 310 297 455C275 516 268 568 283 628" stroke="#171713" strokeWidth="36" strokeLinecap="round" />
-      <path className="ink-stroke ink-stroke-three" d="M353 443C421 326 520 245 615 163C581 266 559 374 574 495" stroke="#171713" strokeWidth="29" strokeLinecap="round" strokeLinejoin="round" />
-      <path className="ink-stroke ink-stroke-four" d="M154 568C301 542 487 548 665 582" stroke="#171713" strokeWidth="8" strokeLinecap="round" />
-      <path d="M144 594C282 565 499 566 678 600M262 164C354 91 489 60 590 79M599 487C626 454 641 417 645 380" stroke="#171713" strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
-      <path d="M687 129C675 167 665 208 667 249" stroke="#b44831" strokeWidth="8" strokeLinecap="round" />
-      <circle cx="689" cy="114" r="5" fill="#b44831" />
-      <circle cx="207" cy="512" r="2.5" fill="#171713" />
-      <circle cx="225" cy="526" r="1.5" fill="#171713" />
-      <circle cx="703" cy="613" r="2" fill="#171713" />
-      <path d="M695 103L707 94M691 83L695 69M713 117L729 115" stroke="#b44831" strokeWidth="2" strokeLinecap="round" />
+      <InkGesture texture />
+      <path className="ink-cobalt-line ink-cobalt-line-one" d="M553 512C616 500 664 479 719 444" stroke="#2348f5" strokeWidth="2.5" strokeLinecap="round" />
+      <path className="ink-cobalt-line ink-cobalt-line-two" d="M586 526C658 516 696 509 756 490" stroke="#2348f5" strokeWidth="1.3" strokeLinecap="round" />
+      <path className="ink-cobalt-line ink-cobalt-line-three" d="M608 541C668 548 708 558 760 563" stroke="#2348f5" strokeOpacity=".55" strokeWidth=".8" strokeLinecap="round" />
+      <circle cx="724" cy="442" r="3" fill="#2348f5" />
+      <circle cx="758" cy="490" r="1.8" fill="#2348f5" />
+      <path d="M185 570l24 4M198 582l12 3M668 101l9 4" stroke="#171b25" strokeOpacity=".35" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -29,21 +36,22 @@ export function InkHeroArtwork() {
 export function BlogflowInkArtwork() {
   return (
     <svg className="blogflow-ink-artwork" viewBox="0 0 780 560" fill="none" aria-hidden="true">
-      <path d="M46 458C158 377 183 197 316 205C407 211 389 382 510 378C610 375 632 216 730 136" stroke="#b44831" strokeWidth="4" strokeLinecap="round" />
-      <path d="M70 480C184 411 230 273 305 278C388 284 412 436 526 435C628 434 659 292 745 230" stroke="#171713" strokeOpacity=".22" strokeWidth="2" strokeLinecap="round" />
-      <g transform="translate(138 88) rotate(-10 114 149)">
-        <path d="M0 0H231V302H0Z" fill="#e3dccc" stroke="#171713" strokeWidth="2" />
-        <path d="M26 41H202M26 62H176M26 142H198M26 163H160M26 226H197" stroke="#171713" strokeOpacity=".4" strokeWidth="3" strokeLinecap="round" />
-        <path d="M26 98C61 78 99 115 131 93C157 75 177 83 199 94" stroke="#b44831" strokeWidth="4" strokeLinecap="round" />
-      </g>
-      <g transform="translate(367 130) rotate(8 111 146)">
-        <path d="M0 0H223V296H0Z" fill="#f8f4e9" stroke="#171713" strokeWidth="3" />
-        <path d="M28 35H187M28 58H134M28 112H187M28 137H169M28 161H185M28 222H185M28 247H128" stroke="#171713" strokeOpacity=".56" strokeWidth="3" strokeLinecap="round" />
-        <path d="M30 91H104" stroke="#b44831" strokeWidth="7" strokeLinecap="round" />
-      </g>
-      <circle cx="318" cy="205" r="7" fill="#171713" />
-      <circle cx="510" cy="378" r="8" fill="#b44831" />
-      <path d="M92 119C98 111 106 106 116 104M640 463C653 460 662 455 670 444" stroke="#171713" strokeWidth="3" strokeLinecap="round" />
+      <path d="M37 430C179 410 227 315 300 316C401 317 452 218 548 192C632 170 672 129 752 105" stroke="#2348f5" strokeWidth="3" strokeLinecap="round" />
+      <path d="M49 456C176 430 236 369 310 363C432 352 476 258 557 249C651 237 694 178 747 161" stroke="#2348f5" strokeOpacity=".43" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M70 484C180 453 227 416 323 417C454 419 485 306 580 303C658 301 703 262 748 229" stroke="#171b25" strokeOpacity=".26" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M162 88L347 62L397 353L208 379Z" fill="#f5f3ec" fillOpacity=".72" stroke="#171b25" strokeOpacity=".38" strokeWidth="1.6" />
+      <path d="M267 143L488 109L521 394L304 430Z" fill="#dce2ff" fillOpacity=".72" stroke="#2348f5" strokeOpacity=".6" strokeWidth="1.8" />
+      <path d="M388 62L597 113L543 400L340 350Z" fill="#e8e9e7" fillOpacity=".8" stroke="#171b25" strokeOpacity=".55" strokeWidth="1.8" />
+      <path d="M183 112L327 93M190 132L299 117M285 172L466 145M291 190L438 170M395 91L561 130M391 112L526 142" stroke="#171b25" strokeOpacity=".37" strokeWidth="2" strokeLinecap="round" />
+      <path d="M117 333C200 303 225 249 287 266C348 281 372 343 436 320C505 295 544 204 650 182" stroke="#171b25" strokeWidth="7" strokeLinecap="round" />
+      <path d="M117 333C200 303 225 249 287 266C348 281 372 343 436 320C505 295 544 204 650 182" stroke="#f5f3ec" strokeOpacity=".62" strokeWidth="1" strokeDasharray="4 10" strokeLinecap="round" />
+      {[117, 219, 287, 365, 436, 539, 650].map((x, index) => (
+        <circle key={x} cx={x} cy={[333, 280, 266, 320, 320, 228, 182][index]} r={index === 4 ? 8 : 5} fill={index === 4 ? "#2348f5" : "#171b25"} stroke="#f5f3ec" strokeWidth="2" />
+      ))}
+      <path d="M436 320C466 396 528 445 619 452M435 320C408 396 370 451 289 475" stroke="#2348f5" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="619" cy="452" r="3" fill="#2348f5" />
+      <circle cx="289" cy="475" r="3" fill="#2348f5" />
+      <path d="M76 105h53M76 115h32M626 412h63M652 422h37" stroke="#171b25" strokeOpacity=".35" strokeWidth="1" />
     </svg>
   );
 }
