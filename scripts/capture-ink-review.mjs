@@ -1,10 +1,10 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 
-const outputDir = "docs/audits/ink-refinement";
+const outputDir = process.argv[2] ?? "docs/audits/ink-refinement";
 fs.mkdirSync(outputDir, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" });
-for (const [name, width, height] of [["desktop", 1440, 1000], ["mobile", 390, 844]]) {
+for (const [name, width, height] of [["desktop", 1440, 1000], ["tablet", 900, 1100], ["mobile", 390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

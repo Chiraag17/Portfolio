@@ -6,6 +6,7 @@ import { projects, expertise, education, contact, siteMeta } from "@/lib/content
 import { getResumeStatus } from "@/lib/resume";
 import { getPortraitStatus } from "@/lib/portrait";
 import { BlogflowInkArtwork, InkHeroArtwork } from "@/components/ink-artwork";
+import { InkInteraction } from "@/components/ink-interaction";
 import { ProjectArtwork } from "@/components/project-artwork";
 import { CapabilityExplorer } from "@/components/capability-explorer";
 import { GitHubRepos } from "@/components/github-repos";
@@ -38,10 +39,10 @@ export default function Home() {
         <section className="hero-studio hero-ink page-gutter" id="top" aria-labelledby="hero-title">
 
           <div className="hero-copy-col">
-            <p className="hero-role">Software developer · intelligent systems</p>
+            <p className="hero-role">Software developer</p>
             <h1 id="hero-title">Chiraag <span>Mutupuri</span></h1>
             <p className="hero-lead">
-              Building intelligent systems, reliable web software, and computational interfaces.
+              I build intelligent systems and thoughtful web interfaces.
             </p>
             <div className="hero-cta-row">
               <a className="btn-cobalt ink-primary-link link-arrow-e" href="#work">
@@ -73,8 +74,7 @@ export default function Home() {
             role="img"
             aria-label="Expressive graphite ink monogram resolving into fine cobalt lines"
           >
-            <InkHeroArtwork />
-            <span className="ink-art-caption" aria-hidden="true">Ink study / CM</span>
+            <InkInteraction><InkHeroArtwork /></InkInteraction>
           </div>
         </section>
 
