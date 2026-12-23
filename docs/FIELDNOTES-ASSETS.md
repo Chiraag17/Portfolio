@@ -1,5 +1,11 @@
 # FIELDNOTES — asset inventory and requests
 
+## Phase 2 asset status
+
+The implemented hero and project compositions use original CSS illustrations with visible explanatory captions. No portfolio audit capture is presented as a real application screenshot. The BlogFlow Lab shows illustrative sample states from the documented workflow; it does not run the application. About uses a balanced text layout while the portrait gate has no file. Email, résumé, and other conditional actions appear only when verified destinations or files exist. The project screenshot model remains available for genuine future captures.
+
+The original `ProjectArtwork`, ink, and sculpture components were removed after production import checks because the FIELDNOTES compositions replace them. The keyboard-accessible architecture diagram remains. Priority assets remain real BlogFlow and RENTFLIX captures, a genuine portrait or workspace photograph, source-backed AUV evidence, and author-approved Field Notes. The inventory below documents what was available at the start of Phase 2.
+
 Inspected `public/`, the optional asset gates in `lib/portrait.ts` and `lib/resume.ts`, the `screenshots` model in `lib/content.ts`, and existing project illustrations. The only files in `public/` are the default Next/Vercel SVGs. The repository has generated project art and architecture diagrams in components, plus older audit captures of this portfolio. Those captures are not screenshots of BlogFlow AI or RENTFLIX.
 
 | Asset | Current availability | Intended use and evidence rule |

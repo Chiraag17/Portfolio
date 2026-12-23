@@ -3,296 +3,32 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ProjectCaseStudy } from "@/lib/content";
-import { ProjectArtwork } from "@/components/project-artwork";
+import { ProjectVisual } from "@/components/fieldnotes-visuals";
 import { ArchitectureDiagramView } from "@/components/architecture-diagram";
-import { MaskHeading, MaskLine, Reveal, RouteMarker } from "@/components/motion-primitives";
+import { RouteMarker } from "@/components/motion-primitives";
 
-type CaseStudyLayoutProps = {
-  project: ProjectCaseStudy;
-  previous: ProjectCaseStudy | null;
-  next: ProjectCaseStudy | null;
-};
+type Props = { project: ProjectCaseStudy; previous: ProjectCaseStudy | null; next: ProjectCaseStudy | null };
 
-export function CaseStudyLayout({
-  project,
-  previous,
-  next,
-}: CaseStudyLayoutProps) {
-  return (
-    <ViewTransition
-      enter={{
-        "nav-forward": "nav-forward",
-        "nav-back": "nav-back",
-        default: "none",
-      }}
-      exit={{
-        "nav-forward": "nav-forward",
-        "nav-back": "nav-back",
-        default: "none",
-      }}
-      default="none"
-    >
-      <main className="case-study-studio">
-        <RouteMarker mode="project" />
+export function CaseStudyLayout({ project, previous, next }: Props) {
+  return <ViewTransition enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} default="none">
+    <main id="main-content" className={`fn-case fn-case-${project.slug}`}>
+      <RouteMarker mode="project" />
+      <header className="fn-case-hero fn-section"><div className="fn-case-top"><Link className="fn-underline-link" href="/#work" transitionTypes={["nav-back"]}><ArrowLeft size={16} aria-hidden="true" /> Selected work</Link><span className="fn-kicker">{project.category}</span></div><div className="fn-case-hero-grid"><div><span className="fn-kicker">PROJECT RECORD / {project.number}</span><h1>{project.name}</h1><p className="fn-case-summary">{project.summary}</p><div className="fn-case-actions">{project.links?.demo && <a className="fn-underline-link" href={project.links.demo.href} target="_blank" rel="noreferrer">{project.links.demo.label} <ArrowUpRight size={16} aria-hidden="true" /></a>}{project.links?.repo && <a className="fn-underline-link" href={project.links.repo.href} target="_blank" rel="noreferrer">{project.links.repo.label} <ArrowUpRight size={16} aria-hidden="true" /></a>}</div></div><dl className="fn-case-metadata">{project.metadata.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl></div><div className="fn-case-hero-visual"><ProjectVisual project={project} /></div></header>
 
-        {/* Case study dark hero */}
-        <section className="cs-hero page-gutter" aria-labelledby="case-study-title">
-          <div className="cs-topbar">
-            <Link
-              className="cs-back link-arrow-w"
-              href="/#work"
-              transitionTypes={["nav-back"]}
-            >
-              <ArrowLeft size={15} aria-hidden="true" /> Selected work
-            </Link>
-            <span className="cs-meta-tag mono">{project.category}</span>
-          </div>
+      <section id="overview" className="fn-case-overview fn-section" aria-labelledby="fn-case-overview-title"><div className="fn-case-section-heading"><span className="fn-kicker">01 / THE QUESTION</span><h2 id="fn-case-overview-title">Overview</h2></div><div className="fn-case-overview-content">{project.contextNote && <p className="fn-context-note">{project.contextNote}</p>}<div className="fn-case-overview-prose">{project.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div><div className="fn-case-problem"><div><span className="fn-kicker">THE PROBLEM</span><p>{project.problem}</p></div><div><span className="fn-kicker">THE APPROACH</span><p>{project.solution}</p></div></div></div></section>
 
-          <div className="cs-hero-grid">
-            <div className="cs-hero-copy">
-              <MaskHeading as="h1" id="case-study-title" immediate>
-                <MaskLine delayMs={30}>{project.name}</MaskLine>
-              </MaskHeading>
-              <p className="cs-summary">{project.summary}</p>
-              {project.links?.demo || project.links?.repo ? (
-                <div className="cs-hero-actions">
-                  {project.links.demo ? (
-                    <a
-                      className="btn-cobalt link-arrow-ne"
-                      href={project.links.demo.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {project.links.demo.label} <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ) : null}
-                  {project.links.repo ? (
-                    <a
-                      className="btn-ghost-light link-arrow-ne"
-                      href={project.links.repo.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {project.links.repo.label} <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
+      <section id="architecture" className="fn-case-architecture fn-section" aria-labelledby="fn-case-architecture-title"><div className="fn-case-section-heading"><span className="fn-kicker">02 / THE SYSTEM</span><h2 id="fn-case-architecture-title">Architecture &amp; workflow</h2></div><ArchitectureDiagramView diagram={project.diagram} /></section>
 
-            <dl className="cs-metadata">
-              {project.metadata.map((item) => (
-                <div key={item.label}>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <figure
-            className={`cs-visual ${project.themeClass}`}
-            aria-label={project.artworkAlt}
-          >
-            <div className="cs-visual-inner">
-              <ProjectArtwork slug={project.slug} />
-            </div>
-            <figcaption className="cs-visual-caption mono">
-              <span>Abstract study</span>
-              <span>{project.category}</span>
-            </figcaption>
-          </figure>
-        </section>
-
-        {/* Overview on Porcelain */}
-        <section className="cs-band cs-band-porcelain page-gutter" id="overview">
-          {project.contextNote ? (
-            <p className="cs-context-note">{project.contextNote}</p>
-          ) : null}
-          <div className="cs-overview-grid">
-            <div className="cs-prose">
-              <h2>Overview</h2>
-              {project.overview.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="cs-ps-cards">
-              <div className="cs-ps-card">
-                <span className="cs-ps-label">Problem</span>
-                <p>{project.problem}</p>
-              </div>
-              <div className="cs-ps-card cs-ps-card-accent">
-                <span className="cs-ps-label">Approach</span>
-                <p>{project.solution}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive architecture on Periwinkle */}
-        <section className="cs-band cs-band-periwinkle page-gutter" id="architecture">
-          <div className="cs-section-head">
-            <h2>Architecture &amp; workflow</h2>
-          </div>
-          <ArchitectureDiagramView diagram={project.diagram} />
-        </section>
-
-        {/* Capabilities, implementation, stack, decisions on Porcelain */}
-        <div className="cs-band cs-band-porcelain page-gutter">
-          {project.features.length > 0 ? (
-            <section className="cs-subsection" id="features">
-              <h2 className="cs-subhead">Core capabilities</h2>
-              <div className="cs-feature-grid">
-                {project.features.map((feature, index) => (
-                  <Reveal
-                    className="cs-feature-card"
-                    delayMs={(index % 3) * 45}
-                    key={feature.title}
-                  >
-                    <h3>{feature.title}</h3>
-                    <p>{feature.description}</p>
-                  </Reveal>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {project.implementation.length > 0 ? (
-            <section className="cs-subsection" id="implementation">
-              <h2 className="cs-subhead">Implementation approach</h2>
-              <div className="cs-ledger">
-                {project.implementation.map((item) => (
-                  <div className="cs-ledger-row" key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {project.stackGroups.length > 0 ? (
-            <section className="cs-subsection" id="stack">
-              <h2 className="cs-subhead">Technologies used</h2>
-              <div className="cs-stack-grid">
-                {project.stackGroups.map((group) => (
-                  <div className="cs-stack-card" key={group.category}>
-                    <h3>{group.category}</h3>
-                    <dl>
-                      {group.items.map((tech) => (
-                        <div key={tech.name}>
-                          <dt>{tech.name}</dt>
-                          <dd>{tech.role}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {project.contribution && project.contribution.length > 0 ? (
-            <section className="cs-subsection" id="contribution">
-              <h2 className="cs-subhead">Individual contribution</h2>
-              <ul className="cs-plain-list">
-                {project.contribution.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {project.decisions.length > 0 ? (
-            <section className="cs-subsection" id="decisions">
-              <h2 className="cs-subhead">Challenges &amp; decisions</h2>
-              <div className="cs-decisions">
-                {project.decisions.map((item) => (
-                  <article className="cs-decision-row" key={item.decision}>
-                    <div>
-                      <span className="cs-ps-label">Challenge</span>
-                      <p>{item.challenge}</p>
-                    </div>
-                    <div>
-                      <span className="cs-ps-label">Decision</span>
-                      <h3>{item.decision}</h3>
-                      <p>{item.rationale}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {project.outcomes && project.outcomes.items.length > 0 ? (
-            <section className="cs-subsection" id="outcomes">
-              <h2 className="cs-subhead">{project.outcomes.heading}</h2>
-              <ul className="cs-plain-list">
-                {project.outcomes.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {project.screenshots && project.screenshots.length > 0 ? (
-            <section className="cs-subsection" id="screenshots">
-              <h2 className="cs-subhead">Screenshots</h2>
-              <div className="cs-screenshot-grid">
-                {project.screenshots.map((shot) => (
-                  <figure className="cs-screenshot" key={shot.src}>
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      sizes="(max-width: 680px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                    />
-                    {shot.caption ? <figcaption>{shot.caption}</figcaption> : null}
-                  </figure>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </div>
-
-        {/* Graphite prev/next pagination */}
-        <nav className="cs-pagination page-gutter" aria-label="Project navigation">
-          {previous ? (
-            <Link
-              className="cs-page-link link-arrow-w"
-              href={`/projects/${previous.slug}`}
-              transitionTypes={["nav-back"]}
-            >
-              <span>
-                <ArrowLeft size={13} aria-hidden="true" /> Previous
-              </span>
-              <strong>{previous.name}</strong>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          <Link className="cs-page-home" href="/#work" transitionTypes={["nav-back"]}>
-            All work
-          </Link>
-
-          {next ? (
-            <Link
-              className="cs-page-link cs-page-link-next link-arrow-e"
-              href={`/projects/${next.slug}`}
-              transitionTypes={["nav-forward"]}
-            >
-              <span>
-                Next <ArrowRight size={13} aria-hidden="true" />
-              </span>
-              <strong>{next.name}</strong>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
-      </main>
-    </ViewTransition>
-  );
+      <div className="fn-case-reading fn-section">
+        {project.features.length > 0 && <section id="features" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">03 / CAPABILITIES</span><h2>What it does</h2></div><div className="fn-feature-list">{project.features.map((feature, index) => <article key={feature.title}><span className="fn-kicker">{String(index + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.description}</p></article>)}</div></section>}
+        {project.implementation.length > 0 && <section id="implementation" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">04 / IMPLEMENTATION</span><h2>How it was built</h2></div><div className="fn-implementation-list">{project.implementation.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></section>}
+        {project.stackGroups.length > 0 && <section id="stack" className="fn-case-chapter fn-stack-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">05 / TOOLING</span><h2>Technology in context</h2></div><div className="fn-stack-groups">{project.stackGroups.map((group) => <div key={group.category}><h3>{group.category}</h3><dl>{group.items.map((tech) => <div key={tech.name}><dt>{tech.name}</dt><dd>{tech.role}</dd></div>)}</dl></div>)}</div></section>}
+        {project.contribution && project.contribution.length > 0 && <section id="contribution" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">CONTRIBUTION</span><h2>Individual contribution</h2></div><ul className="fn-plain-list">{project.contribution.map((item) => <li key={item}>{item}</li>)}</ul></section>}
+        {project.decisions.length > 0 && <section id="decisions" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">06 / DECISIONS</span><h2>Constraints &amp; choices</h2></div><div className="fn-decision-list">{project.decisions.map((item, index) => <article key={item.decision}><span className="fn-kicker">{String(index + 1).padStart(2, "0")}</span><div><h3>{item.challenge}</h3><p>{item.decision}</p></div><p>{item.rationale}</p></article>)}</div></section>}
+        {project.outcomes?.items.length ? <section id="outcomes" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">07 / EVIDENCE</span><h2>{project.outcomes.heading}</h2></div><ul className="fn-plain-list">{project.outcomes.items.map((item) => <li key={item}>{item}</li>)}</ul></section> : null}
+        {project.screenshots?.length ? <section id="screenshots" className="fn-case-chapter"><div className="fn-case-section-heading"><span className="fn-kicker">VISUAL EVIDENCE</span><h2>Application captures</h2></div><div className="fn-case-shots">{project.screenshots.map((shot) => <figure key={shot.src}><Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(max-width: 760px) 100vw, 80vw" />{shot.caption && <figcaption>{shot.caption}</figcaption>}</figure>)}</div></section> : null}
+      </div>
+      <nav className="fn-case-pagination fn-section" aria-label="Project navigation"><div>{previous && <Link href={`/projects/${previous.slug}`} transitionTypes={["nav-back"]}><span><ArrowLeft size={14} aria-hidden="true" /> Previous</span><strong>{previous.name}</strong></Link>}</div><Link className="fn-case-all" href="/#work" transitionTypes={["nav-back"]}>All work</Link><div>{next && <Link href={`/projects/${next.slug}`} transitionTypes={["nav-forward"]}><span>Next <ArrowRight size={14} aria-hidden="true" /></span><strong>{next.name}</strong></Link>}</div></nav>
+    </main>
+  </ViewTransition>;
 }

@@ -1,0 +1,203 @@
+[
+  {
+    "viewport": "desktop",
+    "route": "/",
+    "status": 200,
+    "overflow": 0,
+    "h1": "Building systems\nwith curiosity.",
+    "maxObservedLongTaskMs": 142,
+    "errors": [],
+    "sections": 7,
+    "caseLinks": 3,
+    "labRevision": 1
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/blogflow-ai",
+    "status": 200,
+    "overflow": 0,
+    "h1": "BlogFlow AI",
+    "maxObservedLongTaskMs": 165,
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/rentflix",
+    "status": 200,
+    "overflow": 0,
+    "h1": "RENTFLIX",
+    "maxObservedLongTaskMs": 131,
+    "errors": []
+  },
+  {
+    "viewport": "desktop",
+    "route": "/projects/auv-network-security",
+    "status": 200,
+    "overflow": 0,
+    "h1": "AUV Network Security",
+    "maxObservedLongTaskMs": 117,
+    "errors": []
+  },
+  {
+    "viewport": "laptop",
+    "route": "/",
+    "status": 200,
+    "overflow": 0,
+    "h1": "Building systems\nwith curiosity.",
+    "maxObservedLongTaskMs": 198,
+    "errors": [],
+    "sections": 7,
+    "caseLinks": 3,
+    "labRevision": 1
+  },
+  {
+    "viewport": "laptop",
+    "route": "/projects/blogflow-ai",
+    "status": 200,
+    "overflow": 0,
+    "h1": "BlogFlow AI",
+    "maxObservedLongTaskMs": 139,
+    "errors": []
+  },
+  {
+    "viewport": "laptop",
+    "route": "/projects/rentflix",
+    "status": 200,
+    "overflow": 0,
+    "h1": "RENTFLIX",
+    "maxObservedLongTaskMs": 214,
+    "errors": []
+  },
+  {
+    "viewport": "laptop",
+    "route": "/projects/auv-network-security",
+    "status": 200,
+    "overflow": 0,
+    "h1": "AUV Network Security",
+    "maxObservedLongTaskMs": 114,
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "route": "/",
+    "status": 200,
+    "overflow": 0,
+    "h1": "Building systems\nwith curiosity.",
+    "maxObservedLongTaskMs": 259,
+    "errors": [],
+    "sections": 7,
+    "caseLinks": 3,
+    "labRevision": 1,
+    "menuOpened": "true",
+    "menuClosed": "false"
+  },
+  {
+    "viewport": "tablet",
+    "route": "/projects/blogflow-ai",
+    "status": 200,
+    "overflow": 0,
+    "h1": "BlogFlow AI",
+    "maxObservedLongTaskMs": 129,
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "route": "/projects/rentflix",
+    "status": 200,
+    "overflow": 0,
+    "h1": "RENTFLIX",
+    "maxObservedLongTaskMs": 136,
+    "errors": []
+  },
+  {
+    "viewport": "tablet",
+    "route": "/projects/auv-network-security",
+    "status": 200,
+    "overflow": 0,
+    "h1": "AUV Network Security",
+    "maxObservedLongTaskMs": 194,
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "route": "/",
+    "status": 200,
+    "overflow": 0,
+    "h1": "Building systems\nwith curiosity.",
+    "maxObservedLongTaskMs": 221,
+    "errors": [],
+    "sections": 7,
+    "caseLinks": 3,
+    "labRevision": 1,
+    "menuOpened": "true",
+    "menuClosed": "false"
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/blogflow-ai",
+    "status": 200,
+    "overflow": 0,
+    "h1": "BlogFlow AI",
+    "maxObservedLongTaskMs": 177,
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/rentflix",
+    "status": 200,
+    "overflow": 0,
+    "h1": "RENTFLIX",
+    "maxObservedLongTaskMs": 154,
+    "errors": []
+  },
+  {
+    "viewport": "mobile",
+    "route": "/projects/auv-network-security",
+    "status": 200,
+    "overflow": 0,
+    "h1": "AUV Network Security",
+    "maxObservedLongTaskMs": 149,
+    "errors": []
+  },
+  {
+    "viewport": "small",
+    "route": "/",
+    "status": 200,
+    "overflow": 0,
+    "h1": "Building systems\nwith curiosity.",
+    "maxObservedLongTaskMs": 226,
+    "errors": [],
+    "sections": 7,
+    "caseLinks": 3,
+    "labRevision": 1,
+    "menuOpened": "true",
+    "menuClosed": "false"
+  },
+  {
+    "viewport": "small",
+    "route": "/projects/blogflow-ai",
+    "status": 200,
+    "overflow": 0,
+    "h1": "BlogFlow AI",
+    "maxObservedLongTaskMs": 128,
+    "errors": []
+  },
+  {
+    "viewport": "small",
+    "route": "/projects/rentflix",
+    "status": 200,
+    "overflow": 0,
+    "h1": "RENTFLIX",
+    "maxObservedLongTaskMs": 130,
+    "errors": []
+  },
+  {
+    "viewport": "small",
+    "route": "/projects/auv-network-security",
+    "status": 200,
+    "overflow": 0,
+    "h1": "AUV Network Security",
+    "maxObservedLongTaskMs": 121,
+    "errors": []
+  }
+]

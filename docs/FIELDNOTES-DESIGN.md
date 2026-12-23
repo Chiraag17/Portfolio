@@ -1,5 +1,13 @@
 # FIELDNOTES — art direction and audit
 
+## Phase 2 implementation — 23 December 2026
+
+Concept A was approved and implemented throughout the homepage and three case studies. The production palette and type system now live in `app/globals.css`, with section, case-study, and responsive rules in the three `app/fieldnotes-*.css` files. The dark opening and closing, parchment reading surfaces, jade Lab, and graphite repository index follow the chosen concept. Original CSS illustrations stand in for unavailable authentic imagery and are labeled as illustrations.
+
+The complete rendered homepage is captured in [desktop](fieldnotes/phase2/desktop-home.png) and [mobile](fieldnotes/phase2/mobile-home.png) screenshots. All case-study captures and the responsive review record are in [phase2](fieldnotes/phase2/). Compared with the mockup, Field Notes uses one honest coming-soon state because no articles are approved; About uses a text-led editorial aside because no portrait is available; project art uses labeled conceptual compositions because app screenshots and AUV result artifacts are unavailable. This keeps the approved visual direction without implying unverified evidence.
+
+The audit, concept comparison, and specifications below are the Phase 1 design record. References to future implementation in that record describe the original proposal, not the current production status.
+
 Phase 1 design study, 23 December 2026. The production site is untouched by this study. Review the complete mockups in [Concept A](fieldnotes/concept-a.html) and [Concept B](fieldnotes/concept-b.html), or the [desktop](fieldnotes/concept-a-desktop.png) and [mobile](fieldnotes/concept-a-mobile.png) renders of the recommended direction.
 
 ## Existing site audit

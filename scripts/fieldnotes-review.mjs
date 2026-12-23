@@ -1,0 +1,48 @@
+import { chromium } from "playwright";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const out = "docs/fieldnotes/phase2";
+mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({ channel: "msedge" });
+const routes = ["/", "/projects/blogflow-ai", "/projects/rentflix", "/projects/auv-network-security"];
+const widths = [["desktop", 1440, 900], ["laptop", 1024, 850], ["tablet", 768, 950], ["mobile", 390, 844], ["small", 320, 740]];
+const reports = [];
+
+for (const [viewport, width, height] of widths) {
+  for (const route of routes) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(() => {
+      window.__fieldnotesLongTasks = [];
+      try { new PerformanceObserver(list => { for (const entry of list.getEntries()) window.__fieldnotesLongTasks.push(Math.round(entry.duration)); }).observe({ type: "longtask", buffered: true }); } catch {}
+    });
+    const response = await page.goto(`http://localhost:3100${route}`, { waitUntil: "networkidle" });
+    await page.locator("h1").first().waitFor();
+    const slug = route === "/" ? "home" : route.split("/").pop();
+    if (viewport === "desktop" || viewport === "mobile") await page.screenshot({ path: `${out}/${viewport}-${slug}.png`, fullPage: true, animations: "disabled" });
+    const report = { viewport, route, status: response.status(), overflow: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), h1: await page.locator("h1").first().innerText(), maxObservedLongTaskMs: await page.evaluate(() => Math.max(0, ...window.__fieldnotesLongTasks)), errors };
+    if (route === "/") {
+      report.sections = await page.locator("main > section").count();
+      report.caseLinks = await page.getByRole("link", { name: /View case study/ }).count();
+      await page.getByRole("button", { name: "Request revision" }).click();
+      report.labRevision = await page.getByText("A revision request returns the draft").count();
+      if (width <= 768) {
+        const menu = page.getByRole("button", { name: "Open navigation" });
+        await menu.click();
+        report.menuOpened = await page.getByRole("button", { name: "Close navigation" }).getAttribute("aria-expanded");
+        await page.keyboard.press("Escape");
+        report.menuClosed = await page.getByRole("button", { name: "Open navigation" }).getAttribute("aria-expanded");
+      }
+    }
+    console.log(JSON.stringify(report));
+    reports.push(report);
+    await page.close();
+  }
+}
+const missing = await browser.newPage();
+const response = await missing.goto("http://localhost:3100/projects/not-a-project");
+console.log(JSON.stringify({ route: "/projects/not-a-project", status: response.status(), title: await missing.title() }));
+writeFileSync(`${out}/review.json`, JSON.stringify(reports, null, 2));
+await missing.close();
+await browser.close();

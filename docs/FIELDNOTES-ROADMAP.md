@@ -1,48 +1,51 @@
 # FIELDNOTES — redesign roadmap
 
-This is a new visual redesign plan. It does not change the completed milestones in `docs/ROADMAP.md`. Phase 1 ends with the reviewable concepts and documentation in this folder. No production homepage, route, or shared stylesheet was replaced.
+FIELDNOTES is the approved visual direction. Phase 2 was requested directly and implemented on `main` without a commit, push, or deployment. The earlier milestone record in `docs/ROADMAP.md` remains historical.
 
 ## Phase 1 — direction and audit (complete)
 
-- [x] Audit the running homepage and three case studies at desktop and mobile widths.
+- [x] Audit the homepage and three case studies at desktop and mobile widths.
 - [x] Inventory components, assets, dependencies, content, and integration boundaries.
-- [x] Produce two complete desktop and mobile homepage concepts.
+- [x] Produce two desktop and mobile homepage concepts.
 - [x] Recommend Concept A and define its palette, typography, layout, interaction, and asset needs.
 - [x] Record removal candidates and implementation order.
 
-## Phase 2 — implementation scope (requires direct request after concept review)
+## Phase 2 — implementation (complete, pending visual review)
 
-### 2.1 Foundation
+### Foundation
 
-- [ ] Confirm the chosen concept and any edits to the composition.
-- [ ] Build FIELDNOTES design tokens and typography in the App Router. Replace accumulated global visual overrides in one controlled pass; retain structural/accessibility styles that are still used.
-- [ ] Update `portfolioSections` in `lib/content.ts` to Work, Lab, Field Notes, About, Contact. Keep `/#id` cross-route behavior.
-- [ ] Refine shared header/footer and document the responsive menu interaction. Keep skip navigation, keyboard focus, route transition safeguards, and reduced motion support.
+- [x] Apply approved Concept A, Night Shift, with restrained notebook details from Concept B.
+- [x] Replace accumulated styles with FIELDNOTES tokens and a coherent stylesheet set.
+- [x] Use Work, Lab, Field Notes, About, Contact navigation with cross-route `/#id` links.
+- [x] Retain shared navigation, skip link, focus styles, mobile menu, reduced motion, and no-JavaScript navigation.
 
-### 2.2 Homepage
+### Homepage
 
-- [ ] Replace the split hero and ink canvas with the new full-width introduction and approved original imagery.
-- [ ] Replace the scroll-driven gallery with three distinct, directly readable project compositions, using verified screenshots when available and labeled illustrations otherwise.
-- [ ] Build one compact Lab demonstration from verified BlogFlow workflow behavior, with illustrative sample inputs and a useful static fallback.
-- [ ] Add Field Notes as an editorial structure. Do not publish invented entries; use author-approved text or a transparent coming-soon state.
-- [ ] Recompose About and expertise into a narrative tied to projects and verified education. Use a portrait only when supplied.
-- [ ] Restyle open source as an index while keeping `getGitHubRepositories()` and its fallback.
-- [ ] Build the closing with verified contact links and conditional email/résumé actions.
+- [x] Replace the split hero and ink canvas with a full-width midnight introduction and original CSS engineering illustration.
+- [x] Replace the scroll gallery with distinct BlogFlow, RENTFLIX, and AUV compositions, each with a direct case-study link and clearly labeled conceptual visuals.
+- [x] Add a focused BlogFlow workflow Lab with selectable stages and approval outcomes; its initial explanation renders without JavaScript.
+- [x] Add a reusable Field Notes data structure and honest empty state until writing is approved.
+- [x] Recompose About as a text-led, project-linked section while no portrait is supplied.
+- [x] Render GitHub repositories as an index, preserving the existing integration and fallback.
+- [x] Build a dark closing with verified links and conditional contact actions.
 
-### 2.3 Case studies and cleanup
+### Case studies and cleanup
 
-- [ ] Apply the new visual system to all three case studies without changing their verified facts or routes.
-- [ ] Replace card-heavy sections with project-specific reading layouts. Preserve architecture interactions and evidence notes.
-- [ ] Audit imports, then remove obsolete visual components: likely `InkHeroArtwork`, `InkInteraction`, `BlogflowInkArtwork`, `SignatureMark` only if replaced in header/footer, `ProjectScrollGallery`, `CapabilityExplorer`, and decorative `SurfaceMeshAccent` placements. Retain or adapt `ProjectArtwork` and `ArchitectureDiagramView` where they help explain real systems.
-- [ ] Check whether `sculpture.tsx`, `sculpture-scene.ts`, and `studio-ribbon-fallback.tsx` have any remaining production imports. If none, remove them and review `three`, `@react-three/fiber`, `@react-three/drei`, `gsap`, and `lenis` usage before removing dependencies. Do not delete packages based on appearance alone.
-- [ ] Remove superseded blocks in `app/globals.css`, including the earlier studio system, ink and digital-calligraphy overrides starting around line 1919, and canvas/gallery overrides starting around line 2142. Preserve rules still required by case-study routes until their replacement is verified. Avoid layering a new FIELDNOTES block onto the old cascade.
+- [x] Apply the visual system to all three case-study routes while preserving their verified facts, architecture interactions, metadata, and navigation.
+- [x] Replace repetitive feature cards with reading layouts and evidence ledgers.
+- [x] Remove unused ink, sculpture, scroll gallery, capability, and project artwork components after checking imports.
+- [x] Remove unused Three.js, GSAP, Lenis, and Tailwind packages; no new dependency was added.
+- [x] Replace superseded CSS instead of stacking overrides onto it.
 
-### 2.4 Verification
+### Verification and review artifacts
 
-- [ ] Check 320, 390, 768, 1024, and 1440px; native zoom, touch, keyboard, and reduced motion.
-- [ ] Verify all three case studies, GitHub online/offline states, missing portrait/résumé states, custom 404, metadata, and no-JavaScript content.
-- [ ] Run lint, TypeScript, production build, and targeted accessibility/performance checks. Investigate the existing mobile blocking-task concern separately from this visual study.
+- [x] Check all four routes at 320, 390, 768, 1024, and 1440px for successful responses, browser errors, and horizontal overflow.
+- [x] Check mobile menu opening and Escape behavior; keyboard skip link; Lab selection; reduced-motion rendering; no-JavaScript navigation; custom 404 status.
+- [x] Run lint, TypeScript, production build, and targeted accessibility and local blocking-task sampling.
+- [x] Save desktop and mobile full-page captures for the homepage and all three case studies in `docs/fieldnotes/phase2/`.
 
-## Out of scope until verified material arrives
+`docs/fieldnotes/phase2/review.json` records route, width, and local browser measurements. The brief local samples do not establish the cause or resolution of the earlier 10-second blocking task. The GitHub fallback is preserved in code; a live network failure was not simulated in the final browser pass. Genuine portrait and résumé assets are absent, so their conditional actions and layouts remain unavailable by design.
 
-No fabricated screenshots, AUV results, internship claims, dates, institutions, awards, email, or field note authorship. Any final animation must explain content or orientation and must have a reduced motion equivalent. Deployment, commit, and push are outside this phase.
+## Phase 3 — outside the current request
+
+Review the rendered Phase 2 website before further animation polish or publication. Authentic project screenshots, portrait or workspace imagery, approved Field Notes, and source-backed AUV results can replace the labeled illustrations and empty state when supplied. Do not fabricate these materials. No Phase 3 work, commit, push, or deployment is part of this phase.

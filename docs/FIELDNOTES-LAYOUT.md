@@ -1,5 +1,11 @@
 # FIELDNOTES — homepage composition
 
+## Implemented composition
+
+The production homepage follows Concept A's sequence: midnight introduction, three separately composed project chapters on parchment and dark surfaces, jade BlogFlow Lab, parchment Field Notes, text-led About, graphite GitHub index, and midnight Contact. Work, Lab, Field Notes, About, and Contact are the primary anchors, including links from case-study routes. The Lab is the focused interaction; project links are directly visible without scroll-controlled reveals. The Field Notes empty state replaces the three proposed titles until author-approved entries exist.
+
+Full-page production captures: [homepage desktop](fieldnotes/phase2/desktop-home.png), [homepage mobile](fieldnotes/phase2/mobile-home.png), [BlogFlow desktop](fieldnotes/phase2/desktop-blogflow-ai.png), [RENTFLIX desktop](fieldnotes/phase2/desktop-rentflix.png), and [AUV desktop](fieldnotes/phase2/desktop-auv-network-security.png). Mobile case-study captures and responsive results are in `docs/fieldnotes/phase2/`. The remaining sections describe the Phase 1 concepts and their design intent.
+
 Reviewable full-page mockups: [A desktop](fieldnotes/concept-a-desktop.png), [A mobile](fieldnotes/concept-a-mobile.png), [B desktop](fieldnotes/concept-b-desktop.png), [B mobile](fieldnotes/concept-b-mobile.png). Open the [A HTML](fieldnotes/concept-a.html) or [B HTML](fieldnotes/concept-b.html) to inspect them at other widths. These are isolated from the production App Router.
 
 ## Shared navigation and reading order

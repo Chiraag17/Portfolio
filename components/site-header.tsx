@@ -1,11 +1,10 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { portfolioSections, siteMeta } from "@/lib/content";
 import type { RouteMode } from "@/components/motion-primitives";
-import { SignatureMark } from "@/components/ink-artwork";
 
 export function SiteHeader() {
   const [routeMode, setRouteMode] = useState<RouteMode | null>(null);
@@ -140,11 +139,11 @@ export function SiteHeader() {
       <Link
         className="brand"
         href="/#top"
-        aria-label={`${siteMeta.name}, home`}
+        aria-label={`${siteMeta.monogram}. ${siteMeta.name}, home`}
         transitionTypes={isProjectRoute ? ["nav-back"] : undefined}
         onClick={() => setMenuOpen(false)}
       >
-        <SignatureMark className="brand-signature" />
+        <span className="brand-monogram" aria-hidden="true">CM<span>.</span></span>
         <span className="brand-wordmark">{siteMeta.name}</span>
       </Link>
       <button

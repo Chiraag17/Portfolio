@@ -12,10 +12,23 @@ export const siteMeta = {
 
 export const portfolioSections = [
   { label: "Work", id: "work" },
-  { label: "Expertise", id: "expertise" },
+  { label: "Lab", id: "lab" },
+  { label: "Field Notes", id: "notes" },
   { label: "About", id: "about" },
-  { label: "Open source", id: "github" },
+  { label: "Contact", id: "contact" },
 ] as const;
+
+export type FieldNote = {
+  title: string;
+  description: string;
+  topic: string;
+  publishedAt?: string;
+  projectSlug?: ProjectSlug;
+  href?: string;
+};
+
+// Publish entries only after the writing and its destination are approved.
+export const fieldNotes: FieldNote[] = [];
 
 export const contact = {
   email: null as string | null,
