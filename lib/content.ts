@@ -87,6 +87,7 @@ export type ProjectScreenshot = {
   caption?: string;
   width: number;
   height: number;
+  role?: "primary" | "detail";
 };
 
 export type ProjectLink = {
