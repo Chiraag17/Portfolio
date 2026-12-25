@@ -1,5 +1,18 @@
 # FIELDNOTES — asset inventory and requests
 
+## Phase 3 asset system — 25 December 2026
+
+Production assets now live under `public/images/projects/<project>/`. The screenshot model in `lib/content.ts` records dimensions, alt text, capture date, source URL, and whether an image is primary or a detail. `next/image` provides responsive delivery. Future approved hero and personal images can use `public/images/hero/` and `public/images/personal/`; those directories are intentionally absent until material exists.
+
+| File | Provenance | Usage |
+| --- | --- | --- |
+| `public/images/projects/blogflow/public-landing.webp` | Cropped from the publicly accessible [BlogFlow AI deployment](https://blogflow-ai-ivory.vercel.app/) on 25 December 2026 at 1440px. The crop excludes its unverified marketing metrics. | Genuine **public landing page** capture in the homepage and case-study hero. The generator redirects to sign in, so no authenticated editor screenshot is claimed. |
+| `public/images/projects/auv/underwater-study.webp` | Original image generated for this portfolio on 25 December 2026. | Conceptual underwater atmosphere. The vehicle and light do not depict a measured run or documented hardware photograph. |
+| RENTFLIX visual | Original HTML/CSS/SVG spatial integration study in `components/fieldnotes-visuals.tsx`. | Clearly labeled concept map derived from the React, Mapbox GL, and Supabase entries in the public repository manifest. The public repository has no application images or `src/` tree. |
+| Hero visual | Original HTML/CSS study sheets for workflow, spatial context, and security. | Editorial engineering illustration; no claim that it is Chiraag’s physical workspace. |
+
+Still needed: authenticated BlogFlow editor captures approved for publication; actual RENTFLIX search and property detail screens; AUV source figure, notebooks, dataset provenance, and results; a genuine portrait or workspace photograph; approved Field Notes. Add authentic files to the matching `public/images/` directory and update the typed content record before replacing a conceptual visual.
+
 ## Phase 2 asset status
 
 The implemented hero and project compositions use original CSS illustrations with visible explanatory captions. No portfolio audit capture is presented as a real application screenshot. The BlogFlow Lab shows illustrative sample states from the documented workflow; it does not run the application. About uses a balanced text layout while the portrait gate has no file. Email, résumé, and other conditional actions appear only when verified destinations or files exist. The project screenshot model remains available for genuine future captures.

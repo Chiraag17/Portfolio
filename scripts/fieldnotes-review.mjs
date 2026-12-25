@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const out = "docs/fieldnotes/phase2";
+const out = process.argv[2] ?? "docs/fieldnotes/phase2";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" });
 const routes = ["/", "/projects/blogflow-ai", "/projects/rentflix", "/projects/auv-network-security"];
@@ -19,9 +19,20 @@ for (const [viewport, width, height] of widths) {
     });
     const response = await page.goto(`http://localhost:3100${route}`, { waitUntil: "networkidle" });
     await page.locator("h1").first().waitFor();
+    if (viewport === "desktop" || viewport === "tablet" || viewport === "mobile") {
+      const totalHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let offset = 0; offset < totalHeight; offset += height) {
+        await page.evaluate((y) => window.scrollTo(0, y), offset);
+        await page.waitForTimeout(90);
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.locator("img").evaluateAll(async (images) => {
+        await Promise.all(images.map((img) => img.decode().catch(() => undefined)));
+      });
+    }
     const slug = route === "/" ? "home" : route.split("/").pop();
-    if (viewport === "desktop" || viewport === "mobile") await page.screenshot({ path: `${out}/${viewport}-${slug}.png`, fullPage: true, animations: "disabled" });
-    const report = { viewport, route, status: response.status(), overflow: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), h1: await page.locator("h1").first().innerText(), maxObservedLongTaskMs: await page.evaluate(() => Math.max(0, ...window.__fieldnotesLongTasks)), errors };
+    if (viewport === "desktop" || viewport === "tablet" || viewport === "mobile") await page.screenshot({ path: `${out}/${viewport}-${slug}.png`, fullPage: true, animations: "disabled" });
+    const report = { viewport, route, status: response.status(), overflow: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), h1: await page.locator("h1").first().innerText(), maxObservedLongTaskMs: await page.evaluate(() => Math.max(0, ...window.__fieldnotesLongTasks)), brokenImages: await page.locator("img").evaluateAll((images) => images.filter((img) => img.complete && img.naturalWidth === 0).length), errors };
     if (route === "/") {
       report.sections = await page.locator("main > section").count();
       report.caseLinks = await page.getByRole("link", { name: /View case study/ }).count();

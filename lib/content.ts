@@ -98,6 +98,8 @@ export type ProjectScreenshot = {
   src: string;
   alt: string;
   caption?: string;
+  sourceUrl?: string;
+  capturedAt?: string;
   width: number;
   height: number;
   role?: "primary" | "detail";
@@ -193,6 +195,18 @@ export const projects: ProjectCaseStudy[] = [
         href: "https://blogflow-ai-ivory.vercel.app",
       },
     },
+    screenshots: [
+      {
+        src: "/images/projects/blogflow/public-landing.webp",
+        alt: "Public BlogFlow AI landing page showing its research, think, publish introduction and editorial desk illustration",
+        caption: "Public landing page captured 25 December 2026. The authenticated generator was unavailable for capture.",
+        sourceUrl: "https://blogflow-ai-ivory.vercel.app/",
+        capturedAt: "2026-12-25",
+        width: 1440,
+        height: 620,
+        role: "primary",
+      },
+    ],
     overview: [
       "BlogFlow AI structures the full lifecycle of website blog production as a stateful, auditable pipeline rather than a single prompt-to-publish call. Given a target website, the system analyzes brand voice and audience context, discovers candidate topics, synthesizes multi-source web research, drafts structured Markdown with SEO metadata, audits quality, pauses for explicit human review, and dispatches approved articles to WordPress.",
       "The codebase separates API routes, LangGraph workflow orchestration, AI provider wrappers, research services, content analysis, database services, security utilities, and CMS publishing into single-responsibility modules under services/ and app/api/.",

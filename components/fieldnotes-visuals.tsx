@@ -1,76 +1,134 @@
 import Image from "next/image";
-import type { ProjectCaseStudy, ProjectSlug } from "@/lib/content";
+import type { ProjectCaseStudy, ProjectScreenshot } from "@/lib/content";
 
-export function HeroInstrument() {
+export function HeroWorkbench() {
   return (
-    <div className="fn-instrument" aria-hidden="true">
-      <div className="fn-instrument-orbit" />
-      <div className="fn-instrument-center" />
-      <div className="fn-instrument-axis" />
-      <span className="fn-instrument-label fn-instrument-label-one">01 / OBSERVE</span>
-      <span className="fn-instrument-label fn-instrument-label-two">A STUDY IN SIGNAL &amp; STRUCTURE</span>
+    <div className="fn-hero-workbench" aria-hidden="true">
+      <div className="fn-hero-workbench-light" />
+      <div className="fn-hero-leaf fn-hero-leaf-water">
+        <span>03 / SECURITY</span>
+        <div className="fn-hero-water-lines" />
+        <strong>Observe the signal.</strong>
+      </div>
+      <div className="fn-hero-leaf fn-hero-leaf-map">
+        <span>02 / SPATIAL</span>
+        <div className="fn-hero-map-grid" />
+        <strong>Give location context.</strong>
+      </div>
+      <div className="fn-hero-leaf fn-hero-leaf-workflow">
+        <span>FIELD NOTE / 01</span>
+        <strong>Ideas become systems.</strong>
+        <div className="fn-hero-workflow-line">
+          <i>RESEARCH</i><i>DRAFT</i><i>REVIEW</i><i>RELEASE</i>
+        </div>
+        <small>AI WORKFLOWS · WEB APPLICATIONS · ML EXPLORATION</small>
+      </div>
+      <div className="fn-hero-workbench-edge">CHIRAAG MUTUPURI / ENGINEERING PRACTICE</div>
     </div>
   );
 }
 
-function BlogFlowVisual() {
+function PrimaryScreenshot({ screenshot }: { screenshot: ProjectScreenshot }) {
   return (
-    <div className="fn-blog-art" aria-label="Illustrative diagram of the documented BlogFlow research, writing, quality, approval and publishing stages" role="img">
-      <div className="fn-blog-stages" aria-hidden="true">
-        <span>RESEARCH</span><span>WRITE</span><span>QUALITY</span><span>APPROVAL</span><span>PUBLISH</span>
+    <figure className="fn-project-screenshot">
+      <Image
+        src={screenshot.src}
+        alt={screenshot.alt}
+        width={screenshot.width}
+        height={screenshot.height}
+        sizes="(max-width: 760px) 100vw, 62vw"
+      />
+      {screenshot.caption && <figcaption>{screenshot.caption}</figcaption>}
+    </figure>
+  );
+}
+
+function BlogFlowVisual({ screenshot }: { screenshot?: ProjectScreenshot }) {
+  return (
+    <div className="fn-blog-visual">
+      <div className="fn-blog-capture">
+        <div className="fn-capture-top" aria-hidden="true"><span>PUBLIC DEPLOYMENT</span><span>BLOGFLOW AI / LANDING PAGE</span></div>
+        {screenshot ? (
+          <Image
+            src={screenshot.src}
+            alt={screenshot.alt}
+            width={screenshot.width}
+            height={screenshot.height}
+            sizes="(max-width: 760px) 100vw, 62vw"
+          />
+        ) : <div className="fn-capture-missing">Public application capture pending</div>}
+        <span className="fn-blog-source">01 / CAPTURED PUBLIC PAGE</span>
       </div>
-      <div className="fn-blog-sheet fn-blog-sheet-back" aria-hidden="true" />
-      <div className="fn-blog-sheet fn-blog-sheet-front" aria-hidden="true">
-        <span>WORKFLOW / CONCEPT DIAGRAM</span>
-        <strong>Draft → review<br />→ release</strong>
-        <div className="fn-blog-lines" />
-        <small>HUMAN APPROVAL GATE</small>
+      <div className="fn-blog-system">
+        <div className="fn-blog-system-head"><span>01 / STATEFUL PIPELINE</span><strong>From source<br />to sign-off.</strong></div>
+        <ol>
+          <li><span>01</span><strong>Context &amp; research</strong><small>Website context · Tavily</small></li>
+          <li><span>02</span><strong>Draft &amp; audit</strong><small>Gemini · quality checks</small></li>
+          <li className="fn-blog-gate"><span>03</span><strong>Human approval</strong><small>Persistent checkpoint</small></li>
+          <li><span>04</span><strong>Publish</strong><small>WordPress REST API</small></li>
+        </ol>
+        <p>Workflow illustration · the capture shows the public landing page, not the authenticated editor.</p>
       </div>
-      <span className="fn-visual-caption">ILLUSTRATIVE DIAGRAM · NO APP SCREENSHOT</span>
     </div>
   );
 }
 
 function RentflixVisual() {
   return (
-    <div className="fn-rent-art" aria-label="Conceptual map illustration for RENTFLIX rental discovery; this is not an application screenshot" role="img">
-      <div className="fn-rent-streets" aria-hidden="true" />
-      <div className="fn-rent-search" aria-hidden="true">⌕ <span>Explore a neighborhood</span></div>
-      <div className="fn-rent-pin fn-rent-pin-one" aria-hidden="true" />
-      <div className="fn-rent-pin fn-rent-pin-two" aria-hidden="true" />
-      <div className="fn-rent-pin fn-rent-pin-three" aria-hidden="true" />
-      <span className="fn-visual-caption">SPATIAL DISCOVERY STUDY · NOT AN APP SCREENSHOT</span>
+    <div className="fn-rent-visual" role="img" aria-label="Conceptual spatial integration study connecting the verified React interface, Mapbox GL map layer, Supabase backend, and Stripe payment link. No application screenshot is shown.">
+      <div className="fn-rent-map" aria-hidden="true">
+        <div className="fn-rent-map-grain" />
+        <svg viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice">
+          <path className="fn-rent-street" d="M-30 130 L850 330 M-30 360 L850 115 M140 -20 L370 590 M480 -20 L650 590" />
+          <path className="fn-rent-lane" d="M-30 142 L850 342 M-30 372 L850 127 M152 -20 L382 590 M492 -20 L662 590" />
+          <path className="fn-rent-block" d="M30 36 166 68 207 169 73 139Z M241 89 392 124 420 193 266 159Z M530 35 683 72 716 174 565 139Z M81 251 235 285 261 354 108 319Z M430 322 599 360 625 432 458 392Z M667 282 782 308 811 405 691 376Z" />
+          <path className="fn-rent-route" d="M112 427 C230 390 262 246 382 254 S553 295 699 185" />
+          <circle className="fn-rent-location" cx="382" cy="254" r="8" />
+          <circle className="fn-rent-location" cx="699" cy="185" r="8" />
+        </svg>
+        <span className="fn-rent-map-note fn-rent-map-note-one">MAP LAYER</span>
+        <span className="fn-rent-map-note fn-rent-map-note-two">SPATIAL CONTEXT</span>
+      </div>
+      <div className="fn-rent-index" aria-hidden="true">
+        <span>02 / INTEGRATION STUDY</span>
+        <strong>Where interface<br />meets place.</strong>
+        <dl>
+          <div><dt>01</dt><dd>React + Vite</dd></div>
+          <div><dt>02</dt><dd>Mapbox GL</dd></div>
+          <div><dt>03</dt><dd>Supabase</dd></div>
+        </dl>
+        <small>Conceptual map · no application capture available</small>
+      </div>
     </div>
   );
 }
 
 function AuvVisual() {
   return (
-    <div className="fn-auv-art" aria-label="Conceptual underwater signal field with three documented security layers; no research results are shown" role="img">
-      <div className="fn-auv-depth fn-auv-depth-one" aria-hidden="true" />
-      <div className="fn-auv-depth fn-auv-depth-two" aria-hidden="true" />
-      <div className="fn-auv-depth fn-auv-depth-three" aria-hidden="true" />
-      <div className="fn-auv-pulse" aria-hidden="true" />
-      <div className="fn-auv-layers" aria-hidden="true"><span>ENCRYPTION</span><span>MONITORING</span><span>ANOMALY DETECTION</span></div>
-      <span className="fn-visual-caption">CONCEPT DIAGRAM · RESEARCH RESULTS PENDING</span>
+    <div className="fn-auv-visual" role="img" aria-label="Original conceptual underwater image of an autonomous vehicle with a diagram of the documented communication protection, traffic monitoring, and anomaly detection layers. No measured results are shown.">
+      <Image src="/images/projects/auv/underwater-study.webp" alt="" fill sizes="(max-width: 760px) 100vw, 58vw" />
+      <div className="fn-auv-visual-shade" aria-hidden="true" />
+      <div className="fn-auv-technical" aria-hidden="true">
+        <span>03 / LAYERED DEFENSE MODEL</span>
+        <div className="fn-auv-technical-list">
+          <div><small>01 / LINK</small><strong>Protect messages</strong></div>
+          <div><small>02 / TRAFFIC</small><strong>Observe behavior</strong></div>
+          <div><small>03 / MODEL</small><strong>Score anomalies</strong></div>
+        </div>
+      </div>
+      <span className="fn-auv-visual-caption">Original conceptual image · no evaluation results</span>
     </div>
   );
 }
 
 export function ProjectVisual({ project }: { project: ProjectCaseStudy }) {
-  const screenshot = project.screenshots?.[0];
-  if (screenshot) {
-    return (
-      <figure className="fn-project-screenshot">
-        <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 760px) 100vw, 60vw" />
-        {screenshot.caption ? <figcaption>{screenshot.caption}</figcaption> : null}
-      </figure>
-    );
+  const screenshot = project.screenshots?.find((item) => item.role === "primary");
+  switch (project.slug) {
+    case "blogflow-ai":
+      return <BlogFlowVisual screenshot={screenshot} />;
+    case "rentflix":
+      return screenshot ? <PrimaryScreenshot screenshot={screenshot} /> : <RentflixVisual />;
+    case "auv-network-security":
+      return screenshot ? <PrimaryScreenshot screenshot={screenshot} /> : <AuvVisual />;
   }
-  const visuals: Record<ProjectSlug, React.ReactNode> = {
-    "blogflow-ai": <BlogFlowVisual />,
-    rentflix: <RentflixVisual />,
-    "auv-network-security": <AuvVisual />,
-  };
-  return visuals[project.slug];
 }

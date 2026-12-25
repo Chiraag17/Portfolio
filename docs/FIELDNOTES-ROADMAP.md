@@ -46,6 +46,16 @@ FIELDNOTES is the approved visual direction. Phase 2 was requested directly and 
 
 `docs/fieldnotes/phase2/review.json` records route, width, and local browser measurements. The brief local samples do not establish the cause or resolution of the earlier 10-second blocking task. The GitHub fallback is preserved in code; a live network failure was not simulated in the final browser pass. Genuine portrait and résumé assets are absent, so their conditional actions and layouts remain unavailable by design.
 
-## Phase 3 — outside the current request
+## Phase 3 — project showcases and visual storytelling (implemented, pending visual review)
 
-Review the rendered Phase 2 website before further animation polish or publication. Authentic project screenshots, portrait or workspace imagery, approved Field Notes, and source-backed AUV results can replace the labeled illustrations and empty state when supplied. Do not fabricate these materials. No Phase 3 work, commit, push, or deployment is part of this phase.
+- [x] Replace the generic circular hero art with an editorial study stack tied to the three project domains; make Chiraag’s name visible in the opening composition.
+- [x] Capture and integrate the genuine public BlogFlow landing page through the typed screenshot model. Document the authenticated generator boundary.
+- [x] Recompose the BlogFlow showcase around its real public capture, documented pipeline, and human approval gate.
+- [x] Replace the basic RENTFLIX map with a labeled spatial integration study based on the public repository’s manifest and README. Avoid an invented application screen.
+- [x] Pair original conceptual underwater imagery with the documented AUV protection, monitoring, and anomaly-detection layers. Show no results or fake telemetry.
+- [x] Add different technical-story interludes and contextual chapter headings to all three case studies while retaining architecture controls and source-backed content.
+- [x] Organize genuine and conceptual assets under `public/images/projects/`, use `next/image`, and document provenance in `docs/FIELDNOTES-ASSETS.md`.
+- [x] Remove obsolete hero and project illustration CSS and retain reduced-motion behavior.
+- [x] Complete final browser, accessibility, and production checks; save after captures to `docs/fieldnotes/phase3/`.
+
+Phase 2 captures in `docs/fieldnotes/phase2/` remain the before reference. Phase 3 stops for visual review after verification. Authenticated BlogFlow screens, RENTFLIX interface images, AUV research artifacts, portrait or workspace photography, and approved Field Notes remain open content needs. No commit, push, deployment, Lab expansion, or advanced animation polish is included.

@@ -7,6 +7,7 @@ import "./globals.css";
 import "./fieldnotes-sections.css";
 import "./fieldnotes-case.css";
 import "./fieldnotes-responsive.css";
+import "./fieldnotes-showcases.css";
 
 const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 const manrope = Manrope({ variable: "--font-body", subsets: ["latin"] });

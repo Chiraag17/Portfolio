@@ -6,7 +6,7 @@ import { contact, education, expertise, fieldNotes, projects, siteMeta, type Pro
 import { getPortraitStatus } from "@/lib/portrait";
 import { getResumeStatus } from "@/lib/resume";
 import { GitHubRepos } from "@/components/github-repos";
-import { HeroInstrument, ProjectVisual } from "@/components/fieldnotes-visuals";
+import { HeroWorkbench, ProjectVisual } from "@/components/fieldnotes-visuals";
 import { FieldnotesLab } from "@/components/fieldnotes-lab";
 import { RouteMarker } from "@/components/motion-primitives";
 
@@ -24,8 +24,8 @@ export default function Home() {
         <RouteMarker mode="home" />
         <section id="top" className="fn-hero" aria-labelledby="fn-hero-title">
           <div className="fn-hero-top fn-kicker"><span>ENGINEERING JOURNAL / VOL. 01</span><span>AI · SOFTWARE · SYSTEMS</span></div>
-          <div className="fn-hero-content"><p className="fn-kicker fn-hero-name">CHIRAAG MUTUPURI / COMPUTER SCIENCE UNDERGRADUATE</p><h1 id="fn-hero-title">Building systems<br />with <em>curiosity.</em></h1><p className="fn-hero-intro">I’m Chiraag Mutupuri. I build AI workflows, web applications, and exploratory machine learning systems, then document the decisions behind them.</p><a className="fn-underline-link fn-hero-link" href="#work">Explore selected work <ArrowRight size={17} aria-hidden="true" /></a></div>
-          <HeroInstrument /><div className="fn-hero-bottom fn-kicker"><span>SCROLL TO EXPLORE ↓</span><span>SELECTED WORK / 03 CASE STUDIES</span></div>
+          <div className="fn-hero-content"><p className="fn-hero-name">Chiraag Mutupuri<span>.</span></p><p className="fn-kicker fn-hero-role">COMPUTER SCIENCE UNDERGRADUATE / AI &amp; SOFTWARE</p><h1 id="fn-hero-title">Building systems<br />with <em>curiosity.</em></h1><p className="fn-hero-intro">I build AI workflows, web applications, and exploratory machine learning systems, then document the decisions behind them.</p><a className="fn-underline-link fn-hero-link" href="#work">Explore selected work <ArrowRight size={17} aria-hidden="true" /></a></div>
+          <HeroWorkbench /><div className="fn-hero-bottom fn-kicker"><span>SCROLL TO EXPLORE ↓</span><span>SELECTED WORK / 03 CASE STUDIES</span></div>
         </section>
         <section id="work" className="fn-work fn-section" aria-labelledby="fn-work-title">
           <div className="fn-section-head"><p className="fn-kicker">01 / THE WORK</p><h2 id="fn-work-title">Selected work<span className="fn-period">.</span></h2><p>Three projects across autonomous AI workflows, rental discovery, and underwater communication security.</p></div>
