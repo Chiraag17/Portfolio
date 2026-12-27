@@ -1,6 +1,6 @@
 # FIELDNOTES — redesign roadmap
 
-FIELDNOTES is the approved visual direction. Phase 2 was requested directly and implemented on `main` without a commit, push, or deployment. The earlier milestone record in `docs/ROADMAP.md` remains historical.
+FIELDNOTES is the approved visual direction. Phases 2–4 were requested directly and implemented on `main`. The earlier milestone record in `docs/ROADMAP.md` remains historical.
 
 ## Phase 1 — direction and audit (complete)
 
@@ -59,3 +59,18 @@ FIELDNOTES is the approved visual direction. Phase 2 was requested directly and 
 - [x] Complete final browser, accessibility, and production checks; save after captures to `docs/fieldnotes/phase3/`.
 
 Phase 2 captures in `docs/fieldnotes/phase2/` remain the before reference. Phase 3 stops for visual review after verification. Authenticated BlogFlow screens, RENTFLIX interface images, AUV research artifacts, portrait or workspace photography, and approved Field Notes remain open content needs. No commit, push, deployment, Lab expansion, or advanced animation polish is included.
+
+## Phase 4 — personal identity and visual refinement (implemented, pending visual review)
+
+- [x] Audit the clean working tree, current desktop/mobile pages, Phase 3 assets, and FIELDNOTES documents; capture a fresh before baseline.
+- [x] Make Chiraag Mutupuri the primary hero headline and compose authentic and labeled conceptual project imagery into the opening.
+- [x] Give BlogFlow a wide genuine capture and place RENTFLIX and AUV in an offset, two-column gallery with direct actions.
+- [x] Remove the homepage Lab and empty Notes sections; retain Notes data and move the Lab into a collapsible BlogFlow case-study explanation.
+- [x] Recompose About around personal, verified prose, education, project connections, and compact expertise; omit unavailable portrait and résumé.
+- [x] Refine the sticky navigation, GitHub repository rows and update metadata, and the closing contact composition.
+- [x] Preserve the case-study content and architecture controls while refining project-specific hero lighting, spacing, and pagination.
+- [x] Remove the obsolete hero and homepage composition styles; split surviving visual and case-story styles by usage.
+- [x] Complete final five-width browser, accessibility, reduced-motion, no-JavaScript, lint, TypeScript, production build, and layout-shift checks.
+- [x] Save final full-page and section captures in `docs/fieldnotes/phase4/` and stop for visual review.
+
+No commit, push, or deployment is included.

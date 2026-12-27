@@ -1,33 +1,6 @@
 import Image from "next/image";
 import type { ProjectCaseStudy, ProjectScreenshot } from "@/lib/content";
 
-export function HeroWorkbench() {
-  return (
-    <div className="fn-hero-workbench" aria-hidden="true">
-      <div className="fn-hero-workbench-light" />
-      <div className="fn-hero-leaf fn-hero-leaf-water">
-        <span>03 / SECURITY</span>
-        <div className="fn-hero-water-lines" />
-        <strong>Observe the signal.</strong>
-      </div>
-      <div className="fn-hero-leaf fn-hero-leaf-map">
-        <span>02 / SPATIAL</span>
-        <div className="fn-hero-map-grid" />
-        <strong>Give location context.</strong>
-      </div>
-      <div className="fn-hero-leaf fn-hero-leaf-workflow">
-        <span>FIELD NOTE / 01</span>
-        <strong>Ideas become systems.</strong>
-        <div className="fn-hero-workflow-line">
-          <i>RESEARCH</i><i>DRAFT</i><i>REVIEW</i><i>RELEASE</i>
-        </div>
-        <small>AI WORKFLOWS · WEB APPLICATIONS · ML EXPLORATION</small>
-      </div>
-      <div className="fn-hero-workbench-edge">CHIRAAG MUTUPURI / ENGINEERING PRACTICE</div>
-    </div>
-  );
-}
-
 function PrimaryScreenshot({ screenshot }: { screenshot: ProjectScreenshot }) {
   return (
     <figure className="fn-project-screenshot">

@@ -12,9 +12,8 @@ export const siteMeta = {
 
 export const portfolioSections = [
   { label: "Work", id: "work" },
-  { label: "Lab", id: "lab" },
-  { label: "Field Notes", id: "notes" },
   { label: "About", id: "about" },
+  { label: "Open Source", id: "github" },
   { label: "Contact", id: "contact" },
 ] as const;
 

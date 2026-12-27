@@ -1,5 +1,13 @@
 # FIELDNOTES — art direction and audit
 
+## Phase 4 implementation — personal identity
+
+The current production direction keeps Night Shift's palette and type system while moving the portfolio away from repeated presentation panels. Chiraag Mutupuri is the primary headline. The hero combines the genuine public BlogFlow landing capture with the labeled conceptual RENTFLIX map and AUV image, without implying a personal workspace photograph. BlogFlow leads a wide gallery; the other two projects form an offset pair. The homepage now has five sections: hero, Work, About, Open Source, and Contact.
+
+About uses verified education and project-linked prose without a portrait placeholder. The BlogFlow workflow explorer remains available as an optional disclosure in its case study. Field Notes remains in the data model, hidden until articles are approved. Motion is limited to hover and link transitions; reduced motion removes them, and the composition is complete without animation. The Phase 2 audit and concepts below are historical design records.
+
+Review [Phase 4 before and after captures](fieldnotes/phase4/REVIEW.md).
+
 ## Phase 2 implementation — 23 December 2026
 
 Concept A was approved and implemented throughout the homepage and three case studies. The production palette and type system now live in `app/globals.css`, with section, case-study, and responsive rules in the three `app/fieldnotes-*.css` files. The dark opening and closing, parchment reading surfaces, jade Lab, and graphite repository index follow the chosen concept. Original CSS illustrations stand in for unavailable authentic imagery and are labeled as illustrations.

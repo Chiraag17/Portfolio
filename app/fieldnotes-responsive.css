@@ -1,89 +1,59 @@
-@media (max-width:1100px) {
-  .fn-lab { grid-template-columns:1fr }
-  .fn-lab-intro { max-width:700px }
-  .fn-lab-intro p { max-width:600px }
-  .fn-case-hero-grid { gap:35px }
-  .fn-case-overview,.fn-case-chapter { grid-template-columns:27% 73% }
-  .fn-about-practice>div { grid-template-columns:1fr 1fr }
-  .fn-about-practice a { grid-column:2 }
-  .fn-repo-list li { grid-template-columns:40px minmax(0,1fr) 130px }
-  .fn-repo-extra { grid-column:2/-1;display:flex;gap:20px }
+@media(max-width:1100px){
+  .fn-case-hero-grid{gap:35px}
+  .fn-case-overview,.fn-case-chapter{grid-template-columns:27% 73%}
 }
-@media (max-width:850px) {
-  .site-header { height:64px }
-  .nav-toggle { display:inline-flex;margin-left:auto }
-  .site-navigation { position:absolute;left:0;right:0;top:64px;background:var(--parchment);border-bottom:1px solid var(--line);display:none;padding:14px var(--gutter) 24px;box-shadow:0 15px 30px #1017221c }
-  .site-navigation.is-open { display:block }
-  .site-navigation ul { display:grid;gap:0 }
-  .site-navigation a { padding:13px 0;font-size:15px }
-  .site-navigation a.is-active::after { bottom:6px }
-  .header-github { display:none }
-  .fn-about:not(:has(.fn-about-portrait)) { background:#e5e7dd }
-  .fn-about:not(:has(.fn-about-portrait)) .fn-about-main { width:100%;margin:0 }
-  .fn-about:has(.fn-about-portrait) { grid-template-columns:1fr }
-  .fn-about-portrait { min-height:480px;max-height:650px }
-  .fn-about-main { margin:0 }
-  .fn-case-hero-grid { grid-template-columns:1fr }
-  .fn-case-metadata { display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px }
-  .fn-case-overview,.fn-case-chapter { display:block }
-  .fn-case-section-heading { margin-bottom:20px }
-  .fn-case-overview-content { padding:0 }
-  .fn-case-chapter { margin-bottom:80px }
-  .fn-case-rentflix .fn-case-hero-visual,.fn-case-auv-network-security .fn-case-hero-visual { margin-left:0;margin-right:0 }
-  .fn-case-hero-visual { margin-top:45px }
-  .arch-nodes-layered { grid-template-columns:repeat(2,1fr) }
-  .fn-notes-empty { grid-template-columns:1fr }
-  .fn-notes-empty .fn-underline-link { justify-self:start }
+@media(max-width:850px){
+  .site-header{height:64px}
+  .nav-toggle{display:inline-flex;margin-left:auto}
+  .site-navigation{position:absolute;left:0;right:0;top:64px;background:var(--parchment);border-bottom:1px solid var(--line);display:none;padding:14px var(--gutter) 24px;box-shadow:0 15px 30px #1017221c}
+  .site-navigation.is-open{display:block}
+  .site-navigation ul{display:grid;gap:0}
+  .site-navigation a{padding:13px 0;font-size:15px}
+  .site-navigation a.is-active::after{bottom:6px}
+  .header-github{display:none}
+  .fn-case-hero-grid{grid-template-columns:1fr}
+  .fn-case-metadata{display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px}
+  .fn-case-overview,.fn-case-chapter{display:block}
+  .fn-case-section-heading{margin-bottom:20px}
+  .fn-case-overview-content{padding:0}
+  .fn-case-chapter{margin-bottom:75px}
+  .fn-case-rentflix .fn-case-hero-visual,.fn-case-auv-network-security .fn-case-hero-visual{margin-left:0;margin-right:0}
+  .fn-case-hero-visual{margin-top:45px}
+  .arch-nodes-layered{grid-template-columns:repeat(2,1fr)}
 }
-@media (max-width:600px) {
-  :root { --gutter:18px }
-  html { scroll-padding-top:70px }
-  .brand-wordmark { font-size:11px }
-  .site-footer { display:grid;grid-template-columns:1fr;gap:10px }
-  .fn-section { padding:72px var(--gutter) }
-  .fn-home h2 { font-size:clamp(45px,11vw,60px) }
-  .fn-section-head { margin-bottom:40px }
-  .fn-section-head h2 { margin:15px 0 }
-  .fn-lab-console { padding:20px;box-shadow:9px 9px 0 #b7c9bd }
-  .fn-lab-console-top span:last-child { display:none }
-  .fn-lab-detail { grid-template-columns:1fr }
-  .fn-notes-empty { gap:14px }
-  .fn-notes-empty p { font-size:23px }
-  .fn-about-main { padding:72px var(--gutter) }
-  .fn-about h2 { font-size:clamp(48px,11vw,64px) }
-  .fn-about-practice>div { grid-template-columns:1fr;gap:6px }
-  .fn-about-practice a { grid-column:auto }
-  .fn-open-head { display:block }
-  .fn-open-head>div:last-child { margin-top:20px }
-  .fn-repo-list li { grid-template-columns:30px minmax(0,1fr);gap:8px 12px }
-  .fn-repo-main a { font-size:20px }
-  .fn-repo-language,.fn-repo-extra { grid-column:2 }
-  .fn-close { min-height:510px }
-  .fn-close h2 { font-size:clamp(53px,12vw,70px) }
-  .fn-close-mark { top:66%;right:7%;font-size:70px }
-  .fn-case-top { margin-bottom:45px }
-  .fn-case-top>.fn-kicker { font-size:8px;text-align:right }
-  .fn-case-hero h1 { font-size:clamp(52px,12vw,72px) }
-  .fn-case-summary { font-size:15px }
-  .fn-case-metadata { grid-template-columns:1fr }
-  .fn-case-hero-visual { height:330px }
-  .fn-case-overview-prose p { font-size:14px }
-  .fn-case-problem { grid-template-columns:1fr }
-  .fn-feature-list article,.fn-implementation-list article,.fn-decision-list article { grid-template-columns:1fr;gap:9px }
-  .fn-stack-groups>div,.fn-stack-groups dl>div { grid-template-columns:1fr;gap:6px }
-  .fn-stack-groups h3 { margin-bottom:8px }
-  .fn-case-pagination { grid-template-columns:1fr 1fr }
-  .fn-case-all { grid-column:1/-1;grid-row:1;justify-self:center }
-  .arch-nodes-flow { display:grid;grid-template-columns:repeat(2,1fr) }
-  .arch-node-slot { display:block }
-  .arch-connector { display:none }
-  .arch-nodes-layered { grid-template-columns:1fr }
-  .arch-branches li,.arch-detail-io { grid-template-columns:1fr }
+@media(max-width:600px){
+  :root{--gutter:18px}
+  html{scroll-padding-top:70px}
+  .brand-wordmark{font-size:11px}
+  .site-footer{display:grid;grid-template-columns:1fr;gap:10px}
+  .fn-section{padding:68px var(--gutter)}
+  .fn-home h2{font-size:clamp(42px,10.5vw,60px)}
+  .fn-lab-console{padding:20px;box-shadow:none}
+  .fn-lab-console-top span:last-child{display:none}
+  .fn-lab-detail{grid-template-columns:1fr}
+  .fn-case-top{margin-bottom:45px}
+  .fn-case-top>.fn-kicker{font-size:8px;text-align:right}
+  .fn-case-hero h1{font-size:clamp(52px,12vw,72px)}
+  .fn-case-summary{font-size:15px}
+  .fn-case-metadata{grid-template-columns:1fr}
+  .fn-case-hero-visual{height:330px}
+  .fn-case-overview-prose p{font-size:15px}
+  .fn-case-problem{grid-template-columns:1fr}
+  .fn-feature-list article,.fn-implementation-list article,.fn-decision-list article{grid-template-columns:1fr;gap:9px}
+  .fn-stack-groups>div,.fn-stack-groups dl>div{grid-template-columns:1fr;gap:6px}
+  .fn-stack-groups h3{margin-bottom:8px}
+  .fn-case-pagination{grid-template-columns:1fr 1fr}
+  .fn-case-all{grid-column:1/-1;grid-row:1;justify-self:center}
+  .arch-nodes-flow{display:grid;grid-template-columns:repeat(2,1fr)}
+  .arch-node-slot{display:block}
+  .arch-connector{display:none}
+  .arch-nodes-layered{grid-template-columns:1fr}
+  .arch-branches li,.arch-detail-io{grid-template-columns:1fr}
 }
-@media (max-width:350px) {
-  .fn-case-hero h1 { font-size:46px }
+@media(max-width:350px){
+  .fn-case-hero h1{font-size:46px}
 }
-@media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto }
-  *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }

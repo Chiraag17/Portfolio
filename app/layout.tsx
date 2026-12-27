@@ -4,10 +4,13 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { siteMeta } from "@/lib/content";
 import "./globals.css";
+import "./fieldnotes-visuals.css";
+import "./fieldnotes-home.css";
 import "./fieldnotes-sections.css";
+import "./fieldnotes-personal.css";
+import "./fieldnotes-case-story.css";
 import "./fieldnotes-case.css";
 import "./fieldnotes-responsive.css";
-import "./fieldnotes-showcases.css";
 
 const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 const manrope = Manrope({ variable: "--font-body", subsets: ["latin"] });

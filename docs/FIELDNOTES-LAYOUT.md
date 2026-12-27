@@ -1,14 +1,20 @@
 # FIELDNOTES — homepage composition
 
-## Implemented composition
+## Current composition — Phase 4
 
-The production homepage follows Concept A's sequence: midnight introduction, three separately composed project chapters on parchment and dark surfaces, jade BlogFlow Lab, parchment Field Notes, text-led About, graphite GitHub index, and midnight Contact. Work, Lab, Field Notes, About, and Contact are the primary anchors, including links from case-study routes. The Lab is the focused interaction; project links are directly visible without scroll-controlled reveals. The Field Notes empty state replaces the three proposed titles until author-approved entries exist.
+The homepage follows a compact six-part reading order: personal hero, Selected Work, About (including verified education and expertise), Open Source, Contact, and footer. The hero gives the name full-width typographic priority and places three project artifacts below the introduction. BlogFlow is a wide flagship; RENTFLIX and AUV sit in an offset two-column gallery on desktop and a direct single column on mobile. The BlogFlow Lab is a collapsible explanation in its case study. The empty Field Notes section is hidden while its data remains in `lib/content.ts`.
+
+Primary navigation is `Work → About → Open Source → Contact`, with the brand returning home and a separate GitHub link. The sticky header uses the same anchor targets from case-study routes. The existing case-study content and diagrams remain, with project-specific hero lighting and a shorter reading rhythm. See the [Phase 4 visual review](fieldnotes/phase4/REVIEW.md) for current captures.
+
+## Phase 2 composition record
+
+The Phase 2 homepage followed Concept A's sequence: midnight introduction, three separately composed project chapters, jade BlogFlow Lab, parchment Field Notes, text-led About, graphite GitHub index, and midnight Contact. Work, Lab, Field Notes, About, and Contact were the primary anchors. Phase 4 supersedes this composition.
 
 Full-page production captures: [homepage desktop](fieldnotes/phase2/desktop-home.png), [homepage mobile](fieldnotes/phase2/mobile-home.png), [BlogFlow desktop](fieldnotes/phase2/desktop-blogflow-ai.png), [RENTFLIX desktop](fieldnotes/phase2/desktop-rentflix.png), and [AUV desktop](fieldnotes/phase2/desktop-auv-network-security.png). Mobile case-study captures and responsive results are in `docs/fieldnotes/phase2/`. The remaining sections describe the Phase 1 concepts and their design intent.
 
 Reviewable full-page mockups: [A desktop](fieldnotes/concept-a-desktop.png), [A mobile](fieldnotes/concept-a-mobile.png), [B desktop](fieldnotes/concept-b-desktop.png), [B mobile](fieldnotes/concept-b-mobile.png). Open the [A HTML](fieldnotes/concept-a.html) or [B HTML](fieldnotes/concept-b.html) to inspect them at other widths. These are isolated from the production App Router.
 
-## Shared navigation and reading order
+## Phase 2 navigation record
 
 `Work` → `Lab` → `Field Notes` → `About` → `Contact`; brand returns to top. Open source appears between About and Contact but need not take a primary navigation slot. Each anchor should resolve from homepage and case-study routes through `/#id`. A compact menu opens on narrow screens, closes on Escape, returns focus to its trigger, and preserves visible focus. Keep a skip link and semantic landmarks.
 

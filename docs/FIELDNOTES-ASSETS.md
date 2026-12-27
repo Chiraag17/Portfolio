@@ -1,5 +1,9 @@
 # FIELDNOTES — asset inventory and requests
 
+## Phase 4 usage — 27 December 2026
+
+The homepage hero now arranges the existing BlogFlow public landing capture, original AUV conceptual image, and labeled RENTFLIX spatial illustration into one project-led composition. The BlogFlow screenshot is also the flagship gallery image. No new portrait, workspace photograph, application dashboard, RENTFLIX screenshot, or AUV research result was introduced. The authenticated BlogFlow editor, genuine RENTFLIX screens, AUV source artifacts, personal portrait or workspace image, résumé, and approved writing remain the asset needs. Their absence keeps the related actions or sections hidden.
+
 ## Phase 3 asset system — 25 December 2026
 
 Production assets now live under `public/images/projects/<project>/`. The screenshot model in `lib/content.ts` records dimensions, alt text, capture date, source URL, and whether an image is primary or a detail. `next/image` provides responsive delivery. Future approved hero and personal images can use `public/images/hero/` and `public/images/personal/`; those directories are intentionally absent until material exists.
@@ -9,7 +13,7 @@ Production assets now live under `public/images/projects/<project>/`. The screen
 | `public/images/projects/blogflow/public-landing.webp` | Cropped from the publicly accessible [BlogFlow AI deployment](https://blogflow-ai-ivory.vercel.app/) on 25 December 2026 at 1440px. The crop excludes its unverified marketing metrics. | Genuine **public landing page** capture in the homepage and case-study hero. The generator redirects to sign in, so no authenticated editor screenshot is claimed. |
 | `public/images/projects/auv/underwater-study.webp` | Original image generated for this portfolio on 25 December 2026. | Conceptual underwater atmosphere. The vehicle and light do not depict a measured run or documented hardware photograph. |
 | RENTFLIX visual | Original HTML/CSS/SVG spatial integration study in `components/fieldnotes-visuals.tsx`. | Clearly labeled concept map derived from the React, Mapbox GL, and Supabase entries in the public repository manifest. The public repository has no application images or `src/` tree. |
-| Hero visual | Original HTML/CSS study sheets for workflow, spatial context, and security. | Editorial engineering illustration; no claim that it is Chiraag’s physical workspace. |
+| Hero visual (Phase 3 historical) | Original HTML/CSS study sheets for workflow, spatial context, and security. | Superseded in Phase 4 by the project-led composition above; never claimed as Chiraag's physical workspace. |
 
 Still needed: authenticated BlogFlow editor captures approved for publication; actual RENTFLIX search and property detail screens; AUV source figure, notebooks, dataset provenance, and results; a genuine portrait or workspace photograph; approved Field Notes. Add authentic files to the matching `public/images/` directory and update the typed content record before replacing a conceptual visual.
 
