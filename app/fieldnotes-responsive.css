@@ -5,7 +5,7 @@
 @media(max-width:850px){
   .site-header{height:64px}
   .nav-toggle{display:inline-flex;margin-left:auto}
-  .site-navigation{position:absolute;left:0;right:0;top:64px;background:var(--parchment);border-bottom:1px solid var(--line);display:none;padding:14px var(--gutter) 24px;box-shadow:0 15px 30px #1017221c}
+  .site-navigation{position:absolute;left:0;right:0;top:64px;background:var(--midnight);border-bottom:1px solid var(--line);display:none;padding:14px var(--gutter) 24px;box-shadow:0 15px 30px #1017221c}
   .site-navigation.is-open{display:block}
   .site-navigation ul{display:grid;gap:0}
   .site-navigation a{padding:13px 0;font-size:15px}

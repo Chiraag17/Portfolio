@@ -1,5 +1,14 @@
 export type ProjectSlug = "blogflow-ai" | "rentflix" | "auv-network-security";
 
+export const atelierIntroduction = "Computer science undergraduate exploring software engineering, artificial intelligence, and thoughtful digital experiences.";
+
+// Short exhibition copy derived from the verified case-study records below.
+export const projectExhibition = {
+  "blogflow-ai": { domain: "AI + publishing", description: "Research, drafting, and human review in a durable publishing workflow." },
+  rentflix: { domain: "Web + spatial interfaces", description: "A rental discovery project connecting React, Mapbox GL, and managed data." },
+  "auv-network-security": { domain: "Machine learning + security", description: "Exploring layered communication protection and unsupervised anomaly detection." },
+} satisfies Record<ProjectSlug, { domain: string; description: string }>;
+
 export const siteMeta = {
   name: "Chiraag Mutupuri",
   monogram: "CM",

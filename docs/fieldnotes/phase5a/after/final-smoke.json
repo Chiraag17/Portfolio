@@ -1,0 +1,18 @@
+[
+  {
+    "width": 320,
+    "status": 200,
+    "overflow": 0,
+    "projects": 3,
+    "heroImages": 0,
+    "content": "passed"
+  },
+  {
+    "width": 1024,
+    "status": 200,
+    "overflow": 0,
+    "projects": 3,
+    "heroImages": 0,
+    "content": "passed"
+  }
+]

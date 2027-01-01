@@ -1,5 +1,11 @@
 # FIELDNOTES — asset inventory and requests
 
+## Phase 5A usage — Digital Atelier
+
+Two original conceptual covers were generated with the built-in image-generation tool on 31 December 2026 and encoded as optimized WebP: `public/images/projects/blogflow/atelier-cover.webp` (1536 × 1024, 237,086 bytes) and `public/images/projects/rentflix/atelier-cover.webp` (1024 × 1536, 263,834 bytes). The existing `auv/underwater-study.webp` supplies the third cover. These are artistic interpretations, not application captures or research evidence. Captions and alt text identify that distinction.
+
+No project image appears in the hero. The genuine BlogFlow public landing capture is retained on disk and in the case study, but removed from the homepage. The existing RENTFLIX CSS/SVG study remains in its case study. [Artwork provenance and captures](fieldnotes/phase5a/REVIEW.md#artwork-provenance) document the new assets. Earlier usage records below are historical.
+
 ## Phase 4 usage — 27 December 2026
 
 The homepage hero now arranges the existing BlogFlow public landing capture, original AUV conceptual image, and labeled RENTFLIX spatial illustration into one project-led composition. The BlogFlow screenshot is also the flagship gallery image. No new portrait, workspace photograph, application dashboard, RENTFLIX screenshot, or AUV research result was introduced. The authenticated BlogFlow editor, genuine RENTFLIX screens, AUV source artifacts, personal portrait or workspace image, résumé, and approved writing remain the asset needs. Their absence keeps the related actions or sections hidden.

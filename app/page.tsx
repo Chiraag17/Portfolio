@@ -2,27 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, ViewTransition } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { contact, education, expertise, projects, siteMeta, type ProjectCaseStudy } from "@/lib/content";
+import { atelierIntroduction, projectExhibition, contact, education, expertise, projects, siteMeta, type ProjectCaseStudy } from "@/lib/content";
 import { getPortraitStatus } from "@/lib/portrait";
 import { getResumeStatus } from "@/lib/resume";
 import { GitHubRepos } from "@/components/github-repos";
-import { ProjectVisual } from "@/components/fieldnotes-visuals";
+
 import { RouteMarker } from "@/components/motion-primitives";
 
 function CaseLink({ project }: { project: ProjectCaseStudy }) {
   return <Link className="fn-underline-link" href={`/projects/${project.slug}`} transitionTypes={["nav-forward"]}>Explore case study <ArrowUpRight size={16} aria-hidden="true" /></Link>;
-}
-
-function HeroComposition({ blogflow }: { blogflow: ProjectCaseStudy }) {
-  const capture = blogflow.screenshots?.find((shot) => shot.role === "primary");
-  return <div className="fn-hero-composition" aria-label="Visual references to the three featured projects">
-    <div className="fn-hero-artifact fn-hero-artifact-blog">
-      {capture && <Image src={capture.src} alt="BlogFlow AI public landing page" width={capture.width} height={capture.height} sizes="(max-width: 760px) 85vw, 47vw" priority />}
-      <span>BlogFlow AI <small>Public landing page</small></span>
-    </div>
-    <div className="fn-hero-artifact fn-hero-artifact-map"><div aria-hidden="true" className="fn-hero-map-lines" /><span>RENTFLIX <small>Conceptual spatial study</small></span></div>
-    <div className="fn-hero-artifact fn-hero-artifact-auv"><Image src="/images/projects/auv/underwater-study.webp" alt="Conceptual underwater research image" fill sizes="(max-width: 760px) 75vw, 34vw" priority /><span>AUV Security <small>Conceptual image</small></span></div>
-  </div>;
 }
 
 export default function Home() {
@@ -33,24 +21,23 @@ export default function Home() {
     <main id="main-content" className="fn-home">
       <RouteMarker mode="home" />
       <section id="top" className="fn-hero" aria-labelledby="fn-hero-title">
-        <div className="fn-hero-intro-line"><span>Software developer · AI &amp; machine learning</span><span>Portfolio / selected work</span></div>
-        <h1 id="fn-hero-title"><span>Chiraag</span><span>Mutupuri<span className="fn-period">.</span></span></h1>
-        <div className="fn-hero-subline"><p>Driven by curiosity.</p><div><p>I build intelligent systems, web software, and thoughtful digital experiences, then document the decisions behind them.</p><div className="fn-hero-actions"><a className="fn-primary-link" href="#work">Explore my work <ArrowRight size={17} aria-hidden="true" /></a><a className="fn-underline-link" href={siteMeta.githubProfileUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>{resume.available && <a className="fn-underline-link" href={resume.href}>Résumé <ArrowUpRight size={16} aria-hidden="true" /></a>}</div></div></div>
-        {blogflow && <HeroComposition blogflow={blogflow} />}
-        <div className="fn-hero-transition"><span>AI workflows</span><span>Spatial software</span><span>Security research</span><a href="#work">Selected work <ArrowRight size={16} aria-hidden="true" /></a></div>
+        <div className="fn-hero-intro-line"><span>Chiraag / Digital atelier</span><span>Software · AI · Creative practice</span></div>
+        <div className="atelier-title"><p>Between logic<br /><em>and imagination.</em></p><h1 id="fn-hero-title"><span>Chiraag</span><span>Mutupuri<span className="fn-period">.</span></span></h1></div>
+        <div className="fn-hero-subline"><a className="atelier-scroll" href="#work" aria-label="Scroll to selected work">↓</a><div><p>{atelierIntroduction}</p><div className="fn-hero-actions"><a className="fn-primary-link" href="#work">Explore Work <ArrowRight size={17} aria-hidden="true" /></a><a className="fn-underline-link" href={siteMeta.githubProfileUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} aria-hidden="true" /></a></div></div></div>
       </section>
 
       <section id="work" className="fn-work fn-section" aria-labelledby="fn-work-title">
-        <div className="fn-work-heading"><div><span className="fn-section-label">Selected work</span><h2 id="fn-work-title">Systems with<br />a point of view.</h2></div><p>Three directions, one practice: making complex technology useful, legible, and human.</p></div>
-        {blogflow && <article className="fn-work-blog"><div className="fn-blog-feature"><div className="fn-blog-feature-head"><span>Featured / 01</span><span>AI workflow + publishing</span></div><div className="fn-blog-feature-image">{blogflow.screenshots?.[0] && <Image src={blogflow.screenshots[0].src} alt={blogflow.screenshots[0].alt} width={blogflow.screenshots[0].width} height={blogflow.screenshots[0].height} sizes="(max-width: 760px) 100vw, 75vw" />}</div><div className="fn-blog-feature-path" aria-label="BlogFlow workflow: research, draft, review, publish"><span>Research</span><span>Draft</span><strong>Human review</strong><span>Publish</span></div></div><div className="fn-work-project-info"><div><span className="fn-section-label">Stateful AI / Human oversight</span><h3>{blogflow.name}</h3></div><div className="fn-work-project-side"><p>Research, drafting, quality checks, and mandatory approval in one durable publishing workflow.</p><p className="fn-work-stack">Next.js · LangGraph · PostgreSQL</p><div className="fn-project-actions"><CaseLink project={blogflow} />{blogflow.links?.repo && <a className="fn-underline-link" href={blogflow.links.repo.href} target="_blank" rel="noreferrer">Repository <ArrowUpRight size={16} aria-hidden="true" /></a>}{blogflow.links?.demo && <a className="fn-underline-link" href={blogflow.links.demo.href} target="_blank" rel="noreferrer">Live site <ArrowUpRight size={16} aria-hidden="true" /></a>}</div></div></div></article>}
-        <div className="fn-work-pair">
-          {rentflix && <article className="fn-work-rent"><div className="fn-work-art"><ProjectVisual project={rentflix} /></div><span className="fn-work-art-caption">Conceptual spatial illustration · no application screenshot available</span><div className="fn-work-pair-copy"><span className="fn-section-label">02 / Spatial software</span><h3>{rentflix.name}</h3><p>A rental discovery project connecting a typed React interface with mapping, managed data, and hosted payments.</p><p className="fn-work-stack">React · Mapbox GL · Supabase</p><div className="fn-project-actions"><CaseLink project={rentflix} />{rentflix.links?.repo && <a className="fn-underline-link" href={rentflix.links.repo.href} target="_blank" rel="noreferrer">Repository <ArrowUpRight size={16} aria-hidden="true" /></a>}</div></div></article>}
-          {auv && <article className="fn-work-auv"><div className="fn-work-art"><ProjectVisual project={auv} /></div><div className="fn-work-pair-copy"><span className="fn-section-label">03 / Machine learning + security</span><h3>{auv.name}</h3><p>Exploring how layered communication protection and two unsupervised models can reveal unusual network behavior.</p><p className="fn-work-stack">Python · Autoencoders · Isolation Forest</p><CaseLink project={auv} /></div></article>}
+        <div className="fn-work-heading"><span className="fn-section-label">Selected work / 01—03</span><h2 id="fn-work-title">An exhibition<br />of <em>possibilities.</em></h2><p>Software, intelligence, and the ideas that connect them.</p></div>
+        {blogflow && <article className="atelier-project atelier-blog"><figure className="atelier-cover"><Image src="/images/projects/blogflow/atelier-cover.webp" alt="Conceptual editorial artwork: suspended paper, research fragments, and a copper review mark" fill sizes="(max-width: 760px) 100vw, 90vw" /><figcaption>Original conceptual artwork / Editorial intelligence</figcaption></figure><div className="atelier-project-copy"><span className="atelier-number">01</span><div><span className="fn-section-label">{projectExhibition["blogflow-ai"].domain}</span><h3>{blogflow.name}</h3><p>{projectExhibition["blogflow-ai"].description}</p><div className="fn-project-actions"><CaseLink project={blogflow} />{blogflow.links?.repo && <a className="fn-underline-link" href={blogflow.links.repo.href} target="_blank" rel="noreferrer">Repository ↗</a>}{blogflow.links?.demo && <a className="fn-underline-link" href={blogflow.links.demo.href} target="_blank" rel="noreferrer">Live site ↗</a>}</div></div></div></article>}
+        <div className="atelier-pair">
+          {rentflix && <article className="atelier-project atelier-rent"><figure className="atelier-cover"><Image src="/images/projects/rentflix/atelier-cover.webp" alt="Conceptual architectural miniature with jade terraces, ivory buildings, and a copper location marker" fill sizes="(max-width: 760px) 100vw, 40vw" /><figcaption>Original conceptual artwork / Spatial discovery</figcaption></figure><div className="atelier-project-copy"><span className="atelier-number">02</span><div><span className="fn-section-label">{projectExhibition["rentflix"].domain}</span><h3>{rentflix.name}</h3><p>{projectExhibition["rentflix"].description}</p><div className="fn-project-actions"><CaseLink project={rentflix} />{rentflix.links?.repo && <a className="fn-underline-link" href={rentflix.links.repo.href} target="_blank" rel="noreferrer">Repository ↗</a>}</div></div></div></article>}
+          {auv && <article className="atelier-project atelier-auv"><figure className="atelier-cover"><Image src="/images/projects/auv/underwater-study.webp" alt="Conceptual underwater vehicle in deep blue light, representing communication security research" fill sizes="(max-width: 760px) 100vw, 48vw" /><figcaption>Conceptual artwork / No measured research results</figcaption></figure><div className="atelier-project-copy"><span className="atelier-number">03</span><div><span className="fn-section-label">{projectExhibition["auv-network-security"].domain}</span><h3>{auv.name}</h3><p>{projectExhibition["auv-network-security"].description}</p><CaseLink project={auv} /></div></div></article>}
         </div>
       </section>
+      <section className="atelier-interlude" aria-label="Personal design perspective"><p>Not just how it works.<br /><em>But how it feels.</em></p><span>Engineering with intention.</span></section>
 
       <section id="about" className="fn-about fn-section" aria-labelledby="fn-about-title">
-        <div className="fn-about-heading"><span className="fn-section-label">About me</span><h2 id="fn-about-title">I like the space between<br /><em>how it works</em> and how it feels.</h2></div>
+        <div className="fn-about-heading"><span className="fn-section-label">About me</span><h2 id="fn-about-title">Curiosity is<br /><em>the starting point.</em></h2></div>
         <div className="fn-about-body">{portrait.available && <div className="fn-about-portrait"><Image src={portrait.src} alt={siteMeta.name} width={640} height={800} sizes="(max-width: 760px) 100vw, 35vw" /></div>}<div className="fn-about-copy"><p className="fn-about-lead">I’m Chiraag, a computer science undergraduate focused on artificial intelligence and machine learning.</p><p>I’m drawn to the engineering behind useful experiences: dependable backend logic, intelligent workflows, clear interfaces, and the choices that make a system understandable. That curiosity moves between <Link href="/projects/blogflow-ai">publishing workflows</Link>, <Link href="/projects/rentflix">spatial products</Link>, and <Link href="/projects/auv-network-security">anomaly detection</Link>.</p><div className="fn-about-study"><span>Currently studying</span><strong>{education.program}</strong><small>{education.status}{education.institution && ` · ${education.institution}`}{education.duration && ` · ${education.duration}`}</small></div>{resume.available && <a className="fn-underline-link" href={resume.href}>View résumé <ArrowUpRight size={16} aria-hidden="true" /></a>}</div></div>
         <div className="fn-about-expertise"><h3>What I work with</h3><div>{expertise.slice(0, 3).map((group) => <div className="fn-expertise-row" key={group.title}><strong>{group.title}</strong><p>{group.application}</p><span>{group.items.slice(0, 4).map((item) => item.name).join(" · ")}</span></div>)}</div></div>
       </section>

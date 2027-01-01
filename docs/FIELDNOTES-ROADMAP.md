@@ -1,5 +1,20 @@
 # FIELDNOTES — redesign roadmap
 
+## Phase 5A — Digital Atelier (implemented, awaiting visual review)
+
+- [x] Inspect the running Phase 4 baseline and preserve a recoverable source archive.
+- [x] Replace the hero collage and scanlines with expressive typography, light and static grain.
+- [x] Consolidate typography to three font families and refine the integrated navigation.
+- [x] Generate original BlogFlow and RENTFLIX covers; retain conceptual AUV art.
+- [x] Replace homepage screenshot presentation with an asymmetric exhibition.
+- [x] Add the short personal interlude and avoid duplicated statements.
+- [x] Preserve case-study routes, interactions, integrations, optional gates and metadata.
+- [x] Validate five widths, lint, TypeScript, production build, keyboard behavior, reduced motion, accessibility and progressive navigation.
+- [x] Save before/after screenshots, artwork crops, provenance and changed-file details in [the review](fieldnotes/phase5a/REVIEW.md).
+- [ ] Receive the owner's visual review.
+
+Phase 5B is not started. Do not add cinematic scrolling or proceed to commit, push or deploy without the owner's explicit approval.
+
 FIELDNOTES is the approved visual direction. Phases 2–4 were requested directly and implemented on `main`. The earlier milestone record in `docs/ROADMAP.md` remains historical.
 
 ## Phase 1 — direction and audit (complete)

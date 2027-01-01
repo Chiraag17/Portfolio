@@ -1,5 +1,13 @@
 # FIELDNOTES — art direction and audit
 
+## Current direction — Phase 5A: Digital Atelier
+
+Implemented on main, pending visual review. The balance is 70% Digital Atelier, 20% Digital Exhibition, and 10% Field Notes. A typography-only opening makes Chiraag Mutupuri the main artwork, with an offset serif statement, restrained light and fine static grain. The integrated midnight navigation maintains the existing anchors and mobile behavior.
+
+Space Grotesk now serves display and body, Fraunces supplies editorial accents, and IBM Plex Mono labels exhibits: three families total. Midnight and parchment dominate; copper marks actions, while jade and glacier appear primarily in artwork. The homepage gallery uses original conceptual covers, never application screenshots: wide editorial BlogFlow, portrait architectural RENTFLIX, and offset cinematic AUV. A concise dark typographic interlude separates work from About. Remaining sections retain Phase 4 content and composition.
+
+The old hero collage and scanline rules were replaced in the existing homepage stylesheet. Shared case-study visuals remain in use. Native scrolling, reduced motion, and a short hero entrance plus subtle hover responses form the motion foundation. Phase 5B has not started. See [the Phase 5A review](fieldnotes/phase5a/REVIEW.md). All earlier direction records below are historical.
+
 ## Phase 4 implementation — personal identity
 
 The current production direction keeps Night Shift's palette and type system while moving the portfolio away from repeated presentation panels. Chiraag Mutupuri is the primary headline. The hero combines the genuine public BlogFlow landing capture with the labeled conceptual RENTFLIX map and AUV image, without implying a personal workspace photograph. BlogFlow leads a wide gallery; the other two projects form an offset pair. The homepage now has five sections: hero, Work, About, Open Source, and Contact.

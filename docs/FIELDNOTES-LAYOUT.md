@@ -1,6 +1,17 @@
 # FIELDNOTES — homepage composition
 
-## Current composition — Phase 4
+## Current composition — Phase 5A
+
+1. Cinematic typography introduction: staggered name, offset serif statement, concise description and two actions; no project imagery.
+2. Selected Work: wide BlogFlow editorial cover followed by portrait RENTFLIX and offset AUV. Domain, description, numbering and verified destinations sit outside the art.
+3. Short dark personal interlude: “Not just how it works. / But how it feels.”
+4. About and expertise, with the existing verified education and availability gates.
+5. Open Source, preserving repository integration and fallback.
+6. Contact and closing, followed by the shared footer.
+
+Below 650px the gallery becomes one column, while the hero places the statement beneath the name and keeps the scroll indicator beside the description. The compact dark sticky navigation retains Work, About, Open Source, Contact and GitHub access. Three font families unify homepage and case studies. The workflow explorer stays inside BlogFlow; no standalone Lab or empty Field Notes returns. [Review captures](fieldnotes/phase5a/REVIEW.md).
+
+## Historical composition — Phase 4
 
 The homepage follows a compact six-part reading order: personal hero, Selected Work, About (including verified education and expertise), Open Source, Contact, and footer. The hero gives the name full-width typographic priority and places three project artifacts below the introduction. BlogFlow is a wide flagship; RENTFLIX and AUV sit in an offset two-column gallery on desktop and a direct single column on mobile. The BlogFlow Lab is a collapsible explanation in its case study. The empty Field Notes section is hidden while its data remains in `lib/content.ts`.
 
