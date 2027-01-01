@@ -11,7 +11,7 @@
 .fn-hero h1>span{display:block}
 .fn-hero h1>span:last-child{margin-left:22%;margin-top:16px}
 .fn-hero-subline{display:flex;justify-content:space-between;align-items:end;gap:35px;border-top:1px solid #ffffff26;padding-top:30px}
-.fn-hero-subline>div{max-width:470px}
+.fn-hero-subline>div{max-width:600px;margin-right:20%}
 .fn-hero-subline p{font-size:17px;color:#c3d0d0}
 .fn-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:26px;margin-top:24px}
 .atelier-scroll{width:70px;height:70px;border:1px solid #a7bbd178;border-radius:50%;display:grid;place-items:center;font-size:28px}
@@ -21,11 +21,11 @@
 .fn-work-heading>p{grid-column:2;max-width:420px;font-size:17px;color:#4b5a55}
 .fn-work-heading em{color:#527063}
 .atelier-cover{position:relative;overflow:hidden;background:var(--graphite);aspect-ratio:1.9}
-.atelier-cover img{object-fit:cover;transition:transform .65s ease}
+.atelier-cover img{object-fit:cover;transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .atelier-cover figcaption{position:absolute;left:20px;bottom:16px;right:20px;font:11px/1.5 var(--font-plex-mono),monospace;color:#fff;background:#101722c9;padding:8px 10px;width:fit-content;max-width:calc(100% - 40px)}
-.atelier-project-copy{display:grid;grid-template-columns:80px 1fr;gap:22px;padding:25px 0 0}
+.atelier-project-copy{display:grid;grid-template-columns:80px 1fr;gap:22px;padding:32px 0 0}
 .atelier-number{font:400 58px/1 var(--font-editorial),serif;color:#687d70}
-.atelier-project h3{font-size:clamp(36px,4vw,52px);font-weight:500;margin:8px 0 15px}
+.atelier-project h3{font-size:clamp(36px,4.3vw,62px);font-weight:500;margin:8px 0 15px}
 .atelier-project p{font-size:17px;max-width:560px;margin-bottom:15px}
 .fn-project-actions{display:flex;flex-wrap:wrap;gap:12px 28px}
 .atelier-blog .atelier-project-copy{max-width:800px;margin-left:12%}
@@ -40,8 +40,7 @@
 .atelier-interlude p{font:500 clamp(38px,5.7vw,84px)/1.15 var(--font-display),sans-serif;letter-spacing:-.055em}
 .atelier-interlude em{display:inline-block;margin-left:19%;color:#d6c9b6}
 .atelier-interlude>span{display:block;margin-top:30px;text-align:right;font:11px var(--font-plex-mono),monospace;color:#b5c5c4}
-@media(prefers-reduced-motion:no-preference){.atelier-title h1{animation:atelier-enter .8s ease both}@keyframes atelier-enter{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:none}}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.atelier-project:hover .atelier-cover img{transform:scale(1.025)}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.atelier-art-link:hover img{transform:scale(1.025)}}
 @media(max-width:1000px){.atelier-title>p{top:48px;font-size:30px}.atelier-title{padding-top:140px}.fn-hero h1>span:last-child{margin-left:15%}.atelier-pair{gap:5%}.atelier-auv{margin-top:130px}}
 @media(max-width:650px){
  .fn-hero{padding-top:28px}.fn-hero-intro-line span:last-child{display:none}
@@ -50,7 +49,7 @@
  .fn-hero h1{font-size:clamp(52px,13vw,84px);line-height:1}
  .fn-hero h1>span:last-child{margin-left:4%;margin-top:5px}
  .fn-hero-subline{align-items:start;gap:22px}.atelier-scroll{width:45px;height:45px;flex:none;font-size:20px}
- .fn-hero-subline p{font-size:16px}.fn-hero-actions{gap:12px}
+ .fn-hero-subline>div{margin-right:0}.fn-hero-subline p{font-size:16px}.fn-hero-actions{gap:12px}
  .fn-work-heading{display:block;margin-bottom:35px}.fn-work-heading h2{margin:20px 0}.fn-work-heading>p{font-size:16px}
  .atelier-cover{aspect-ratio:1.2}.atelier-blog .atelier-project-copy{margin-left:0}
  .atelier-project-copy{grid-template-columns:45px 1fr;gap:12px}.atelier-number{font-size:40px}

@@ -1,0 +1,809 @@
+{
+  "runs": [
+    {
+      "name": "desktop",
+      "errors": [],
+      "lighting": "9px",
+      "states": [
+        {
+          "selector": "#work",
+          "current": "/#work",
+          "surface": "light"
+        },
+        {
+          "selector": ".atelier-interlude",
+          "current": null,
+          "surface": "dark"
+        },
+        {
+          "selector": "#about",
+          "current": "/#about",
+          "surface": "light"
+        },
+        {
+          "selector": "#github",
+          "current": "/#github",
+          "surface": "dark"
+        },
+        {
+          "selector": "#contact",
+          "current": "/#contact",
+          "surface": "dark"
+        }
+      ],
+      "backScroll": 1058,
+      "reduced": {
+        "scroll": "auto",
+        "pending": 0,
+        "depth": "none",
+        "pointer": ""
+      },
+      "metrics": {
+        "tasks": [
+          131
+        ],
+        "cls": 0,
+        "lcp": 428,
+        "frames": []
+      },
+      "revealSamples": [
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.65"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 12% 0% 0px)",
+          "opacity": "0.65"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.65"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 12% 0% 0px)",
+          "opacity": "0.65"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.762319"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 8.80835% 0% 0px)",
+          "opacity": "0.74309"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.921334"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 3.70084% 0% 0px)",
+          "opacity": "0.892059"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.973193"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 1.59515% 0% 0px)",
+          "opacity": "0.953475"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.990177"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 0.75157% 0% 0px)",
+          "opacity": "0.978079"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.998364"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 0.227814% 0% 0px)",
+          "opacity": "0.993355"
+        },
+        {
+          "className": "fn-work-heading",
+          "clip": "none",
+          "opacity": "0.999781"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 0.0801832% 0% 0px)",
+          "opacity": "0.997661"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 0.00973044% 0% 0px)",
+          "opacity": "0.999716"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0% 0.000448468% 0% 0px)",
+          "opacity": "0.999987"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(1.97317% 0px)",
+          "opacity": "0.769797"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(1.20816% 0px)",
+          "opacity": "0.859048"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.631491% 0px)",
+          "opacity": "0.926326"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.316315% 0px)",
+          "opacity": "0.963097"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.150791% 0px)",
+          "opacity": "0.982408"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.066263% 0px)",
+          "opacity": "0.992269"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.0252397% 0px)",
+          "opacity": "0.997055"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.00578253% 0px)",
+          "opacity": "0.999325"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.000785242% 0px)",
+          "opacity": "0.999908"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(2.06353e-06% 0px)",
+          "opacity": "1"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.55"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "1"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.771217"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "1"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.898522"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.65805"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.965459"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.862823"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.98984"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.951702"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.997892"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.984989"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.65"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.65"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999921"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.997303"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.761742"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.761742"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999575"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.889609"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.889609"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999999"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.961056"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.961056"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.987819"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.987819"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.997786"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.997786"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.999782"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.999782"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.999999"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.999999"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.55"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.693745"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.879787"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.958286"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.989835"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.997141"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.999841"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.693653"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.879741"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.958255"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.989825"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.997889"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.99972"
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "errors": [],
+      "lighting": "",
+      "states": [
+        {
+          "selector": "#work",
+          "current": "/#work",
+          "surface": "light"
+        },
+        {
+          "selector": ".atelier-interlude",
+          "current": null,
+          "surface": "dark"
+        },
+        {
+          "selector": "#about",
+          "current": "/#about",
+          "surface": "light"
+        },
+        {
+          "selector": "#github",
+          "current": "/#github",
+          "surface": "dark"
+        },
+        {
+          "selector": "#contact",
+          "current": "/#contact",
+          "surface": "dark"
+        }
+      ],
+      "backScroll": 663,
+      "reduced": {
+        "scroll": "auto",
+        "pending": 0,
+        "depth": "none",
+        "pointer": ""
+      },
+      "metrics": {
+        "tasks": [
+          200,
+          115
+        ],
+        "cls": 0,
+        "lcp": 380,
+        "frames": []
+      },
+      "revealSamples": [
+        {
+          "className": "atelier-cover",
+          "clip": "inset(4% 0px 0%)",
+          "opacity": "0.65"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(2.62684% 0px 0%)",
+          "opacity": "0.770151"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(1.07944% 0px 0%)",
+          "opacity": "0.905549"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.46038% 0px 0%)",
+          "opacity": "0.959717"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.21435% 0px 0%)",
+          "opacity": "0.981244"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.0761314% 0px 0%)",
+          "opacity": "0.993339"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(3.62921% 0px 0%)",
+          "opacity": "0.682444"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.0210758% 0px 0%)",
+          "opacity": "0.998156"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(1.82975% 0px 0%)",
+          "opacity": "0.839897"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.00326045% 0px 0%)",
+          "opacity": "0.999715"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.818179% 0px 0%)",
+          "opacity": "0.928409"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(4.32722e-05% 0px 0%)",
+          "opacity": "0.999996"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.341625% 0px 0%)",
+          "opacity": "0.970108"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.130382% 0px 0%)",
+          "opacity": "0.988592"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.041745% 0px 0%)",
+          "opacity": "0.996347"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.00675313% 0px 0%)",
+          "opacity": "0.999409"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.00072678% 0px 0%)",
+          "opacity": "0.999936"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(3.70205% 0px 0%)",
+          "opacity": "0.676071"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(2.17624% 0px 0%)",
+          "opacity": "0.809579"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(1.17152% 0px 0%)",
+          "opacity": "0.897492"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.533621% 0px 0%)",
+          "opacity": "0.953308"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.259054% 0px 0%)",
+          "opacity": "0.977333"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.135002% 0px 0%)",
+          "opacity": "0.988187"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.0474921% 0px 0%)",
+          "opacity": "0.995844"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.0154643% 0px 0%)",
+          "opacity": "0.998647"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.00443529% 0px 0%)",
+          "opacity": "0.999612"
+        },
+        {
+          "className": "atelier-cover",
+          "clip": "inset(0.000364291% 0px 0%)",
+          "opacity": "0.999968"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.693558"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "1"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.761656"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.89872"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.658571"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.921227"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.958315"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.838185"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.967578"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.987349"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.942179"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.99016"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.99789"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.98498"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.998359"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.995304"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "0.999779"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.76165"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999334"
+        },
+        {
+          "className": "fn-about-heading",
+          "clip": "none",
+          "opacity": "1"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.906524"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999993"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.967601"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.990147"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.997779"
+        },
+        {
+          "className": "fn-about-copy",
+          "clip": "none",
+          "opacity": "0.99978"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.55"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.771322"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.898681"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.971419"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.989834"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.997886"
+        },
+        {
+          "className": "fn-open-head",
+          "clip": "none",
+          "opacity": "0.999841"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.55"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.734168"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.879658"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.958253"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.989816"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.997143"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "0.999716"
+        },
+        {
+          "className": "",
+          "clip": "none",
+          "opacity": "1"
+        }
+      ]
+    }
+  ],
+  "noJavaScript": "Navigation and all artwork links available"
+}

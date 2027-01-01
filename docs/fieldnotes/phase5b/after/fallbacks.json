@@ -1,0 +1,60 @@
+[
+  {
+    "name": "edge",
+    "width": 390,
+    "supportsTimeline": true,
+    "initial": "none",
+    "next": "none",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "width": 1440,
+    "supportsTimeline": true,
+    "initial": "0px -0.00221787px",
+    "next": "0px 3.64776px",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "missingAnimationAPIs": "Static artwork links remain visible and usable"
+  },
+  {
+    "name": "firefox",
+    "width": 390,
+    "supportsTimeline": true,
+    "initial": "none",
+    "next": "none",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  },
+  {
+    "name": "firefox",
+    "width": 1440,
+    "supportsTimeline": true,
+    "initial": "0px",
+    "next": "0px 3.64988px",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "width": 390,
+    "supportsTimeline": true,
+    "initial": "none",
+    "next": "none",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "width": 1440,
+    "supportsTimeline": true,
+    "initial": "0px 0.009504px",
+    "next": "0px 3.659479px",
+    "touchOrClickNavigation": "passed",
+    "errors": []
+  }
+]

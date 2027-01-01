@@ -1,0 +1,17 @@
+{
+  "navigation": [
+    "Work",
+    "About",
+    "Open Source",
+    "Contact"
+  ],
+  "repositoryRows": 6,
+  "repositoryFallback": 0,
+  "headerTopAfterScroll": 0,
+  "reducedMotionScrollBehavior": "auto",
+  "layoutShift": 0,
+  "skipFocus": "Skip to content",
+  "focusOutline": "solid",
+  "escapeFocus": "Open navigation",
+  "crossRouteTarget": "#github"
+}

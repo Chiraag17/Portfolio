@@ -1,5 +1,22 @@
 # FIELDNOTES — redesign roadmap
 
+## Phase 5B — Cinematic motion (implemented, awaiting visual approval)
+
+- [x] Inspect Phase 5A, installed Next.js guidance, dependencies, and the full running desktop/mobile baseline.
+- [x] Preserve a recoverable source archive and before captures on main.
+- [x] Add a brief staggered hero entrance, pointer-responsive illumination and an accessible Work anchor.
+- [x] Give the original artworks distinct reveals, modest desktop depth, stable accessible links and visible arrows.
+- [x] Refine the personal interlude, About hierarchy, repository Archive and closing typography.
+- [x] Adapt navigation to the visible section and surface; refine mobile menu entry/exit and keyboard focus.
+- [x] Add short progressive route transitions using existing React capabilities.
+- [x] Preserve native scroll, no-JavaScript access, reduced motion, routes, content, GitHub integration and availability gates.
+- [x] Run lint, TypeScript, production build, five-width route checks, accessibility scans, motion/keyboard tests and local performance sampling.
+- [x] Check Edge, Firefox and WebKit; capture desktop/mobile recordings and section screenshots.
+- [x] Document architecture, modified files, limitations and Phase 5C recommendations in [the review](fieldnotes/phase5b/REVIEW.md).
+- [ ] Receive owner visual approval. No agent commit, push or deployment.
+
+Phase 5B was directly authorized by the owner. Phase 5C has not started and requires a separate request. The historical unexplained blocking task, physical-device testing and authentic personal assets remain open.
+
 ## Phase 5A — Digital Atelier (implemented, awaiting visual review)
 
 - [x] Inspect the running Phase 4 baseline and preserve a recoverable source archive.
@@ -13,7 +30,7 @@
 - [x] Save before/after screenshots, artwork crops, provenance and changed-file details in [the review](fieldnotes/phase5a/REVIEW.md).
 - [ ] Receive the owner's visual review.
 
-Phase 5B is not started. Do not add cinematic scrolling or proceed to commit, push or deploy without the owner's explicit approval.
+Phase 5A cinematic scrolling was subsequently authorized for Phase 5B above. Commit, push and deployment still require owner approval.
 
 FIELDNOTES is the approved visual direction. Phases 2–4 were requested directly and implemented on `main`. The earlier milestone record in `docs/ROADMAP.md` remains historical.
 

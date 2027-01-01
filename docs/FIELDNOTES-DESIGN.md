@@ -1,12 +1,20 @@
 # FIELDNOTES — art direction and audit
 
-## Current direction — Phase 5A: Digital Atelier
+## Current direction — Phase 5B: Digital Atelier + Cinematic Motion
+
+Phase 5B is implemented on main for owner review. Original artwork and the three-font visual identity remain. The opening uses a one-second staggered name mask and restrained jade lighting. Artwork links use distinct image reveals and fine-pointer desktop scroll depth; the personal interlude reveals two readable lines without pinning. A more compact About composition, numbered Archive, adaptive header and conversation-led closing complete the same editorial sequence.
+
+Motion is progressive enhancement: one scoped IntersectionObserver, finite Web Animations, CSS keyframes and supported native scroll timelines. No new dependency, WebGL, smooth-scroll library, cursor replacement or continuous animation loop. Reduced motion and touch omit parallax/pointer effects; no-JavaScript content and navigation remain usable. Route transitions use the existing React capabilities with a short CSS entrance and immediate fallback.
+
+See [Phase 5B review and recordings](fieldnotes/phase5b/REVIEW.md) and the [visual review index](fieldnotes/phase5b/index.html). Verified data, original covers, case-study evidence, architecture controls and contact gates remain intact. The previous unexplained 10-second task is still an open performance concern. Phase 5C has not started.
+
+## Previous direction — Phase 5A: Digital Atelier
 
 Implemented on main, pending visual review. The balance is 70% Digital Atelier, 20% Digital Exhibition, and 10% Field Notes. A typography-only opening makes Chiraag Mutupuri the main artwork, with an offset serif statement, restrained light and fine static grain. The integrated midnight navigation maintains the existing anchors and mobile behavior.
 
 Space Grotesk now serves display and body, Fraunces supplies editorial accents, and IBM Plex Mono labels exhibits: three families total. Midnight and parchment dominate; copper marks actions, while jade and glacier appear primarily in artwork. The homepage gallery uses original conceptual covers, never application screenshots: wide editorial BlogFlow, portrait architectural RENTFLIX, and offset cinematic AUV. A concise dark typographic interlude separates work from About. Remaining sections retain Phase 4 content and composition.
 
-The old hero collage and scanline rules were replaced in the existing homepage stylesheet. Shared case-study visuals remain in use. Native scrolling, reduced motion, and a short hero entrance plus subtle hover responses form the motion foundation. Phase 5B has not started. See [the Phase 5A review](fieldnotes/phase5a/REVIEW.md). All earlier direction records below are historical.
+The old hero collage and scanline rules were replaced in the existing homepage stylesheet. Shared case-study visuals remain in use. Native scrolling, reduced motion, and a short hero entrance plus subtle hover responses form the motion foundation. Phase 5B now builds on this foundation. See [the Phase 5A review](fieldnotes/phase5a/REVIEW.md). All earlier direction records below are historical.
 
 ## Phase 4 implementation — personal identity
 

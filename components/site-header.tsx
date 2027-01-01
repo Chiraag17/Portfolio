@@ -10,6 +10,7 @@ export function SiteHeader() {
   const [routeMode, setRouteMode] = useState<RouteMode | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolledSection, setScrolledSection] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const isProjectRoute = routeMode === "project";
 
@@ -61,81 +62,43 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   useEffect(() => {
-    if (routeMode !== "home" || typeof window === "undefined" || !("IntersectionObserver" in window)) {
+    const header = headerRef.current;
+    if (!header || routeMode !== "home") {
+      header?.removeAttribute("data-surface");
       return;
     }
-
-    const sectionElements = portfolioSections
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (sectionElements.length === 0) return;
-
-    const visibleRatios = new Map<string, number>();
-
-    const updateActive = () => {
-      if (window.scrollY < 180) {
-        setScrolledSection(null);
-        return;
-      }
-
-      let bestId: string | null = null;
-      let bestScore = 0;
-
-      for (const el of sectionElements) {
-        const ratio = visibleRatios.get(el.id) ?? 0;
-        if (ratio > bestScore) {
-          bestScore = ratio;
-          bestId = el.id;
-        }
-      }
-
-      if (bestId) {
-        setScrolledSection(bestId);
-      }
+    const sections = Array.from(document.querySelectorAll<HTMLElement>(".fn-home > section"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // Read each section once, then write. A point within the viewport avoids
+      // comparing intersection ratios of sections with very different heights.
+      const bounds = sections.map(el => ({ el, rect: el.getBoundingClientRect() }));
+      const readingLine = Math.min(innerHeight * .3, 240);
+      const current = bounds.find(({ rect }) => rect.top <= readingLine && rect.bottom > readingLine);
+      const surface = bounds.find(({ rect }) => rect.top <= header.offsetHeight && rect.bottom > header.offsetHeight);
+      setScrolledSection(current?.el.id || null);
+      header.dataset.surface = surface && ["work", "about"].includes(surface.el.id) ? "light" : "dark";
     };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visibleRatios.set(entry.target.id, entry.intersectionRatio);
-        }
-        updateActive();
-      },
-      {
-        rootMargin: "-18% 0px -48% 0px",
-        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-      },
-    );
-
-    sectionElements.forEach((el) => observer.observe(el));
-
-    const heroEl = document.getElementById("top");
-    let heroObserver: IntersectionObserver | null = null;
-    if (heroEl) {
-      heroObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting && entry.intersectionRatio > 0.65) {
-              setScrolledSection(null);
-            }
-          }
-        },
-        { threshold: [0.65] },
-      );
-      heroObserver.observe(heroEl);
-    }
-
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const resize = new ResizeObserver(schedule);
+    sections.forEach(el => resize.observe(el));
     return () => {
-      observer.disconnect();
-      heroObserver?.disconnect();
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      header.removeAttribute("data-surface");
     };
   }, [routeMode]);
 
   const activeId = isProjectRoute ? "work" : routeMode === "home" ? scrolledSection : null;
 
   return (
-    <header className="site-header page-gutter">
+    <header ref={headerRef} className="site-header page-gutter">
       <Link
         className="brand"
         href="/#top"
@@ -161,6 +124,7 @@ export function SiteHeader() {
         id="site-navigation"
         className={menuOpen ? "site-navigation is-open" : "site-navigation"}
         aria-label="Main navigation"
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggleRef.current) setMenuOpen(false); }}
       >
         <ul>
           {portfolioSections.map(({ label, id }) => {

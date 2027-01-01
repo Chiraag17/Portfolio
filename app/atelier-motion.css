@@ -1,0 +1,99 @@
+/* Digital Atelier: short entrances, native scroll timelines, stable targets. */
+:root { --atelier-ease: cubic-bezier(.22,1,.36,1); }
+.atelier-name-mask { overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+.atelier-name-mask > span { display: block; }
+.fn-hero::after { content: ""; position: absolute; inset: -30px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 68% 55%, #819c9128, transparent 58%); transform: translate(var(--light-x, 0px), var(--light-y, 0px)); transition: transform .8s var(--atelier-ease); }
+.atelier-scroll { transition: background .25s, border-color .25s; }
+.atelier-scroll:hover, .atelier-scroll:focus-visible { background: #819c9125; border-color: var(--copper); }
+.atelier-art-link { position: absolute; inset: 0; display: block; }
+.atelier-art-link:focus-visible { outline-offset: -6px; z-index: 1; }
+.atelier-image-depth { position: absolute; inset: 0; }
+.atelier-cover figcaption { pointer-events: none; }
+.atelier-art-arrow { position: absolute; top: 22px; right: 22px; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid #f2efe680; border-radius: 50%; background: #101722b8; color: var(--parchment); }
+.atelier-art-arrow svg, .fn-primary-link svg, .fn-underline-link svg, .fn-repo-main svg, .header-github svg { transition: transform .35s var(--atelier-ease); }
+.atelier-art-link:is(:hover,:focus-visible) .atelier-art-arrow svg, .fn-underline-link:is(:hover,:focus-visible) svg, .fn-repo-main a:is(:hover,:focus-visible) svg, .header-github:hover svg { transform: translate(3px,-3px); }
+.fn-primary-link:hover { transform: none; }
+.fn-primary-link:hover svg { transform: translateX(4px); }
+.fn-underline-link { min-height: 44px; gap: 25px; border-bottom: 0; background: linear-gradient(currentColor,currentColor) left bottom / 100% 1px no-repeat; transition: background-size .3s, color .3s; }
+.fn-underline-link:hover { gap: 25px; background-size: 45% 1px; }
+.fn-work .fn-underline-link:hover, .fn-about .fn-underline-link:hover { color: #466052; }
+.atelier-interlude { position: relative; isolation: isolate; background: var(--midnight); }
+.atelier-interlude::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 78% 65%, #38594e80, transparent 65%); }
+.atelier-interlude p > span, .atelier-interlude p > em { display: block; }
+.fn-close em { color: #d6c9b6; }
+/* Switch the text/surface pair together: interpolating opposite surfaces
+   creates low-contrast frames. The boundary hairline can still ease. */
+.site-header { transition: border-color .35s; }
+.site-header[data-surface="light"] { background: #f2efe6f5; color: var(--ink); border-color: #19232e25; }
+.site-header[data-surface="light"] .site-navigation a { color: #34483f; }
+.site-header[data-surface="light"] .site-navigation a:is(:hover,.is-active) { color: #754c2a; }
+.site-header[data-surface="light"] .header-github:hover { background: #819c9125; }
+.nav-toggle { color: inherit; }
+.site-navigation a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; border-bottom: 2px solid currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--atelier-ease); }
+.site-navigation a:is(.is-active,:hover)::after { transform: scaleX(1); border-color: currentColor; }
+.fn-repo-list { counter-reset: repository; }
+.fn-repo-list li { counter-increment: repository; position: relative; padding-left: 46px; transition: background .25s; }
+.fn-repo-list li::before { content: counter(repository, decimal-leading-zero); position: absolute; left: 0; top: 50%; transform: translateY(-50%); font: 12px var(--font-plex-mono), monospace; color: #a9beb5; }
+.fn-repo-list li:is(:hover,:focus-within) { padding-left: 46px; background: #ffffff07; }
+.fn-repo-main a, .fn-repo-extra a { min-height: 44px; align-content: center; }
+.fn-repo-main a > span { min-width: 0; }
+.fn-repo-main a > svg { flex-shrink: 0; }
+.fn-repo-main p { font-size: 14px; }
+.fn-repo-language small { font-size: 11px; }
+.fn-close-signature a { min-height: 44px; display: inline-flex; align-items: center; }
+@media(min-width:1100px) {
+  .fn-about { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 0 7%; }
+  .fn-about-heading h2 { font-size: clamp(43px,4.7vw,68px); margin-bottom: 0; }
+  .fn-about-body { padding-top: 22px; border-top: 1px solid #a3b3a8; }
+  .fn-about-lead { font-size: 29px; }
+  .fn-about-expertise { grid-column: 1/-1; margin-top: 48px; }
+  .fn-about-study { grid-template-columns: 1fr; gap: 8px; margin-bottom: 0; }
+  .fn-expertise-row p { font-size: 14px; }
+}
+@media(max-width:850px) {
+  .site-header[data-surface="light"] .site-navigation { background: var(--parchment); }
+  .site-navigation { opacity: 0; transform: translateY(-8px); visibility: hidden; transition: opacity .2s, transform .25s var(--atelier-ease), display .25s allow-discrete, visibility .25s; }
+  .site-navigation.is-open { opacity: 1; transform: none; visibility: visible; }
+  @starting-style { .site-navigation.is-open { opacity: 0; transform: translateY(-8px); } }
+}
+@media(max-width:650px) {
+  .atelier-art-arrow { top: 14px; right: 14px; width: 44px; height: 44px; }
+  .fn-repo-list li, .fn-repo-list li:is(:hover,:focus-within) { padding-left: 33px; }
+  .fn-repo-list li::before { top: 33px; transform: none; font-size: 10px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .fn-hero-intro-line { animation: atelier-opacity .35s ease both; }
+  .atelier-name-mask > span { animation: atelier-name .7s var(--atelier-ease) .1s both; }
+  .atelier-name-mask:last-child > span { animation-delay: .23s; }
+  .atelier-title > p { animation: atelier-copy .55s var(--atelier-ease) .35s both; }
+  .fn-hero-subline > div > p { animation: atelier-copy .55s var(--atelier-ease) .45s both; }
+  .fn-hero-actions { animation: atelier-opacity .45s ease .2s both; }
+  @keyframes atelier-name { from { transform: translateY(106%); } to { transform: none; } }
+  @keyframes atelier-opacity { from { opacity: .3; } to { opacity: 1; } }
+  @keyframes atelier-copy { from { opacity: .4; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @supports(animation-timeline: view()) {
+    @media(min-width:851px) and (hover:hover) and (pointer:fine) {
+      .atelier-cover { view-timeline-name: --artwork; view-timeline-axis: block; }
+      .atelier-image-depth { inset: -18px 0; animation: atelier-depth linear both; animation-timeline: --artwork; animation-range: entry 0% exit 100%; }
+      .atelier-auv .atelier-image-depth { inset: -24px 0; --depth: 22px; }
+      .fn-hero { view-timeline-name: --opening; }
+      .fn-hero::after { animation: atelier-light linear both; animation-timeline: --opening; animation-range: exit 0% exit 100%; }
+      .atelier-interlude { view-timeline-name: --interlude; }
+      .atelier-interlude::before { animation: atelier-light linear both; animation-timeline: --interlude; }
+    }
+  }
+  @keyframes atelier-depth { from { translate: 0 calc(-1 * var(--depth, 16px)); } to { translate: 0 var(--depth, 16px); } }
+  @keyframes atelier-light { from { opacity: .45; } to { opacity: 1; } }
+  ::view-transition-old(.nav-forward), ::view-transition-old(.nav-back) { animation: atelier-route-out .16s ease both; }
+  ::view-transition-new(.nav-forward), ::view-transition-new(.nav-back) { animation: atelier-route-in .28s var(--atelier-ease) both; }
+  @keyframes atelier-route-in { from { opacity: .4; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes atelier-route-out { to { opacity: 0; } }
+}
+::view-transition { pointer-events: none; }
+@media(prefers-reduced-motion:reduce) {
+  .atelier-name-mask { overflow: visible; }
+  .fn-hero::after { transform: none; }
+  .atelier-image-depth { translate: none; }
+  .atelier-art-arrow svg, .fn-primary-link svg, .fn-underline-link svg, .fn-repo-main svg, .header-github svg { transform: none !important; }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation: none !important; }
+}

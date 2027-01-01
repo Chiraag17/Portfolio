@@ -1,0 +1,1 @@
+Mobile no-JavaScript navigation and unsupported ViewTransition navigation passed.

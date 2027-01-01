@@ -11,6 +11,7 @@ import "./fieldnotes-personal.css";
 import "./fieldnotes-case-story.css";
 import "./fieldnotes-case.css";
 import "./fieldnotes-responsive.css";
+import "./atelier-motion.css";
 
 const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${spaceGrotesk.variable} ${ibmPlexMono.variable} ${fraunces.variable}`}>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
-        <noscript><style>{"@media(max-width:850px){.site-navigation{display:block;position:static;box-shadow:none}.site-header{height:auto;flex-wrap:wrap}.site-navigation ul{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-toggle{display:none}}"}</style></noscript>
+        <noscript><style>{"@media(max-width:850px){.site-navigation{display:block;position:static;box-shadow:none;opacity:1;visibility:visible;transform:none}.site-header{height:auto;flex-wrap:wrap}.site-navigation ul{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-toggle{display:none}}"}</style></noscript>
         <SiteHeader />
         {children}
         <SiteFooter />
