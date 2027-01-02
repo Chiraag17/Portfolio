@@ -1,0 +1,236 @@
+{
+  "layouts": [
+    {
+      "concept": "a",
+      "width": 320,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [
+          62
+        ],
+        "lcp": 408
+      }
+    },
+    {
+      "concept": "a",
+      "width": 390,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 160
+      }
+    },
+    {
+      "concept": "a",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 172
+      }
+    },
+    {
+      "concept": "a",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [
+          116
+        ],
+        "lcp": 1144
+      }
+    },
+    {
+      "concept": "a",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 584
+      }
+    },
+    {
+      "concept": "b",
+      "width": 320,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 200
+      }
+    },
+    {
+      "concept": "b",
+      "width": 390,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [
+          64
+        ],
+        "lcp": 228
+      }
+    },
+    {
+      "concept": "b",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [
+          54
+        ],
+        "lcp": 216
+      }
+    },
+    {
+      "concept": "b",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 172
+      }
+    },
+    {
+      "concept": "b",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chiraag Mutupuri",
+      "violations": [],
+      "errors": [],
+      "metrics": {
+        "cls": 0,
+        "tasks": [],
+        "lcp": 172
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "concept": "a",
+      "name": "desktop",
+      "mask": {
+        "opacity": 1,
+        "clip": "url(\"#letter-0\")",
+        "source": "assets/blogflow.webp"
+      },
+      "firstCount": 55,
+      "secondCount": 55,
+      "replay": "passed",
+      "sessionReturn": "no automatic replay",
+      "reducedMotion": "static; zero animations",
+      "pointer": "4.200000000000001px"
+    },
+    {
+      "concept": "a",
+      "name": "mobile",
+      "mask": {
+        "opacity": 1,
+        "clip": "url(\"#letter-0\")",
+        "source": "assets/blogflow.webp"
+      },
+      "firstCount": 55,
+      "secondCount": 55,
+      "replay": "passed",
+      "sessionReturn": "no automatic replay",
+      "reducedMotion": "static; zero animations",
+      "pointer": ""
+    },
+    {
+      "concept": "b",
+      "name": "desktop",
+      "mask": {
+        "opacity": 1,
+        "clip": "url(\"#letter-0\")",
+        "source": "assets/blogflow.webp"
+      },
+      "firstCount": 55,
+      "secondCount": 55,
+      "replay": "passed",
+      "sessionReturn": "no automatic replay",
+      "reducedMotion": "static; zero animations",
+      "pointer": "4.200000000000001px"
+    },
+    {
+      "concept": "b",
+      "name": "mobile",
+      "mask": {
+        "opacity": 1,
+        "clip": "url(\"#letter-0\")",
+        "source": "assets/blogflow.webp"
+      },
+      "firstCount": 55,
+      "secondCount": 55,
+      "replay": "passed",
+      "sessionReturn": "no automatic replay",
+      "reducedMotion": "static; zero animations",
+      "pointer": ""
+    }
+  ],
+  "fallbacks": [
+    {
+      "concept": "a",
+      "mode": "no-js",
+      "result": "Complete static title and usable CTA"
+    },
+    {
+      "concept": "a",
+      "mode": "reduced",
+      "result": "Complete static title and usable CTA"
+    },
+    {
+      "concept": "a",
+      "mode": "no-waapi",
+      "result": "Complete static title and usable CTA"
+    },
+    {
+      "concept": "b",
+      "mode": "no-js",
+      "result": "Complete static title and usable CTA"
+    },
+    {
+      "concept": "b",
+      "mode": "reduced",
+      "result": "Complete static title and usable CTA"
+    },
+    {
+      "concept": "b",
+      "mode": "no-waapi",
+      "result": "Complete static title and usable CTA"
+    }
+  ]
+}
